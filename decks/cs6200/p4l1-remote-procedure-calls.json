@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "p4l1-v2-001",
-      "question": "Why was RPC created?",
+      "question": "Why was RPC (remote procedure call) created?",
       "answer": "Remote client/server apps kept re-implementing the same socket, buffer, and copy steps."
     },
     {
@@ -28,38 +28,38 @@
     },
     {
       "id": "p4l1-v2-006",
-      "question": "Why does RPC do type checking?",
+      "question": "Why does an RPC system do type checking?",
       "answer": "It catches wrong argument types and tells the runtime how to interpret the bytes."
     },
     {
       "id": "p4l1-v2-007",
-      "question": "What does RPC do about machine differences like endianness?",
+      "question": "What does RPC do about differences between machines, like endianness?",
       "answer": "It hides them, e.g., by agreeing on one network data representation."
     },
     {
       "id": "p4l1-v2-008",
-      "question": "What is big-endian vs little-endian?",
+      "question": "What do big-endian and little-endian mean?",
       "answer": "Big-endian puts the most significant byte first; little-endian puts the least significant byte first."
     },
     {
       "id": "p4l1-v2-009",
-      "question": "RPC's relationship to TCP/UDP?",
+      "question": "How does RPC relate to transport protocols like TCP and UDP?",
       "answer": "It runs over different transports and adds access control, authentication, and fault tolerance."
     },
     {
       "id": "p4l1-v2-010",
-      "question": "In RPC, where does a call to add(i, j) actually go on the client?",
+      "question": "In RPC, where does a client's call to add(i, j) actually go?",
       "answer": "To the client stub, not the real implementation."
     },
     {
       "id": "p4l1-v2-011",
-      "question": "What does the client stub do?",
+      "question": "In RPC, what does the client stub do?",
       "answer": "Builds a buffer holding the procedure ID and arguments, and hands it to the RPC runtime.",
       "memory": "The stub is a stand-in: it looks like the real function but just packs and ships the call."
     },
     {
       "id": "p4l1-v2-012",
-      "question": "What does the server stub do?",
+      "question": "In RPC, what does the server stub do?",
       "answer": "Parses the received bytes, creates the arguments, and calls the real procedure."
     },
     {
@@ -69,90 +69,90 @@
     },
     {
       "id": "p4l1-v2-014",
-      "question": "What is step 0 of RPC?",
+      "question": "Before any client can make an RPC call, what must the server do?",
       "answer": "The server registers: it announces its procedures, argument types, and location."
     },
     {
       "id": "p4l1-v2-015",
-      "question": "What is binding in RPC?",
+      "question": "In RPC, what is binding?",
       "answer": "The client finds the server and connects to it (for connection-oriented protocols)."
     },
     {
       "id": "p4l1-v2-016",
-      "question": "What is marshalling?",
+      "question": "In RPC, what is marshalling?",
       "answer": "Serializing the arguments (which may be scattered in memory) into one contiguous buffer.",
       "memory": "Marshalling = packing a suitcase: scattered items → one contiguous bag."
     },
     {
       "id": "p4l1-v2-017",
-      "question": "What is unmarshalling?",
+      "question": "In RPC, what is unmarshalling?",
       "answer": "Parsing the byte stream back into argument data structures in the receiver's address space."
     },
     {
       "id": "p4l1-v2-018",
-      "question": "Order of the RPC steps?",
+      "question": "List the RPC steps in order, from the server starting up to the client receiving its result.",
       "answer": "Register → bind → call → marshal → send → receive → unmarshal → execute → return the result."
     },
     {
       "id": "p4l1-v2-019",
-      "question": "What is an IDL?",
+      "question": "In RPC, what is an IDL?",
       "answer": "Interface Definition Language: it describes the procedures, argument/result types, and version a server exports."
     },
     {
       "id": "p4l1-v2-020",
-      "question": "Name 3 things the IDL is used for.",
+      "question": "Name 3 things an RPC system uses the IDL for.",
       "answer": "Stub generation, marshalling code, and service discovery."
     },
     {
       "id": "p4l1-v2-021",
-      "question": "Is the IDL used to implement the service?",
+      "question": "Is an RPC IDL used to implement the service?",
       "answer": "No. It only specifies the interface."
     },
     {
       "id": "p4l1-v2-022",
-      "question": "Why include a version number in the IDL?",
+      "question": "Why include a version number in an RPC interface definition?",
       "answer": "Clients find a compatible server, which allows incremental upgrades."
     },
     {
       "id": "p4l1-v2-023",
-      "question": "Language-agnostic vs language-specific IDL: give an example of each.",
+      "question": "Give an example of a language-agnostic RPC IDL and of a language-specific one.",
       "answer": "Agnostic: XDR (SunRPC). Specific: Java (Java RMI)."
     },
     {
       "id": "p4l1-v2-024",
-      "question": "Two ways to marshal an array?",
+      "question": "Name 2 ways an RPC system can marshal an array.",
       "answer": "Length followed by the elements, or the elements followed by a terminator (like '\\0')."
     },
     {
       "id": "p4l1-v2-025",
-      "question": "What generates the marshalling and unmarshalling routines?",
+      "question": "In RPC, what generates the marshalling and unmarshalling routines?",
       "answer": "A compiler that takes the IDL specification."
     },
     {
       "id": "p4l1-v2-026",
-      "question": "What is an RPC registry?",
+      "question": "In RPC, what is a registry?",
       "answer": "A database of available services, used for binding (like the Yellow Pages).",
       "memory": "Registry = the Yellow Pages for services."
     },
     {
       "id": "p4l1-v2-027",
-      "question": "What are the 2 extremes of registry design?",
+      "question": "RPC binding: what are the 2 extremes of registry design?",
       "answer": "A distributed online registry, or a per-machine registry process."
     },
     {
       "id": "p4l1-v2-028",
-      "question": "With a per-machine registry, what must the client already know?",
+      "question": "RPC binding with a per-machine registry: what must the client already know?",
       "answer": "The server machine's address; the registry supplies the port."
     },
     {
       "id": "p4l1-v2-029",
-      "question": "Why are pointers a problem in RPC?",
+      "question": "Why are pointer arguments a problem in RPC?",
       "answer": "A pointer refers to the caller's address space, which the server can't access.",
       "memory": "Sending a pointer = sending your home address to someone in another city's house."
     },
     {
       "id": "p4l1-v2-030",
-      "question": "What are the 2 solutions for pointer arguments in RPC?",
+      "question": "What are the 2 ways RPC systems handle pointer arguments?",
       "answer": "Disallow them, or serialize the pointed-to data."
     },
     {
@@ -167,13 +167,13 @@
     },
     {
       "id": "p4l1-v2-033",
-      "question": "An RPC call times out. What can the runtime conclude?",
-      "answer": "\"Any of the above\": it can't tell which failure happened.",
+      "question": "Lecture quiz: an RPC call returns a timeout. The possible causes include a lost client packet, a lost server packet, a network link down, the server machine down, the server process failed, or the server overloaded. What can the RPC runtime conclude?",
+      "answer": "Only \"any of the above\": it can't tell which failure happened.",
       "memory": "A timeout means \"something went wrong somewhere,\" nothing more."
     },
     {
       "id": "p4l1-v2-034",
-      "question": "What are the 4 main RPC design choices?",
+      "question": "What are the 4 main design choices in an RPC system?",
       "answer": "Binding/registry, IDL, pointers, and partial failures."
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "id": "p4l1-v2-036",
-      "question": "What registry model does SunRPC use?",
+      "question": "What registry (binding) model does SunRPC use?",
       "answer": "A per-machine registry daemon; the server machine is known up front."
     },
     {
@@ -193,12 +193,12 @@
     },
     {
       "id": "p4l1-v2-038",
-      "question": "Does SunRPC allow pointers?",
+      "question": "Does SunRPC allow pointer arguments?",
       "answer": "Yes. The pointed-to data is serialized."
     },
     {
       "id": "p4l1-v2-039",
-      "question": "How does SunRPC handle errors?",
+      "question": "How does SunRPC handle failures?",
       "answer": "It retries a set number of times and returns specific errors when it can (unavailable, version mismatch, timeout)."
     },
     {
@@ -208,7 +208,7 @@
     },
     {
       "id": "p4l1-v2-041",
-      "question": "What compiler generates SunRPC stubs?",
+      "question": "Which compiler generates SunRPC stubs?",
       "answer": "rpcgen"
     },
     {
@@ -223,12 +223,12 @@
     },
     {
       "id": "p4l1-v2-044",
-      "question": "What are the 3 identifiers of a SunRPC procedure?",
+      "question": "What 3 identifiers name a SunRPC procedure?",
       "answer": "Program (service) ID, version number, and procedure ID."
     },
     {
       "id": "p4l1-v2-045",
-      "question": "In square.x, what is SQUARE_PROC's procedure number used for?",
+      "question": "In the lecture's SunRPC example square.x, what is SQUARE_PROC's procedure number used for?",
       "answer": "The runtime (not the name) uses it to identify the procedure on the wire."
     },
     {
@@ -238,48 +238,48 @@
     },
     {
       "id": "p4l1-v2-047",
-      "question": "What command compiles square.x to C?",
+      "question": "Which command compiles the SunRPC interface file square.x to C?",
       "answer": "rpcgen -C square.x"
     },
     {
       "id": "p4l1-v2-048",
-      "question": "What 4 files does rpcgen generate from square.x?",
+      "question": "What 4 files does rpcgen generate from the SunRPC interface file square.x?",
       "answer": "square.h, square_clnt.c, square_svc.c, square_xdr.c"
     },
     {
       "id": "p4l1-v2-049",
-      "question": "What does square_svc.c contain?",
+      "question": "rpcgen output for square.x: what does square_svc.c contain?",
       "answer": "The server main (registration) plus the request-parsing and dispatch code."
     },
     {
       "id": "p4l1-v2-050",
-      "question": "What must the developer write on the server side?",
+      "question": "Lecture's SunRPC square example: which function must the developer write on the server side?",
       "answer": "The procedure body: squareproc_1_svc()"
     },
     {
       "id": "p4l1-v2-051",
-      "question": "What does the client call?",
+      "question": "Lecture's SunRPC square example: which function does the client call?",
       "answer": "squareproc_1() (an auto-generated wrapper)",
       "memory": "Naming: <proc>_<version>, plus _svc on the server."
     },
     {
       "id": "p4l1-v2-052",
-      "question": "Is rpcgen -C output thread-safe?",
+      "question": "Is the C code from \"rpcgen -C\" thread-safe?",
       "answer": "No. It uses statically allocated results."
     },
     {
       "id": "p4l1-v2-053",
-      "question": "Which rpcgen flag makes the code thread-safe?",
+      "question": "Which rpcgen flag makes the generated code thread-safe?",
       "answer": "-M (multithread-safe)"
     },
     {
       "id": "p4l1-v2-054",
-      "question": "Return type: -C vs -M version of squareproc_1?",
+      "question": "Lecture quiz: in the SunRPC square example, what does squareproc_1 return when generated with rpcgen -C, and with rpcgen -M?",
       "answer": "-C returns a square_out* pointer; -M returns enum clnt_stat, with the result passed as an argument."
     },
     {
       "id": "p4l1-v2-055",
-      "question": "Does rpcgen -M create a multithreaded server?",
+      "question": "Does \"rpcgen -M\" create a multithreaded server?",
       "answer": "No. Use -a on Solaris; on Linux you build it by hand."
     },
     {
@@ -290,63 +290,63 @@
     },
     {
       "id": "p4l1-v2-057",
-      "question": "Which command lists services registered with portmapper?",
+      "question": "Which command lists the services registered with SunRPC's portmapper?",
       "answer": "rpcinfo -p"
     },
     {
       "id": "p4l1-v2-058",
-      "question": "What port does portmapper use?",
+      "question": "Which port does SunRPC's portmapper listen on?",
       "answer": "111, on both TCP and UDP."
     },
     {
       "id": "p4l1-v2-059",
-      "question": "What client call binds to a SunRPC server?",
+      "question": "Which SunRPC client call binds to a server?",
       "answer": "clnt_create(host, PROG, VERS, protocol)"
     },
     {
       "id": "p4l1-v2-060",
-      "question": "Why must the client be recompiled to use a new service version?",
+      "question": "Why must a SunRPC client be recompiled to use a new version of a service?",
       "answer": "PROG and VERS are #defines generated into the .h file."
     },
     {
       "id": "p4l1-v2-061",
-      "question": "XDR hyper vs quadruple?",
+      "question": "In XDR, what are the hyper and quadruple data types?",
       "answer": "hyper = 64-bit integer; quadruple = 128-bit float."
     },
     {
       "id": "p4l1-v2-062",
-      "question": "What is XDR \"opaque\"?",
+      "question": "In XDR, what is \"opaque\" data?",
       "answer": "Uninterpreted binary data (like C bytes, e.g., for images)."
     },
     {
       "id": "p4l1-v2-063",
-      "question": "What does XDR const compile to in C?",
+      "question": "What does an XDR const compile to in C?",
       "answer": "#define"
     },
     {
       "id": "p4l1-v2-064",
-      "question": "XDR fixed-length array syntax?",
+      "question": "What is the XDR syntax for a fixed-length array?",
       "answer": "type name[N]"
     },
     {
       "id": "p4l1-v2-065",
-      "question": "XDR variable-length array syntax, and what it compiles to?",
+      "question": "What is the XDR syntax for a variable-length array, and what does it compile to in C?",
       "answer": "type name<MAX>, which compiles to a struct { u_int len; type *val; }.",
       "memory": "<> = variable (max). [] = fixed."
     },
     {
       "id": "p4l1-v2-066",
-      "question": "How is an XDR string stored in memory vs on the wire?",
+      "question": "How is an XDR string represented in memory, and on the wire?",
       "answer": "In memory: a null-terminated char*. On the wire: length + chars (no null)."
     },
     {
       "id": "p4l1-v2-067",
-      "question": "Quiz: variable-length int array (max 5, full) in C on a 32-bit machine. How many bytes?",
+      "question": "Lecture quiz: an RPC routine uses an XDR variable-length int array with a maximum of 5 elements, and the array is full. How many bytes does it take in memory in C on a 32-bit machine?",
       "answer": "28 bytes: len (4) + val pointer (4) + 5 × 4."
     },
     {
       "id": "p4l1-v2-068",
-      "question": "Which generated routine frees RPC argument/result memory?",
+      "question": "In SunRPC, which generated routine frees the memory of RPC arguments and results?",
       "answer": "xdr_free, called from square_prog_1_freeresult (user-defined)."
     },
     {
@@ -366,28 +366,28 @@
     },
     {
       "id": "p4l1-v2-072",
-      "question": "XDR alignment rule?",
+      "question": "What is XDR's alignment rule for encoded data?",
       "answer": "Everything is padded to multiples of 4 bytes."
     },
     {
       "id": "p4l1-v2-073",
-      "question": "XDR byte order?",
+      "question": "What byte order does XDR use on the wire?",
       "answer": "Always big-endian on the wire.",
       "memory": "XDR = network order = big-endian."
     },
     {
       "id": "p4l1-v2-074",
-      "question": "XDR integer and float formats?",
+      "question": "Which integer and floating-point formats does XDR use?",
       "answer": "Two's complement integers; IEEE floats."
     },
     {
       "id": "p4l1-v2-075",
-      "question": "How many bytes does \"hello\" (string<10>) take on the wire in XDR?",
+      "question": "How many bytes does the string \"hello\" (declared string<10>) take on the wire in XDR?",
       "answer": "12: 4 length + 5 chars + 3 padding."
     },
     {
       "id": "p4l1-v2-076",
-      "question": "Quiz: XDR encoding of a full 5-int variable-length array?",
+      "question": "Lecture quiz: how many bytes does XDR need to encode a full variable-length array of 5 ints (not counting headers)?",
       "answer": "24 bytes: 4 length + 5 × 4 (no padding)."
     },
     {
@@ -397,7 +397,7 @@
     },
     {
       "id": "p4l1-v2-078",
-      "question": "What is the RMI server-side stub called?",
+      "question": "What is the Java RMI server-side stub called?",
       "answer": "A skeleton"
     },
     {
@@ -407,13 +407,59 @@
     },
     {
       "id": "p4l1-v2-080",
-      "question": "What are the 2 layers of the RMI runtime?",
+      "question": "What are the 2 layers of the Java RMI runtime?",
       "answer": "The remote reference layer and the transport layer."
     },
     {
       "id": "p4l1-v2-081",
-      "question": "What does RMI's remote reference layer provide?",
+      "question": "What does Java RMI's remote reference layer provide?",
       "answer": "Reference semantics: unicast, broadcast (first response or all matching), and more."
+    },
+    {
+      "id": "p4l1-v2-082",
+      "question": "RPC binding through one distributed online registry (e.g., an \"rpcregistry.com\"): what is its benefit and its cost?",
+      "answer": "Benefit: clients need just one well-known contact point and don't have to know which machine runs a service. Cost: a global registry service every server must register with and that must stay available."
+    },
+    {
+      "id": "p4l1-v2-083",
+      "question": "RPC binding through a per-machine registry: what is its benefit and its cost?",
+      "answer": "Benefit: simple; each registry knows only its own machine's services and hands out port numbers. Cost: the client must already know the server's machine address."
+    },
+    {
+      "id": "p4l1-v2-084",
+      "question": "Language-agnostic RPC IDL (like SunRPC's XDR): what is its benefit and its cost?",
+      "answer": "Benefit: clients and servers can be written in any language. Cost: programmers must learn a separate interface language."
+    },
+    {
+      "id": "p4l1-v2-085",
+      "question": "Language-specific RPC IDL (like Java RMI's use of Java): what is its benefit and its cost?",
+      "answer": "Benefit: programmers who know the language learn nothing new. Cost: it ties the system to that language, and others must learn it."
+    },
+    {
+      "id": "p4l1-v2-086",
+      "question": "RPC pointer arguments: what is the trade-off between disallowing them and serializing the pointed-to data?",
+      "answer": "Disallowing keeps the runtime simple but restricts interfaces. Serializing is flexible but costs more marshalling, and the server works on its own copy, not the caller's memory."
+    },
+    {
+      "id": "p4l1-v2-087",
+      "question": "Why can't RPC marshalling just copy an argument's in-memory bytes onto the wire?",
+      "answer": "Arguments can be scattered across memory and hold pointers into the caller's address space, and machines differ in byte order and type sizes; data must be encoded in an agreed format."
+    },
+    {
+      "id": "p4l1-v2-088",
+      "question": "How does an RPC runtime serialize a variable-size data structure, such as a variable-length array?",
+      "answer": "It writes a flat byte stream: the length first, then each element encoded by its type's rules, following pointers to copy what they point to. The receiver rebuilds the structure in its own memory.",
+      "memory": "XDR: 4-byte big-endian length, then elements, each padded to a multiple of 4 bytes."
+    },
+    {
+      "id": "p4l1-v2-089",
+      "question": "Why do RPC systems report failures with a special catch-all RPC error rather than precise causes?",
+      "answer": "Finding the exact cause (lost message, crash, overload, network) is too complex and often impossible, and the call may have partially succeeded."
+    },
+    {
+      "id": "p4l1-v2-090",
+      "question": "An RPC client times out and retries. What could go wrong, and what helps the server detect it?",
+      "answer": "The server may have already run the first request, so it could run twice. The request ID in the RPC header lets it detect repeated requests."
     }
   ]
 }

@@ -3,37 +3,37 @@
   "cards": [
     {
       "id": "p3l5-v2-001",
-      "question": "Toy shop analogy: what are the 3 parallels between a shipping department and OS I/O management?",
+      "question": "In the P3L5 lecture's toy-shop analogy, what are the 3 parallels between a shipping department and OS I/O management?",
       "answer": "Protocols (interfaces), dedicated handlers (drivers/interrupt handlers), and details hidden from core work (abstraction)."
     },
     {
       "id": "p3l5-v2-002",
-      "question": "Input, output, or both: keyboard and microphone?",
+      "question": "Lecture quiz: are a keyboard and a microphone input devices, output devices, or both?",
       "answer": "Input"
     },
     {
       "id": "p3l5-v2-003",
-      "question": "Input, output, or both: speaker and display?",
+      "question": "Lecture quiz: are a speaker and a display input devices, output devices, or both?",
       "answer": "Output"
     },
     {
       "id": "p3l5-v2-004",
-      "question": "Input, output, or both: hard disk, NIC, and flash card?",
+      "question": "Lecture quiz: are a hard disk, a NIC, and a flash card input devices, output devices, or both?",
       "answer": "Both"
     },
     {
       "id": "p3l5-v2-005",
-      "question": "What 3 kinds of control registers does a device expose to the CPU?",
+      "question": "What 3 kinds of control registers does an I/O device expose to the CPU?",
       "answer": "Command, data, and status registers."
     },
     {
       "id": "p3l5-v2-006",
-      "question": "What is a device's microcontroller?",
+      "question": "What is an I/O device's microcontroller?",
       "answer": "The device's own \"CPU\": it controls the operations on the device."
     },
     {
       "id": "p3l5-v2-007",
-      "question": "How do devices connect to the CPU complex?",
+      "question": "How do I/O devices connect to the CPU complex?",
       "answer": "Through a device controller on a CPU-device interconnect (e.g., PCI)."
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "id": "p3l5-v2-010",
-      "question": "Besides PCI, name 2 other buses mentioned.",
+      "question": "Besides PCI, which 2 other buses does the P3L5 lecture mention for connecting devices?",
       "answer": "SCSI bus (disks) and a peripheral bus (keyboards)."
     },
     {
@@ -63,12 +63,12 @@
     },
     {
       "id": "p3l5-v2-013",
-      "question": "What 2 things does the OS's standard driver framework achieve?",
+      "question": "What 2 things does the OS's standard device-driver framework achieve?",
       "answer": "Device independence and device diversity."
     },
     {
       "id": "p3l5-v2-014",
-      "question": "What are the 3 main device categories?",
+      "question": "What are the 3 main categories of I/O devices?",
       "answer": "Block, character, and network."
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "id": "p3l5-v2-018",
-      "question": "How does UNIX represent devices?",
+      "question": "How does UNIX represent I/O devices?",
       "answer": "As special files under /dev."
     },
     {
@@ -99,23 +99,23 @@
     },
     {
       "id": "p3l5-v2-020",
-      "question": "What do \"cat file > /dev/lp0\"-style commands do?",
+      "question": "What does a command like \"cat file > /dev/lp0\" do?",
       "answer": "Print to the first line printer."
     },
     {
       "id": "p3l5-v2-021",
-      "question": "Which pseudo-device discards all output?",
+      "question": "Which Linux pseudo-device discards all output written to it?",
       "answer": "/dev/null",
       "memory": "The black hole."
     },
     {
       "id": "p3l5-v2-022",
-      "question": "Which pseudo-device produces pseudo-random bytes?",
+      "question": "Which Linux pseudo-device produces pseudo-random bytes?",
       "answer": "/dev/random (and /dev/urandom)"
     },
     {
       "id": "p3l5-v2-023",
-      "question": "What are hda/sda and tty in /dev?",
+      "question": "In Linux's /dev, what are hda/sda and tty?",
       "answer": "hda/sda = disk drives (HDD, SSD, CD-ROM); tty = terminals."
     },
     {
@@ -131,27 +131,27 @@
     },
     {
       "id": "p3l5-v2-026",
-      "question": "What is the I/O port model?",
+      "question": "What is the I/O port model of device access?",
       "answer": "Special CPU instructions (x86 in/out) that name a device port directly."
     },
     {
       "id": "p3l5-v2-027",
-      "question": "What are the 2 ways a device can notify the CPU?",
+      "question": "What are the 2 ways a device can let the CPU know it has something?",
       "answer": "Interrupts, or the CPU polling the status register."
     },
     {
       "id": "p3l5-v2-028",
-      "question": "What are the costs of interrupts?",
+      "question": "What are the costs of a device notifying the CPU with interrupts?",
       "answer": "Handler overhead (masking, etc.) and cache pollution."
     },
     {
       "id": "p3l5-v2-029",
-      "question": "What is the benefit of interrupts?",
+      "question": "What is the benefit of a device notifying the CPU with interrupts?",
       "answer": "Immediate notification when the device has something."
     },
     {
       "id": "p3l5-v2-030",
-      "question": "What are the trade-offs of polling?",
+      "question": "What are the trade-offs of the CPU polling a device's status register?",
       "answer": "The OS picks convenient times (less cache pollution), but it adds delay; constant polling wastes CPU."
     },
     {
@@ -161,13 +161,13 @@
     },
     {
       "id": "p3l5-v2-032",
-      "question": "What hardware does PIO need?",
+      "question": "What hardware does programmed I/O (PIO) need?",
       "answer": "Nothing extra beyond the basic interconnect."
     },
     {
       "id": "p3l5-v2-033",
-      "question": "PIO: sending a 1500 B packet over an 8 B bus takes how many CPU accesses?",
-      "answer": "189: 1 command + ~188 data stores."
+      "question": "Programmed I/O: the NIC's data registers (and the bus) are 8 bytes wide. How many CPU accesses to device registers does sending a 1500-byte packet take?",
+      "answer": "189: 1 command + 1500 ÷ 8 ≈ 188 data stores."
     },
     {
       "id": "p3l5-v2-034",
@@ -177,43 +177,43 @@
     },
     {
       "id": "p3l5-v2-035",
-      "question": "DMA: what does the CPU do to send a packet?",
+      "question": "DMA: what does the CPU do to send a network packet?",
       "answer": "Write 1 command and configure the DMA controller with the buffer address and size."
     },
     {
       "id": "p3l5-v2-036",
-      "question": "When is PIO better than DMA?",
+      "question": "When is programmed I/O better than DMA?",
       "answer": "For small transfers, because configuring DMA costs more than a few stores."
     },
     {
       "id": "p3l5-v2-037",
-      "question": "What must be true of a DMA buffer?",
+      "question": "What must be true of a memory buffer used for DMA?",
       "answer": "It must be pinned in physical memory (non-swappable) until the transfer completes."
     },
     {
       "id": "p3l5-v2-038",
-      "question": "Quiz (1-cycle store, 5-cycle DMA setup, 8 B bus): best access method for a keyboard?",
+      "question": "Lecture quiz: a store to a device register costs 1 cycle, configuring the DMA controller costs 5 cycles, and the PCI bus is 8 bytes wide. Which access method is best for a keyboard?",
       "answer": "PIO (tiny transfers)"
     },
     {
       "id": "p3l5-v2-039",
-      "question": "Quiz (1-cycle store, 5-cycle DMA setup, 8 B bus): best access method for a NIC?",
+      "question": "Lecture quiz: a store to a device register costs 1 cycle, configuring the DMA controller costs 5 cycles, and the PCI bus is 8 bytes wide. Which access method is best for a NIC?",
       "answer": "It depends: PIO for packets needing fewer than 5 stores, DMA for larger ones."
     },
     {
       "id": "p3l5-v2-040",
-      "question": "What is the typical path from a process to a device?",
+      "question": "What is the typical path from a process to an I/O device?",
       "answer": "syscall → kernel stack (e.g., TCP/IP or file system) → device driver → device."
     },
     {
       "id": "p3l5-v2-041",
-      "question": "What is OS bypass?",
+      "question": "In device access, what is OS bypass?",
       "answer": "A user process accesses the device directly (via a user-level driver) after the OS maps its registers.",
       "memory": "The OS sets up the road, then gets out of the way."
     },
     {
       "id": "p3l5-v2-042",
-      "question": "With OS bypass, what control does the OS keep?",
+      "question": "With OS bypass, what control over the device does the OS keep?",
       "answer": "Coarse-grained control: enable/disable the device, grant permissions."
     },
     {
@@ -223,17 +223,17 @@
     },
     {
       "id": "p3l5-v2-044",
-      "question": "With OS bypass, who demultiplexes incoming data to processes?",
+      "question": "With OS bypass, who demultiplexes incoming data to the right process?",
       "answer": "The device itself (e.g., the NIC reads packet port numbers)."
     },
     {
       "id": "p3l5-v2-045",
-      "question": "What happens to a thread on synchronous I/O?",
+      "question": "What happens to a thread that issues synchronous I/O?",
       "answer": "It blocks on the device's wait queue until the response arrives."
     },
     {
       "id": "p3l5-v2-046",
-      "question": "What happens to a thread on asynchronous I/O?",
+      "question": "What happens to a thread that issues asynchronous I/O?",
       "answer": "It continues; it later checks for results or is notified when they're ready."
     },
     {
@@ -243,7 +243,7 @@
     },
     {
       "id": "p3l5-v2-048",
-      "question": "What does a file system do?",
+      "question": "In the block device stack, what does a file system do?",
       "answer": "Maps file operations to device blocks, including location and permission checks."
     },
     {
@@ -253,12 +253,12 @@
     },
     {
       "id": "p3l5-v2-050",
-      "question": "What does the generic block layer do?",
+      "question": "In the Linux block device stack, what does the generic block layer do?",
       "answer": "Presents one standard interface to all block devices, hiding driver differences (errors, protocols)."
     },
     {
       "id": "p3l5-v2-051",
-      "question": "What does a block-device read travel through?",
+      "question": "Which layers does a read from a block device travel through?",
       "answer": "POSIX API → file system → generic block layer → driver → device."
     },
     {
@@ -268,23 +268,23 @@
     },
     {
       "id": "p3l5-v2-053",
-      "question": "Name the 4 key VFS abstractions.",
+      "question": "Name the 4 key Linux VFS abstractions.",
       "answer": "File, inode, dentry, superblock."
     },
     {
       "id": "p3l5-v2-054",
-      "question": "How does the OS represent an open file?",
+      "question": "How does the OS represent a file a process has opened?",
       "answer": "With a file descriptor, created on open."
     },
     {
       "id": "p3l5-v2-055",
-      "question": "What is an inode?",
+      "question": "In a UNIX file system, what is an inode?",
       "answer": "A persistent per-file index: list of data blocks + metadata (permissions, size, lock).",
       "memory": "inode = index node: a file's table of contents of block addresses."
     },
     {
       "id": "p3l5-v2-056",
-      "question": "Why is the inode needed?",
+      "question": "Why do UNIX file systems need inodes?",
       "answer": "A file's blocks needn't be contiguous on disk."
     },
     {
@@ -294,39 +294,39 @@
     },
     {
       "id": "p3l5-v2-058",
-      "question": "What is a dentry?",
+      "question": "In the Linux VFS, what is a dentry?",
       "answer": "A directory entry: one path component (e.g., /, /users, /users/ada).",
       "memory": "dentry cache = remembered directions, so you don't re-walk the whole path."
     },
     {
       "id": "p3l5-v2-059",
-      "question": "What is the dentry cache for?",
+      "question": "What is the VFS dentry cache for?",
       "answer": "Avoid re-walking the path to find files in recently visited directories."
     },
     {
       "id": "p3l5-v2-060",
-      "question": "Is the dentry persistent on disk?",
+      "question": "Is a VFS dentry stored persistently on disk?",
       "answer": "No. It is soft state kept only in memory."
     },
     {
       "id": "p3l5-v2-061",
-      "question": "What is the superblock?",
+      "question": "In a file system, what is the superblock?",
       "answer": "File-system-specific map of how data, inodes, and free blocks are laid out on the device.",
       "memory": "Superblock = the map of the whole file system."
     },
     {
       "id": "p3l5-v2-062",
-      "question": "Which VFS structures live on disk?",
+      "question": "Which Linux VFS structures have an on-disk form?",
       "answer": "Files, inodes, and the superblock (not dentries)."
     },
     {
       "id": "p3l5-v2-063",
-      "question": "What does ext2 stand for?",
+      "question": "What does the Linux file system name ext2 stand for?",
       "answer": "Second Extended Filesystem"
     },
     {
       "id": "p3l5-v2-064",
-      "question": "What does ext2 block 0 hold?",
+      "question": "What does block 0 of an ext2 partition hold?",
       "answer": "It isn't used by Linux (often boot code)."
     },
     {
@@ -336,12 +336,12 @@
     },
     {
       "id": "p3l5-v2-066",
-      "question": "What does the ext2 group descriptor contain?",
+      "question": "What does an ext2 group descriptor contain?",
       "answer": "Bitmap locations, free-inode count, and directory count."
     },
     {
       "id": "p3l5-v2-067",
-      "question": "What are the ext2 bitmaps for?",
+      "question": "What are the bitmaps in an ext2 block group for?",
       "answer": "Quickly finding free inodes and data blocks."
     },
     {
@@ -351,92 +351,141 @@
     },
     {
       "id": "p3l5-v2-069",
-      "question": "How is a file uniquely identified in the VFS?",
+      "question": "How is a file uniquely identified in the Linux VFS?",
       "answer": "By its inode number."
     },
     {
       "id": "p3l5-v2-070",
-      "question": "Pros of an inode with only a flat list of block pointers?",
+      "question": "What are the benefits of an inode that holds only a flat list of direct block pointers?",
       "answer": "Easy sequential and random access."
     },
     {
       "id": "p3l5-v2-071",
-      "question": "Con of an inode with only a flat list of block pointers?",
+      "question": "What is the drawback of an inode that holds only a flat list of direct block pointers?",
       "answer": "Small maximum file size: 128 B inode, 4 B pointers, 1 KB blocks = 32 KB."
     },
     {
       "id": "p3l5-v2-072",
-      "question": "What is an indirect pointer?",
+      "question": "In an inode, what is an indirect pointer?",
       "answer": "A pointer to a block full of block pointers.",
       "memory": "A pointer to a page full of pointers: an index for your index."
     },
     {
       "id": "p3l5-v2-073",
-      "question": "With 1 KB blocks and 4 B pointers, how much does a single indirect pointer cover?",
+      "question": "With 1 KB blocks and 4-byte block pointers, how much file data does one single-indirect pointer cover?",
       "answer": "256 KB (256 pointers × 1 KB)"
     },
     {
       "id": "p3l5-v2-074",
-      "question": "With 1 KB blocks and 4 B pointers, how much does a double indirect pointer cover?",
+      "question": "With 1 KB blocks and 4-byte block pointers, how much file data does one double-indirect pointer cover?",
       "answer": "64 MB (256 × 256 × 1 KB)"
     },
     {
       "id": "p3l5-v2-075",
-      "question": "What is the cost of indirect pointers?",
+      "question": "What is the performance cost of indirect pointers in an inode?",
       "answer": "More disk accesses: up to 4 with double indirect, vs 2 with direct."
     },
     {
       "id": "p3l5-v2-076",
-      "question": "Quiz: 12 direct + single, double, and triple indirect pointers; 4 B pointers; 1 KB blocks. What is the max file size?",
+      "question": "Lecture inode quiz: an inode has 12 direct block pointers plus one single, one double, and one triple indirect pointer; every pointer is 4 bytes. With 1 KB blocks, what is the maximum file size?",
       "answer": "≈ 16 GB",
       "memory": "(12 + 256 + 256² + 256³) × 1 KB"
     },
     {
       "id": "p3l5-v2-077",
-      "question": "Quiz: the same inode with 8 KB blocks. What is the max file size?",
-      "answer": "≈ 64 TB (2K pointers per block)"
+      "question": "Lecture inode quiz: an inode has 12 direct block pointers plus one single, one double, and one triple indirect pointer; every pointer is 4 bytes. With 8 KB blocks, what is the maximum file size?",
+      "answer": "≈ 64 TB: 8 KB ÷ 4 B = 2K pointers per block, and (12 + 2K + 2K² + 2K³) × 8 KB ≈ 2^46 B."
     },
     {
       "id": "p3l5-v2-078",
-      "question": "What is the buffer cache?",
+      "question": "In a file system, what is the buffer cache?",
       "answer": "An in-memory cache of file data that reduces disk accesses."
     },
     {
       "id": "p3l5-v2-079",
-      "question": "Which syscall flushes cached file changes to disk?",
+      "question": "Which system call flushes a file's cached changes to disk?",
       "answer": "fsync()"
     },
     {
       "id": "p3l5-v2-080",
-      "question": "What does I/O scheduling do?",
+      "question": "What does disk I/O scheduling do?",
       "answer": "Reorders disk requests to maximize sequential access (e.g., with the head at 15, write 17 before 25)."
     },
     {
       "id": "p3l5-v2-081",
-      "question": "What is prefetching?",
+      "question": "In a file system, what is prefetching?",
       "answer": "Reading extra nearby blocks on an access, exploiting locality.",
       "memory": "You asked for block 5, so blocks 6 and 7 come along too."
     },
     {
       "id": "p3l5-v2-082",
-      "question": "What is the trade-off of prefetching?",
+      "question": "What is the trade-off of file-system prefetching?",
       "answer": "More disk bandwidth for a higher cache hit rate (lower latency)."
     },
     {
       "id": "p3l5-v2-083",
-      "question": "What is journaling?",
+      "question": "In a file system, what is journaling?",
       "answer": "Writing updates sequentially to a log first, then applying them to their real locations later.",
       "memory": "Scribble it in a notebook now (fast, sequential); file it properly later."
     },
     {
       "id": "p3l5-v2-084",
-      "question": "Why journal instead of only buffering writes?",
+      "question": "Why journal writes instead of only buffering them in memory?",
       "answer": "Buffered writes are lost on a crash; the log persists them with sequential I/O."
     },
     {
       "id": "p3l5-v2-085",
       "question": "Which Linux file systems use journaling?",
       "answer": "ext3 and ext4"
+    },
+    {
+      "id": "p3l5-v2-086",
+      "question": "How does the CPU's work for a device transfer grow with the transfer's size under programmed I/O, and under DMA?",
+      "answer": "PIO: the CPU moves every word, so its work grows with the data size. DMA: the CPU writes a command and configures the DMA controller once, whatever the size.",
+      "memory": "DMA needs a DMA controller and pinned buffers; PIO needs nothing extra."
+    },
+    {
+      "id": "p3l5-v2-087",
+      "question": "A process is blocked waiting on a device read. What happens when the device finishes?",
+      "answer": "The device raises an interrupt (or the OS polls its status); the driver's handler runs, the data (DMA'd or read via PIO) moves up the kernel stack, and the waiting thread is woken and gets its data.",
+      "memory": "Receive = interrupt → driver → kernel stack (TCP/IP or file system) → wake the blocked thread."
+    },
+    {
+      "id": "p3l5-v2-088",
+      "question": "How large can a whole file system be if block pointers are 4 bytes and blocks are 1 KB?",
+      "answer": "2^32 blocks × 1 KB = 4 TB: the pointer width limits how many blocks can be addressed.",
+      "memory": "Max file system size = 2^(pointer bits) × block size."
+    },
+    {
+      "id": "p3l5-v2-089",
+      "question": "Going from 1 KB to 8 KB blocks (4-byte pointers, 12 direct + single, double, triple indirect) raises the maximum file size from 16 GB to 64 TB. Why far more than 8×?",
+      "answer": "Each block also holds 8× more pointers (256 → 2K), and the triple-indirect term grows with the cube of that, then is multiplied by the 8× bigger block.",
+      "memory": "≈ 8³ × 8 = 4096×."
+    },
+    {
+      "id": "p3l5-v2-090",
+      "question": "File-system optimizations: how does the buffer cache change how much the disk is accessed?",
+      "answer": "Reads that hit the cache skip the disk, and repeated writes to cached blocks are combined into one periodic flush (fsync)."
+    },
+    {
+      "id": "p3l5-v2-091",
+      "question": "File-system optimizations: how does I/O scheduling change disk access?",
+      "answer": "Same requests, reordered to be as sequential as possible, so there's less slow disk-head movement."
+    },
+    {
+      "id": "p3l5-v2-092",
+      "question": "File-system optimizations: how does prefetching change disk access?",
+      "answer": "Each access reads extra nearby blocks (more bandwidth), so later reads hit the cache and fewer separate accesses are needed."
+    },
+    {
+      "id": "p3l5-v2-093",
+      "question": "File-system optimizations: how does journaling change disk access?",
+      "answer": "Random in-place writes become fast sequential log appends that survive a crash; the log is applied to the real locations later."
+    },
+    {
+      "id": "p3l5-v2-094",
+      "question": "Why must a file system's journal be applied to the proper disk locations periodically?",
+      "answer": "Otherwise the log grows without bound and finding a file's current data becomes very hard."
     }
   ]
 }

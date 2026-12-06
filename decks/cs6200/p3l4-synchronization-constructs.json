@@ -8,7 +8,7 @@
     },
     {
       "id": "p3l4-v2-002",
-      "question": "Toy shop: what are the 2 ways an elf can wait for a co-worker?",
+      "question": "In the P3L4 lecture's toy-shop analogy, what are the 2 ways an elf can wait for a co-worker to finish?",
       "answer": "Keep asking \"are you done?\" (spinning), or wait to be told (signaling)."
     },
     {
@@ -19,17 +19,17 @@
     },
     {
       "id": "p3l4-v2-004",
-      "question": "When does a spinning thread stop spinning without getting the lock?",
+      "question": "A thread is spinning on a busy spinlock. When does it stop spinning without getting the lock?",
       "answer": "When it is preempted (its timeslice expires or a higher-priority thread arrives)."
     },
     {
       "id": "p3l4-v2-005",
-      "question": "Why are spinlocks important despite wasting cycles?",
+      "question": "Why are spinlocks important even though spinning wastes CPU cycles?",
       "answer": "They're the basic building block for more complex synchronization constructs."
     },
     {
       "id": "p3l4-v2-006",
-      "question": "What is a semaphore?",
+      "question": "In synchronization, what is a semaphore?",
       "answer": "An integer counter: wait decrements it (or blocks at 0); post increments it.",
       "memory": "A parking lot with N spaces: wait takes a space; post frees one."
     },
@@ -50,66 +50,66 @@
     },
     {
       "id": "p3l4-v2-010",
-      "question": "What do P and V stand for?",
+      "question": "In Dijkstra's semaphores, what do the operations P and V stand for?",
       "answer": "P = proberen (\"to test/try\", wait); V = verhogen (\"to increase\", post).",
       "memory": "P = \"Please wait\", V = \"Vacate\". Dutch roots."
     },
     {
       "id": "p3l4-v2-011",
-      "question": "POSIX semaphore type and header?",
+      "question": "What is the POSIX semaphore type, and which header declares it?",
       "answer": "sem_t in semaphore.h"
     },
     {
       "id": "p3l4-v2-012",
-      "question": "POSIX semaphore calls?",
+      "question": "Which calls initialize, wait on, and post a POSIX semaphore?",
       "answer": "sem_init(), sem_wait(), sem_post()"
     },
     {
       "id": "p3l4-v2-013",
-      "question": "What does sem_init()'s pshared flag control?",
+      "question": "What does the pshared argument of POSIX sem_init() control?",
       "answer": "Whether the semaphore is shared across processes (non-zero) or only among threads (0)."
     },
     {
       "id": "p3l4-v2-014",
-      "question": "How do you initialize a POSIX semaphore to act as a mutex among threads of one process?",
+      "question": "Lecture quiz: how do you initialize a POSIX semaphore so it acts as a mutex among the threads of one process?",
       "answer": "sem_init(&s, 0, 1)",
       "memory": "0 = not process-shared; 1 = one thread at a time."
     },
     {
       "id": "p3l4-v2-015",
-      "question": "Why use a reader/writer lock?",
+      "question": "Why use a reader/writer lock instead of a plain mutex?",
       "answer": "Reads can share access; writes need exclusive access.",
       "memory": "A library: many readers at once, but only one editor, alone."
     },
     {
       "id": "p3l4-v2-016",
-      "question": "Linux reader/writer lock calls?",
+      "question": "Which Linux kernel calls acquire and release a reader/writer lock (rwlock_t)?",
       "answer": "read_lock/read_unlock and write_lock/write_unlock on an rwlock_t."
     },
     {
       "id": "p3l4-v2-017",
-      "question": "What are reader/writer locks also called?",
+      "question": "What are the read and write modes of a reader/writer lock also called?",
       "answer": "Shared locks (read) and exclusive locks (write)."
     },
     {
       "id": "p3l4-v2-018",
-      "question": "Name 2 ways reader/writer lock implementations differ.",
+      "question": "Name 2 ways reader/writer lock implementations differ from each other.",
       "answer": "Recursive read_unlock semantics, and priority (e.g., reader upgrade, blocking readers for a waiting writer)."
     },
     {
       "id": "p3l4-v2-019",
-      "question": "What is a monitor?",
+      "question": "In synchronization, what is a monitor?",
       "answer": "A high-level construct that specifies the resource, entry procedures, and CVs; locking and signaling happen on entry and exit.",
       "memory": "A monitor is a room with a bouncer: lock on entry, unlock on exit, automatically."
     },
     {
       "id": "p3l4-v2-020",
-      "question": "What problem do monitors solve?",
+      "question": "What problem do monitors solve compared with raw mutexes and condition variables?",
       "answer": "Errors from manually pairing lock/unlock and wait/signal."
     },
     {
       "id": "p3l4-v2-021",
-      "question": "Which language first had monitors?",
+      "question": "Which programming language first had monitors?",
       "answer": "MESA (Xerox PARC)"
     },
     {
@@ -120,28 +120,28 @@
     },
     {
       "id": "p3l4-v2-023",
-      "question": "What are serializers?",
+      "question": "In synchronization, what are serializers?",
       "answer": "A construct that makes priorities easy to specify and hides explicit signaling and CVs."
     },
     {
       "id": "p3l4-v2-024",
-      "question": "What are path expressions?",
+      "question": "In synchronization, what are path expressions?",
       "answer": "A regular expression describing allowed access patterns (e.g., many reads OR one write)."
     },
     {
       "id": "p3l4-v2-025",
-      "question": "What is a barrier?",
+      "question": "In synchronization, what is a barrier?",
       "answer": "Blocks all threads until n threads arrive.",
       "memory": "The reverse of a semaphore: a semaphore lets n through; a barrier waits for n."
     },
     {
       "id": "p3l4-v2-026",
-      "question": "What is a rendezvous point?",
+      "question": "In synchronization, what is a rendezvous point?",
       "answer": "A point where multiple threads wait to meet before continuing."
     },
     {
       "id": "p3l4-v2-027",
-      "question": "What is wait-free synchronization?",
+      "question": "In synchronization, what is wait-free synchronization?",
       "answer": "An optimistic approach that avoids explicit locks, betting there won't be conflicts."
     },
     {
@@ -151,193 +151,194 @@
     },
     {
       "id": "p3l4-v2-029",
-      "question": "What do all synchronization constructs ultimately need?",
+      "question": "What does every synchronization construct ultimately rely on?",
       "answer": "Hardware atomic instructions."
     },
     {
       "id": "p3l4-v2-030",
-      "question": "Why is \"while (lock == busy); lock = busy;\" incorrect?",
+      "question": "Lecture spinlock quiz: why is \"while (lock == busy); lock = busy;\" an incorrect spinlock?",
       "answer": "Two threads can both see \"free\" and both set \"busy\", so both enter."
     },
     {
       "id": "p3l4-v2-031",
-      "question": "Can a correct spinlock be written purely in software (check then set)?",
+      "question": "Can a correct spinlock be written purely in software (check the lock, then set it)?",
       "answer": "No. Check-and-set must be atomic, which needs hardware support."
     },
     {
       "id": "p3l4-v2-032",
-      "question": "Name 3 atomic instructions.",
+      "question": "Name 3 hardware atomic instructions.",
       "answer": "test_and_set, read_and_increment, compare_and_swap"
     },
     {
       "id": "p3l4-v2-033",
-      "question": "What does test_and_set(lock) do?",
+      "question": "What does the atomic test_and_set(lock) do?",
       "answer": "Atomically returns the old value and sets the lock to 1 (busy)."
     },
     {
       "id": "p3l4-v2-034",
-      "question": "Why must synchronization code be ported between platforms?",
+      "question": "Why must synchronization code often be ported between hardware platforms?",
       "answer": "Different hardware supports different atomics, with different efficiencies."
     },
     {
       "id": "p3l4-v2-035",
-      "question": "What is an SMP?",
+      "question": "What is an SMP (symmetric multiprocessor)?",
       "answer": "A shared-memory (symmetric) multiprocessor: multiple CPUs sharing memory."
     },
     {
       "id": "p3l4-v2-036",
-      "question": "Bus vs interconnect: how many memory references can be in flight?",
+      "question": "In a shared-memory multiprocessor, how many memory references can be in flight with a shared bus, and with an interconnect?",
       "answer": "Bus: one at a time. Interconnect: several (to different memory modules)."
     },
     {
       "id": "p3l4-v2-037",
-      "question": "What is no-write-to-cache?",
+      "question": "Multiprocessor caches: what is the no-write-to-cache write policy?",
       "answer": "Writes go straight to memory and any cached copy is invalidated."
     },
     {
       "id": "p3l4-v2-038",
-      "question": "What is write-through?",
+      "question": "Multiprocessor caches: what is the write-through write policy?",
       "answer": "Writes update both the cache and memory."
     },
     {
       "id": "p3l4-v2-039",
-      "question": "What is write-back?",
+      "question": "Multiprocessor caches: what is the write-back write policy?",
       "answer": "Writes update the cache; memory is updated later (e.g., on eviction)."
     },
     {
       "id": "p3l4-v2-040",
-      "question": "What is a non-cache-coherent architecture?",
+      "question": "What is a non-cache-coherent (NCC) multiprocessor architecture?",
       "answer": "Hardware doesn't keep caches consistent; software must."
     },
     {
       "id": "p3l4-v2-041",
-      "question": "What does write-invalidate do?",
+      "question": "Cache coherence: what does a write-invalidate protocol do?",
       "answer": "A write invalidates other caches' copies of that address.",
       "memory": "Invalidate = \"your copy is stale, throw it out.\" Update = \"here's the new value.\""
     },
     {
       "id": "p3l4-v2-042",
-      "question": "What does write-update do?",
+      "question": "Cache coherence: what does a write-update protocol do?",
       "answer": "A write pushes the new value into other caches' copies."
     },
     {
       "id": "p3l4-v2-043",
-      "question": "What is the advantage of write-invalidate?",
+      "question": "What is the advantage of a write-invalidate cache-coherence protocol?",
       "answer": "Less bandwidth (sends only the address), and the cost amortizes over repeated writes."
     },
     {
       "id": "p3l4-v2-044",
-      "question": "What is the advantage of write-update?",
+      "question": "What is the advantage of a write-update cache-coherence protocol?",
       "answer": "Other CPUs see the new value immediately (a cache hit)."
     },
     {
       "id": "p3l4-v2-045",
-      "question": "Can a programmer choose write-invalidate or write-update?",
+      "question": "Can a programmer choose between write-invalidate and write-update cache coherence?",
       "answer": "No. It's fixed by the hardware."
     },
     {
       "id": "p3l4-v2-046",
-      "question": "Why do atomic instructions bypass the cache?",
+      "question": "On a cache-coherent multiprocessor, why do atomic instructions bypass the caches?",
       "answer": "To order all atomics at the memory controller, which makes correctness easy.",
       "memory": "One place (the memory controller) decides the order, so there's no confusion."
     },
     {
       "id": "p3l4-v2-047",
-      "question": "Why are atomics expensive on SMPs?",
+      "question": "Why are atomic instructions more expensive on an SMP than on a single CPU?",
       "answer": "They go to memory, contend on the bus, and always trigger coherence traffic."
     },
     {
       "id": "p3l4-v2-048",
-      "question": "What are the 3 spinlock performance goals?",
+      "question": "What are Anderson's 3 performance goals for a spinlock?",
       "answer": "Low latency, low delay (waiting time), and low contention.",
       "memory": "\"LDC\": Latency, Delay, Contention."
     },
     {
       "id": "p3l4-v2-049",
-      "question": "What is spinlock latency?",
+      "question": "Spinlock performance: what is latency?",
       "answer": "Time to acquire a free lock (ideally 1 atomic)."
     },
     {
       "id": "p3l4-v2-050",
-      "question": "What is spinlock delay?",
+      "question": "Spinlock performance: what is delay (waiting time)?",
       "answer": "Time from the lock being released to a spinner acquiring it."
     },
     {
       "id": "p3l4-v2-051",
-      "question": "Which spinlock goals conflict?",
-      "answer": "Latency ↔ contention, and delay ↔ contention."
+      "question": "Lecture quiz: which of the spinlock goals (low latency, low delay, low contention) conflict with each other?",
+      "answer": "Latency ↔ contention, and delay ↔ contention. Latency vs delay depends on the algorithm.",
+      "memory": "Attempting the atomic sooner or spinning harder both add traffic."
     },
     {
       "id": "p3l4-v2-052",
-      "question": "test_and_set spinlock: latency, delay, contention?",
+      "question": "How does the basic test_and_set spinlock (spinning on the atomic itself) rate on latency, delay, and contention?",
       "answer": "Latency: great. Delay: good. Contention: terrible (every spin is an atomic to memory)."
     },
     {
       "id": "p3l4-v2-053",
-      "question": "What is the main advantage of the test_and_set spinlock?",
+      "question": "What is the main advantage of the basic test_and_set spinlock?",
       "answer": "Portability: nearly all hardware supports test_and_set.",
       "memory": "Simple and portable, but everyone hammers memory while spinning."
     },
     {
       "id": "p3l4-v2-054",
-      "question": "What is the test-and-test-and-set spinlock also called?",
+      "question": "What does Anderson's paper call the test-and-test-and-set spinlock?",
       "answer": "Spin on read (Anderson's term: \"spin-on-read\")."
     },
     {
       "id": "p3l4-v2-055",
-      "question": "How does test-and-test-and-set work?",
+      "question": "How does the test-and-test-and-set (spin-on-read) spinlock work?",
       "answer": "Spin on the cached value; attempt test_and_set only when it looks free.",
       "memory": "while (lock == busy || test_and_set(lock) == busy);"
     },
     {
       "id": "p3l4-v2-056",
-      "question": "Where does test-and-test-and-set perform worst, and why?",
+      "question": "On which cache-coherence protocol does the test-and-test-and-set spinlock perform worst, and why?",
       "answer": "Write-invalidate: every atomic invalidates all spinners' caches, forcing memory reads."
     },
     {
       "id": "p3l4-v2-057",
-      "question": "Test-and-test-and-set contention on release, with write-update?",
+      "question": "Lecture quiz: test-and-test-and-set spinlock on an N-CPU SMP with write-update caches. What is the memory contention when the lock is released?",
       "answer": "O(N)"
     },
     {
       "id": "p3l4-v2-058",
-      "question": "Test-and-test-and-set contention on release, with write-invalidate?",
+      "question": "Lecture quiz: test-and-test-and-set spinlock on an N-CPU SMP with write-invalidate caches. What is the memory contention when the lock is released?",
       "answer": "O(N²)",
       "memory": "Everyone rereads, many try test_and_set, and each attempt invalidates everyone again."
     },
     {
       "id": "p3l4-v2-059",
-      "question": "Why add a delay after the lock is released?",
+      "question": "Delay-based spinlocks: why wait a little after seeing the lock released before trying test_and_set?",
       "answer": "So not every spinner fires test_and_set at the same moment."
     },
     {
       "id": "p3l4-v2-060",
-      "question": "What is the downside of delay-based spinlocks?",
+      "question": "What is the downside of a spinlock that delays after the lock is released?",
       "answer": "Worse delay: time is wasted when there's no contention."
     },
     {
       "id": "p3l4-v2-061",
-      "question": "Delay after every lock reference: pro and con?",
+      "question": "A spinlock that delays after every lock reference (every loop iteration): what is its benefit and its cost?",
       "answer": "Pro: works without cache coherence. Con: even more delay."
     },
     {
       "id": "p3l4-v2-062",
-      "question": "Static delay: how is it chosen, and what is the drawback?",
+      "question": "Delay-based spinlocks with a static delay: how is the delay chosen, and what is the drawback?",
       "answer": "Fixed per CPU (e.g., CPU ID × critical-section length); wastes time under low contention."
     },
     {
       "id": "p3l4-v2-063",
-      "question": "Dynamic delay: how is it chosen?",
+      "question": "Delay-based spinlocks with a dynamic delay: how is the delay chosen?",
       "answer": "Random backoff, with the range based on perceived contention."
     },
     {
       "id": "p3l4-v2-064",
-      "question": "How can a spinlock estimate contention?",
+      "question": "How can a dynamic-delay spinlock estimate how much contention there is?",
       "answer": "Count failed test_and_set attempts."
     },
     {
       "id": "p3l4-v2-065",
-      "question": "What is the pitfall of growing the delay on failed attempts?",
+      "question": "Dynamic-delay spinlock: what is the pitfall of growing the delay after each failed attempt?",
       "answer": "A long critical section looks like contention and inflates the delay."
     },
     {
@@ -348,78 +349,130 @@
     },
     {
       "id": "p3l4-v2-067",
-      "question": "Queueing lock: what are its data structures?",
+      "question": "Anderson's queueing lock: what are its data structures?",
       "answer": "A flags array (one per CPU: has-lock / must-wait) plus a queuelast index."
     },
     {
       "id": "p3l4-v2-068",
-      "question": "Queueing lock: how does a thread get its place?",
+      "question": "Anderson's queueing lock: how does an arriving thread get its place in line?",
       "answer": "Atomic read_and_increment on queuelast (mod N) returns its ticket."
     },
     {
       "id": "p3l4-v2-069",
-      "question": "Queueing lock: how is the lock released?",
+      "question": "Anderson's queueing lock: how does the holder release the lock?",
       "answer": "Set own flag to must-wait, then set flags[myplace+1] to has-lock."
     },
     {
       "id": "p3l4-v2-070",
-      "question": "Queueing lock: latency, delay, contention?",
+      "question": "How does Anderson's queueing lock rate on latency, delay, and contention?",
       "answer": "Latency: worse (complex atomic). Delay: great (direct handoff). Contention: best."
     },
     {
       "id": "p3l4-v2-071",
-      "question": "Why does the queueing lock's atomic not disturb spinners?",
+      "question": "Anderson's queueing lock: why doesn't the atomic instruction disturb the threads that are spinning?",
       "answer": "The atomic hits queuelast; spinners spin on separate flag elements."
     },
     {
       "id": "p3l4-v2-072",
-      "question": "Queueing lock: what 2 hardware requirements make it work well?",
+      "question": "Anderson's queueing lock: what 2 hardware conditions make it work well?",
       "answer": "A cache-coherent architecture, and each flag in its own cache line."
     },
     {
       "id": "p3l4-v2-073",
-      "question": "What is the space cost of the queueing lock?",
+      "question": "What is the space cost of Anderson's queueing lock?",
       "answer": "N entries, each padded to a cache line (not 1 word)."
     },
     {
       "id": "p3l4-v2-074",
-      "question": "Queueing lock with 32 CPUs: how big is the array?",
+      "question": "Lecture quiz: Anderson's queueing lock on a 32-CPU system (each flag is has-lock or must-wait). How big is the flags array: 32 bits, 32 bytes, or neither?",
       "answer": "Neither 32 bits nor 32 bytes: 32 × cache-line size (e.g., 32 × 64 B)."
     },
     {
       "id": "p3l4-v2-075",
-      "question": "Anderson's experiment: what was the platform?",
+      "question": "Anderson's spinlock experiments: what platform did they run on?",
       "answer": "Sequent Symmetry: 20 CPUs, cache-coherent, write-invalidate."
     },
     {
       "id": "p3l4-v2-076",
-      "question": "Under high load, which spinlock was best? Which was worst?",
+      "question": "Anderson's spinlock experiments (20 CPUs, write-invalidate), high load: which spinlock was best, and which was worst?",
       "answer": "Best: queueing lock. Worst: test-and-test-and-set (spin on read)."
     },
     {
       "id": "p3l4-v2-077",
-      "question": "Under high load, static vs dynamic delay?",
+      "question": "Anderson's spinlock experiments, high load: which did better, a static delay or a dynamic delay?",
       "answer": "Static is slightly better (fewer random collisions)."
     },
     {
       "id": "p3l4-v2-078",
-      "question": "Under high load, delay after each reference vs after release?",
+      "question": "Anderson's spinlock experiments, high load: which did better, delaying after every reference or delaying only after release?",
       "answer": "After each reference is slightly better (fewer invalidations)."
     },
     {
       "id": "p3l4-v2-079",
-      "question": "Under light load, which spinlock performed well? Which was worst?",
+      "question": "Anderson's spinlock experiments, light load: which spinlock did well, and which was worst?",
       "answer": "test-and-test-and-set did well (low latency); the queueing lock was worst (high latency)."
     },
     {
       "id": "p3l4-v2-080",
-      "question": "Under light load, static vs dynamic delay?",
+      "question": "Anderson's spinlock experiments, light load: which did better, a static delay or a dynamic delay?",
       "answer": "Dynamic is better (lower delay)."
     },
     {
       "id": "p3l4-v2-081",
-      "question": "What is the takeaway from Anderson's results?",
+      "question": "What is the takeaway from Anderson's spinlock performance results?",
       "answer": "No single best design; it depends on the workload and architecture."
+    },
+    {
+      "id": "p3l4-v2-082",
+      "question": "Anderson's spinlock evolution: what problem with the basic test_and_set spinlock does test-and-test-and-set (spin on read) fix?",
+      "answer": "Spinning on the atomic sends every iteration to memory (atomics bypass caches), causing heavy contention. Spin-on-read spins on the cached copy and tries the atomic only when the lock looks free."
+    },
+    {
+      "id": "p3l4-v2-083",
+      "question": "Anderson's spinlock evolution: what problem with test-and-test-and-set do delay-based spinlocks fix?",
+      "answer": "On release, every spinner sees the lock free at once and they all try test_and_set at once (O(N²) traffic with write-invalidate). A delay staggers their attempts."
+    },
+    {
+      "id": "p3l4-v2-084",
+      "question": "Anderson's spinlock evolution: what problem with delay-based spinlocks does the queueing lock fix?",
+      "answer": "Everyone still sees the lock become free at the same time, and delays waste time when there's no contention. The queueing lock gives each waiter a private flag, so only the next thread sees the release (direct handoff)."
+    },
+    {
+      "id": "p3l4-v2-085",
+      "question": "What new costs does Anderson's queueing lock introduce compared with test_and_set spinlocks?",
+      "answer": "It needs read_and_increment (less widely supported than test_and_set), has higher latency, and needs N cache-line-sized flags plus cache coherence."
+    },
+    {
+      "id": "p3l4-v2-086",
+      "question": "When is a spinlock a better choice than a blocking mutex?",
+      "answer": "On a multiprocessor, when critical sections are short (shorter than about two context switches), so spinning briefly costs less than blocking and being woken."
+    },
+    {
+      "id": "p3l4-v2-087",
+      "question": "Would you replace every mutex with a spinlock? Why or why not?",
+      "answer": "No. For long critical sections, or on a single CPU (where the owner can't run while you spin), spinning burns CPU that blocking would give to other threads.",
+      "memory": "Spinlocks are a building block for mutexes, not a drop-in replacement."
+    },
+    {
+      "id": "p3l4-v2-088",
+      "question": "Why does a reader/writer lock allow more concurrency than a mutex?",
+      "answer": "It distinguishes shared (read) access from exclusive (write) access, so many readers can hold it at once; a mutex serializes every access."
+    },
+    {
+      "id": "p3l4-v2-089",
+      "question": "What makes higher-level constructs like reader/writer locks and monitors more powerful than spinlocks, or mutexes with condition variables?",
+      "answer": "They express the access policy directly (shared vs exclusive, entry procedures) and handle locking and signaling for you, which means more expressive power and fewer bugs.",
+      "memory": "Mutex + CV needed helper variables (e.g., resource_counter) to express readers/writer rules."
+    },
+    {
+      "id": "p3l4-v2-090",
+      "question": "Why do mutexes and condition variables lack expressive power, according to the P3L4 lecture?",
+      "answer": "They can't directly express conditions like reader/writer access or priorities; programmers must add helper variables and extra logic."
+    },
+    {
+      "id": "p3l4-v2-091",
+      "question": "Even when the value at an address doesn't change, why does an atomic instruction on a cache-coherent SMP still generate coherence traffic?",
+      "answer": "To guarantee atomicity safely, every atomic updates or invalidates all cached copies of that address."
     }
   ]
 }

@@ -3,12 +3,12 @@
   "cards": [
     {
       "id": "p4l4-v2-001",
-      "question": "About how many data centers existed in 2011, and how much space did they use?",
+      "question": "Lecture quiz: about how many data centers existed worldwide in 2011, and how much floor space did they use?",
       "answer": "~510,000 data centers, ~285.5 million sq ft."
     },
     {
       "id": "p4l4-v2-002",
-      "question": "What is an internet service?",
+      "question": "In the P4L4 lecture, what is an internet service?",
       "answer": "Any service accessible through a web interface (e.g., weather, email, banking)."
     },
     {
@@ -19,94 +19,94 @@
     },
     {
       "id": "p4l4-v2-004",
-      "question": "What does the presentation tier handle?",
+      "question": "In a 3-tier internet service, what does the presentation tier handle?",
       "answer": "Static content and page layout (the interface with end users)."
     },
     {
       "id": "p4l4-v2-005",
-      "question": "What does the business logic tier handle?",
+      "question": "In a 3-tier internet service, what does the business logic tier handle?",
       "answer": "Business-specific processing and dynamic, user-specific content."
     },
     {
       "id": "p4l4-v2-006",
-      "question": "Must the 3 tiers be separate processes or machines?",
+      "question": "Must the 3 tiers of an internet service be separate processes or machines?",
       "answer": "No. E.g., Apache + PHP modules can serve both static and dynamic content in one process."
     },
     {
       "id": "p4l4-v2-007",
-      "question": "Name 3 functions middleware provides to multi-tier services.",
+      "question": "Name 3 functions middleware provides to multi-tier internet services.",
       "answer": "Any 3 of: messaging, configuration/management, security, accounting, persistence, recovery."
     },
     {
       "id": "p4l4-v2-008",
-      "question": "How do the processes of a multi-process service communicate?",
+      "question": "How do the processes of a multi-process internet service communicate?",
       "answer": "IPC such as RPC or Java RMI, plus shared memory when on the same machine."
     },
     {
       "id": "p4l4-v2-009",
-      "question": "What is a scale-out architecture?",
+      "question": "For internet services, what is a scale-out architecture?",
       "answer": "Handle more load by running the service on more machines behind a load balancer."
     },
     {
       "id": "p4l4-v2-010",
-      "question": "The front-end dispatcher in a scale-out architecture resembles which threading pattern?",
+      "question": "The front-end dispatcher in a scale-out internet service resembles which threading pattern?",
       "answer": "Boss-worker"
     },
     {
       "id": "p4l4-v2-011",
-      "question": "What is a functionally homogeneous architecture?",
+      "question": "For internet services, what is a functionally homogeneous architecture?",
       "answer": "Every node can handle any request and perform any processing step.",
       "memory": "Homogeneous = every worker can build any toy. Heterogeneous = specialists."
     },
     {
       "id": "p4l4-v2-012",
-      "question": "What is the main benefit of a homogeneous architecture?",
+      "question": "What is the main benefit of a functionally homogeneous internet-service architecture?",
       "answer": "A simple front end (round robin, or based on load)."
     },
     {
       "id": "p4l4-v2-013",
-      "question": "What is the main downside of a homogeneous architecture?",
+      "question": "What is the main downside of a functionally homogeneous internet-service architecture?",
       "answer": "Little benefit from caching or locality."
     },
     {
       "id": "p4l4-v2-014",
-      "question": "What is a functionally heterogeneous architecture?",
+      "question": "For internet services, what is a functionally heterogeneous architecture?",
       "answer": "Nodes are specialized for certain functions or request types (e.g., eBay browse vs bid)."
     },
     {
       "id": "p4l4-v2-015",
-      "question": "What is the main benefit of a heterogeneous architecture?",
+      "question": "What is the main benefit of a functionally heterogeneous internet-service architecture?",
       "answer": "Better caching and locality; not every node needs all the data."
     },
     {
       "id": "p4l4-v2-016",
-      "question": "Name 3 downsides of a heterogeneous architecture.",
+      "question": "Name 3 downsides of a functionally heterogeneous internet-service architecture.",
       "answer": "A complex front end (must parse requests), complex management, and hotspots with backlogs."
     },
     {
       "id": "p4l4-v2-017",
-      "question": "Toy shop quiz: how do you scale a homogeneous shop?",
+      "question": "P4L4 toy-shop quiz: every worker can build any toy (a homogeneous architecture). Orders start arriving faster. How do you keep up?",
       "answer": "Just add more of everything (workers, benches, parts); management stays simple."
     },
     {
       "id": "p4l4-v2-018",
-      "question": "Toy shop quiz: how do you scale a heterogeneous shop?",
+      "question": "P4L4 toy-shop quiz: each worker builds only certain toys (a heterogeneous architecture). Orders start arriving faster. How do you keep up?",
       "answer": "First profile the demand and resource needs, then add the right resources."
     },
     {
       "id": "p4l4-v2-019",
-      "question": "Which paper covers the design space of giant internet services?",
+      "question": "Which paper covers the design space of giant-scale internet services?",
       "answer": "Eric Brewer, \"Lessons from Giant-Scale Services\""
     },
     {
       "id": "p4l4-v2-020",
-      "question": "Toy shop quiz: why can't scale-out continue forever?",
+      "question": "P4L4 toy-shop quiz: a homogeneous shop keeps adding workers, benches, and parts as orders grow. Why can't this go on forever?",
       "answer": "Management complexity and physical space/power limits.",
       "memory": "The solution: cloud computing."
     },
     {
       "id": "p4l4-v2-021",
-      "question": "Why did Amazon have idle servers?",
+      "question": "Before launching AWS, why did Amazon have idle servers?",
       "answer": "They were provisioned for holiday peak load and sat idle the rest of the year."
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "id": "p4l4-v2-023",
-      "question": "What did Animoto do?",
+      "question": "What did the company Animoto do?",
       "answer": "Turned photo albums into videos (compute-heavy)."
     },
     {
@@ -127,17 +127,17 @@
     },
     {
       "id": "p4l4-v2-025",
-      "question": "What goes wrong when you provision for expected peak demand?",
+      "question": "What goes wrong when an internet service provisions its own hardware for the expected peak demand?",
       "answer": "Capacity sits idle most of the time, and demand above the peak is lost."
     },
     {
       "id": "p4l4-v2-026",
-      "question": "What is the ideal relationship between capacity and demand?",
+      "question": "What is the ideal relationship between a service's capacity and its demand?",
       "answer": "Capacity scales elastically and instantly with demand, so cost is proportional to demand."
     },
     {
       "id": "p4l4-v2-027",
-      "question": "What are the 4 cloud computing requirements?",
+      "question": "What are the 4 requirements of cloud computing?",
       "answer": "On-demand elastic resources, fine-grained usage pricing, professional management, and API access."
     },
     {
@@ -152,7 +152,7 @@
     },
     {
       "id": "p4l4-v2-030",
-      "question": "How is cloud billing typically done?",
+      "question": "How is cloud billing typically done in practice?",
       "answer": "In discrete tiers (tiny, medium, large…), not ultra-fine-grained usage."
     },
     {
@@ -162,13 +162,13 @@
     },
     {
       "id": "p4l4-v2-032",
-      "question": "What is the Law of Large Numbers in cloud computing?",
+      "question": "In cloud computing, what is the Law of Large Numbers?",
       "answer": "Across many customers, the total demand averages out to roughly constant.",
       "memory": "Everyone's peaks happen at different times, so the total stays flat."
     },
     {
       "id": "p4l4-v2-033",
-      "question": "What are economies of scale in cloud computing?",
+      "question": "In cloud computing, what are economies of scale?",
       "answer": "Hardware cost is amortized across many customers (\"cheaper by the dozen\")."
     },
     {
@@ -178,17 +178,17 @@
     },
     {
       "id": "p4l4-v2-035",
-      "question": "Name 4 obstacles to computing as a true utility.",
+      "question": "Name 4 obstacles to computing becoming a true utility.",
       "answer": "Hardware dependencies, API lock-in, privacy/security concerns, and latency."
     },
     {
       "id": "p4l4-v2-036",
-      "question": "NIST cloud definition: which phrases map to \"elastic resources\"?",
+      "question": "Lecture quiz on the NIST definition of cloud computing: which phrases map to \"elastic resources\"?",
       "answer": "On-demand, shared pool, and rapidly provisioned."
     },
     {
       "id": "p4l4-v2-037",
-      "question": "NIST cloud definition: which phrases map to \"API-based\" and \"professionally managed\"?",
+      "question": "Lecture quiz on the NIST definition of cloud computing: which phrases map to \"API-based\" and \"professionally managed\"?",
       "answer": "API-based = ubiquitous access. Managed = minimal management effort. (Pricing isn't mentioned.)"
     },
     {
@@ -234,7 +234,7 @@
     },
     {
       "id": "p4l4-v2-046",
-      "question": "Name 6 technical requirements for a cloud.",
+      "question": "Name 6 technical requirements for a cloud platform.",
       "answer": "Fungible resources, elastic management, scale, failure handling, multi-tenancy isolation, and security/privacy."
     },
     {
@@ -249,32 +249,32 @@
     },
     {
       "id": "p4l4-v2-049",
-      "question": "What is the formula for P(some failure) with n components, each failing with probability p?",
+      "question": "n components each fail independently with probability p. What is the probability that at least one fails?",
       "answer": "1 − (1 − p)^n"
     },
     {
       "id": "p4l4-v2-050",
-      "question": "Quiz: n = 10, p = 0.03. What is P(some failure)?",
-      "answer": "≈ 26%"
+      "question": "Lecture quiz: a hypothetical cloud has 10 components, each failing with probability 0.03. What is the probability that some component fails?",
+      "answer": "≈ 26%: 1 − 0.97^10"
     },
     {
       "id": "p4l4-v2-051",
-      "question": "Quiz: n = 100, p = 0.03. What is P(some failure)?",
-      "answer": "≈ 95%"
+      "question": "Lecture quiz: a hypothetical cloud has 100 components, each failing with probability 0.03. What is the probability that some component fails?",
+      "answer": "≈ 95%: 1 − 0.97^100"
     },
     {
       "id": "p4l4-v2-052",
-      "question": "Name 3 ways software copes with inevitable failures.",
+      "question": "Name 3 ways cloud software copes with inevitable failures.",
       "answer": "Timeouts, restart/retry, and backup/replication/checkpointing."
     },
     {
       "id": "p4l4-v2-053",
-      "question": "Which technology provides fungible, repurposable resources?",
+      "question": "Which cloud-enabling technology makes resources fungible and repurposable?",
       "answer": "Virtualization"
     },
     {
       "id": "p4l4-v2-054",
-      "question": "Which technologies do dynamic resource provisioning and scheduling?",
+      "question": "Which technologies provide dynamic resource provisioning and scheduling in clouds?",
       "answer": "Mesos and Hadoop YARN"
     },
     {
@@ -289,17 +289,17 @@
     },
     {
       "id": "p4l4-v2-057",
-      "question": "What is software-defined slicing?",
+      "question": "In cloud computing, what is software-defined slicing?",
       "answer": "Giving each tenant its own software-defined slice of compute, storage, and network."
     },
     {
       "id": "p4l4-v2-058",
-      "question": "Name 3 cloud monitoring/log-processing tools.",
+      "question": "Name 3 cloud monitoring or log-processing tools.",
       "answer": "Flume, CloudWatch (Amazon), and LogInsight (VMware)."
     },
     {
       "id": "p4l4-v2-059",
-      "question": "How much data was created in 2011?",
+      "question": "According to the P4L4 lecture, how much data was created in 2011?",
       "answer": "1.8 zettabytes"
     },
     {
@@ -314,7 +314,7 @@
     },
     {
       "id": "p4l4-v2-062",
-      "question": "Which proprietary stack predates Hadoop?",
+      "question": "Which proprietary big-data stack predates Hadoop?",
       "answer": "HPCC (LexisNexis)"
     },
     {
@@ -324,28 +324,54 @@
     },
     {
       "id": "p4l4-v2-064",
-      "question": "What is HBase?",
+      "question": "In Hadoop, what is HBase?",
       "answer": "A table-like (non-relational) view of stored data in Hadoop."
     },
     {
       "id": "p4l4-v2-065",
-      "question": "What is Hive?",
+      "question": "In Hadoop, what is Hive?",
       "answer": "A SQL front end that translates queries into MapReduce jobs."
     },
     {
       "id": "p4l4-v2-066",
-      "question": "What is Mahout?",
+      "question": "In Hadoop, what is Mahout?",
       "answer": "Hadoop's machine-learning library."
     },
     {
       "id": "p4l4-v2-067",
-      "question": "What does BDAS add on top of storage?",
+      "question": "What does the Berkeley Data Analytics Stack (BDAS) add on top of storage?",
       "answer": "An in-memory file system, plus Spark (with SQL, streaming, graph, and ML front ends)."
     },
     {
       "id": "p4l4-v2-068",
-      "question": "What does Mesos do in BDAS?",
+      "question": "What does Mesos do in the Berkeley Data Analytics Stack?",
       "answer": "Low-level resource manager that partitions a cluster among frameworks (Hadoop, Spark, MPI)."
+    },
+    {
+      "id": "p4l4-v2-069",
+      "question": "How does the Law of Large Numbers make cloud computing practical for the provider?",
+      "answer": "Customers' peaks come at different times, so total demand is fairly steady; the provider can size capacity for that steady total and keep its hardware busy.",
+      "memory": "One company sized for its own peak sits idle (like Amazon before AWS)."
+    },
+    {
+      "id": "p4l4-v2-070",
+      "question": "Name enabling technologies that make cloud offerings broadly useful.",
+      "answer": "Virtualization, resource provisioning/scheduling (Mesos, YARN), big-data processing (Hadoop, Spark), scalable storage (distributed file systems, NoSQL), software-defined networking/slicing, and monitoring (CloudWatch, Flume)."
+    },
+    {
+      "id": "p4l4-v2-071",
+      "question": "Why does a functionally homogeneous internet service get little benefit from caching?",
+      "answer": "Any node may get any request, so no node sees enough repeated requests for the same data to keep it hot in its cache."
+    },
+    {
+      "id": "p4l4-v2-072",
+      "question": "Why does a functionally heterogeneous internet service risk hotspots?",
+      "answer": "Each node handles only certain request types, so a surge in one type overloads the nodes for that function while others sit idle."
+    },
+    {
+      "id": "p4l4-v2-073",
+      "question": "Which cloud service model leaves the customer managing the most, and which the least?",
+      "answer": "IaaS leaves the most (OS, runtime, and app on rented VMs); SaaS the least (the provider runs everything)."
     }
   ]
 }

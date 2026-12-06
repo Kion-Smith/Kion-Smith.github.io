@@ -8,12 +8,12 @@
     },
     {
       "id": "p3l2-v2-002",
-      "question": "Why decouple virtual memory from physical memory?",
+      "question": "Why does the OS decouple a process's virtual memory from physical memory?",
       "answer": "Address-space size and layout aren't limited by physical memory or by sharing with other processes."
     },
     {
       "id": "p3l2-v2-003",
-      "question": "Paging vs segmentation: what is the unit of allocation?",
+      "question": "What is the unit of memory allocation in paging, and in segmentation?",
       "answer": "Paging uses fixed-size pages; segmentation uses variable-size segments."
     },
     {
@@ -23,18 +23,18 @@
     },
     {
       "id": "p3l2-v2-005",
-      "question": "Which method, paging or segmentation, dominates in modern OSes?",
+      "question": "Which memory-management method dominates in modern OSes: paging or segmentation?",
       "answer": "Paging"
     },
     {
       "id": "p3l2-v2-006",
-      "question": "What does the MMU do?",
+      "question": "What does the MMU (memory management unit) do?",
       "answer": "Translates the CPU's virtual addresses to physical addresses, or raises a fault.",
       "memory": "MMU = the translator between the CPU (virtual) and DRAM (physical)."
     },
     {
       "id": "p3l2-v2-007",
-      "question": "Name 3 reasons the MMU raises a fault.",
+      "question": "Name 3 reasons the MMU raises a fault on a memory access.",
       "answer": "Illegal (unallocated) address, a permission violation (e.g., write-protected), or the page isn't in memory."
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "id": "p3l2-v2-009",
-      "question": "Who performs address translation: hardware or the OS?",
+      "question": "Who performs virtual-to-physical address translation: the hardware or the OS?",
       "answer": "Hardware. The OS just maintains the page tables."
     },
     {
@@ -55,43 +55,43 @@
     },
     {
       "id": "p3l2-v2-011",
-      "question": "Which memory-management parts are designed in software?",
+      "question": "Which parts of memory management are designed in OS software?",
       "answer": "Allocation and replacement policies."
     },
     {
       "id": "p3l2-v2-012",
-      "question": "A virtual address splits into which 2 parts?",
+      "question": "With paging, a virtual address splits into which 2 parts?",
       "answer": "Virtual page number (VPN) + offset"
     },
     {
       "id": "p3l2-v2-013",
-      "question": "What does the VPN index produce from the page table?",
+      "question": "With paging, what does indexing the page table with the virtual page number (VPN) produce?",
       "answer": "The physical frame number (PFN)"
     },
     {
       "id": "p3l2-v2-014",
-      "question": "How is the final physical address formed?",
+      "question": "With paging, how is the final physical address formed?",
       "answer": "PFN + the same offset.",
       "memory": "VA = [VPN | offset] → page table → PA = [PFN | offset]"
     },
     {
       "id": "p3l2-v2-015",
-      "question": "Why must pages and frames be the same size?",
+      "question": "Why must virtual pages and physical page frames be the same size?",
       "answer": "So only the page start needs translating, and offsets carry over unchanged (fewer table entries)."
     },
     {
       "id": "p3l2-v2-016",
-      "question": "What is \"allocation on first touch\"?",
+      "question": "In memory management, what is \"allocation on first touch\"?",
       "answer": "Physical memory is allocated only when a virtual page is first accessed."
     },
     {
       "id": "p3l2-v2-017",
-      "question": "What PTE bit says whether a page is in physical memory?",
+      "question": "Which page-table-entry (PTE) bit says whether a page is in physical memory?",
       "answer": "The valid (present) bit"
     },
     {
       "id": "p3l2-v2-018",
-      "question": "After a page is swapped out and back in, is its physical frame the same?",
+      "question": "A page is swapped out to disk and later brought back in. Does it get the same physical frame?",
       "answer": "Probably not; the PTE is updated with the new frame."
     },
     {
@@ -106,49 +106,49 @@
     },
     {
       "id": "p3l2-v2-021",
-      "question": "What does the PTE dirty bit mean?",
+      "question": "What does the page-table-entry dirty bit mean?",
       "answer": "The page has been written to.",
       "memory": "Dirty = must be written back to disk before eviction."
     },
     {
       "id": "p3l2-v2-022",
-      "question": "What does the PTE accessed bit mean?",
+      "question": "What does the page-table-entry accessed bit mean?",
       "answer": "The page has been read or written."
     },
     {
       "id": "p3l2-v2-023",
-      "question": "x86 PTE: what does the R/W bit mean?",
+      "question": "x86 page table entry: what does the R/W bit mean?",
       "answer": "0 = read-only, 1 = read/write"
     },
     {
       "id": "p3l2-v2-024",
-      "question": "x86 PTE: what does the U/S bit mean?",
+      "question": "x86 page table entry: what does the U/S bit mean?",
       "answer": "Whether the page can be accessed from user mode or only supervisor (kernel) mode."
     },
     {
       "id": "p3l2-v2-025",
-      "question": "What happens on a page fault?",
+      "question": "What do the CPU and OS do when the MMU raises a page fault?",
       "answer": "The CPU pushes an error code on the kernel stack and traps to the kernel's page-fault handler."
     },
     {
       "id": "p3l2-v2-026",
-      "question": "On x86, which register holds the faulting address?",
+      "question": "On x86, which register holds the address that caused a page fault?",
       "answer": "CR2",
       "memory": "CR3 = current page table. CR2 = the address that faulted."
     },
     {
       "id": "p3l2-v2-027",
-      "question": "32-bit addresses, 4 KB pages, 4-byte PTEs: what is the flat page-table size?",
-      "answer": "4 MB per process (2^20 entries × 4 B)"
+      "question": "Flat (single-level) page table, 32-bit virtual addresses, 4 KB pages, 4-byte page table entries: how big is the page table?",
+      "answer": "4 MB per process: 2^32 ÷ 2^12 = 2^20 entries × 4 B."
     },
     {
       "id": "p3l2-v2-028",
-      "question": "64-bit addresses, 4 KB pages, 8-byte PTEs: what is the flat page-table size?",
-      "answer": "About 32 PB per process (lecture says \"3 PB\"). Impractically huge."
+      "question": "Flat (single-level) page table, 64-bit virtual addresses, 4 KB pages, 8-byte page table entries: how big is the page table?",
+      "answer": "2^52 entries × 8 B = 2^55 B ≈ 32 PB per process (the lecture says \"3 PB\"). Far too big to store."
     },
     {
       "id": "p3l2-v2-029",
-      "question": "Why are flat page tables wasteful?",
+      "question": "Why are flat (single-level) page tables wasteful?",
       "answer": "They need an entry for every VPN, even unused ones."
     },
     {
@@ -158,47 +158,48 @@
     },
     {
       "id": "p3l2-v2-031",
-      "question": "How do multi-level page tables save memory?",
+      "question": "How do multi-level (hierarchical) page tables save memory?",
       "answer": "Inner tables are allocated only for valid regions; gaps get none."
     },
     {
       "id": "p3l2-v2-032",
-      "question": "2-level table with a 10-bit inner index and 10-bit offset: how much memory does one inner table cover?",
-      "answer": "1 MB (2^10 entries × 2^10 bytes)"
+      "question": "2-level page table whose address has a 10-bit inner-table index and a 10-bit page offset: how much virtual memory does one inner page table cover?",
+      "answer": "1 MB: 2^10 entries × 2^10-byte pages. Any 1 MB-aligned gap needs no inner table."
     },
     {
       "id": "p3l2-v2-033",
-      "question": "Why do multi-level tables matter most on 64-bit systems?",
+      "question": "Why do multi-level page tables matter most on 64-bit systems?",
       "answer": "Address spaces are sparse, with big gaps, so many inner tables are skipped."
     },
     {
       "id": "p3l2-v2-034",
-      "question": "Trade-off of adding more page-table levels?",
+      "question": "What is the trade-off of adding more levels to a hierarchical page table?",
       "answer": "Smaller tables, but more memory accesses per translation (higher latency)."
     },
     {
       "id": "p3l2-v2-035",
-      "question": "Quiz: 12-bit addresses, 6-bit offset, single level. How many PTEs?",
-      "answer": "64 (2^6 VPNs)"
+      "question": "Lecture quiz: a process uses 12-bit addresses with a 6-bit page offset. How many entries does a single-level page table need?",
+      "answer": "64: the 6-bit VPN gives 2^6 pages."
     },
     {
       "id": "p3l2-v2-036",
-      "question": "Quiz: 12-bit addresses, 2-bit outer / 4-bit inner / 6-bit offset; only the first 2 KB and last 1 KB are used. How many inner PTEs?",
-      "answer": "48 (3 inner tables × 16), saving 25%."
+      "question": "Lecture quiz: a process uses 12-bit addresses, and only the first 2 KB and the last 1 KB of its address space are allocated. With a 2-level page table (2-bit outer index, 4-bit inner index, 6-bit offset), how many inner page table entries are needed?",
+      "answer": "48: each outer entry covers 2^(4+6) = 1 KB, so 3 of the 4 inner tables exist, × 16 entries each.",
+      "memory": "Single-level needs 64 entries, so the 2-level table saves 25%."
     },
     {
       "id": "p3l2-v2-037",
-      "question": "How many memory accesses does a single-level page table need per reference (no TLB)?",
+      "question": "Single-level page table, no TLB: how many memory accesses does one memory reference take?",
       "answer": "2: one for the PTE, one for the data."
     },
     {
       "id": "p3l2-v2-038",
-      "question": "How many memory accesses does a 4-level page table need per reference (no TLB)?",
+      "question": "4-level page table, no TLB: how many memory accesses does one memory reference take?",
       "answer": "5: four for the PTEs, one for the data."
     },
     {
       "id": "p3l2-v2-039",
-      "question": "What happens on a TLB hit?",
+      "question": "What happens during address translation when the TLB hits?",
       "answer": "The translation comes straight from the TLB, skipping page-table memory accesses."
     },
     {
@@ -208,7 +209,7 @@
     },
     {
       "id": "p3l2-v2-041",
-      "question": "Intel i7 TLB sizes?",
+      "question": "Example from the lecture: how big are the Intel i7's TLBs?",
       "answer": "Per core: 64-entry data + 128-entry instruction TLB; shared L2 TLB: 512 entries."
     },
     {
@@ -219,17 +220,17 @@
     },
     {
       "id": "p3l2-v2-043",
-      "question": "Why use inverted page tables?",
+      "question": "Why would an OS use an inverted page table?",
       "answer": "The table scales with physical memory (TBs), not virtual memory (PBs)."
     },
     {
       "id": "p3l2-v2-044",
-      "question": "What is the downside of inverted page tables?",
+      "question": "What is the downside of an inverted page table?",
       "answer": "Lookup needs a linear search, since the entries aren't ordered."
     },
     {
       "id": "p3l2-v2-045",
-      "question": "What speeds up inverted page table lookups?",
+      "question": "What speeds up lookups in an inverted page table?",
       "answer": "Hashing page tables: hash part of the address to a short linked list of candidates (plus the TLB)."
     },
     {
@@ -239,12 +240,12 @@
     },
     {
       "id": "p3l2-v2-047",
-      "question": "What does a segmented virtual address contain?",
+      "question": "With segmentation, what does a virtual address contain?",
       "answer": "A segment selector (descriptor) + offset"
     },
     {
       "id": "p3l2-v2-048",
-      "question": "In pure segmentation, what defines a segment?",
+      "question": "In pure segmentation, what defines a segment in physical memory?",
       "answer": "Base and limit registers (a contiguous region of memory)."
     },
     {
@@ -254,7 +255,7 @@
     },
     {
       "id": "p3l2-v2-050",
-      "question": "What address mode does 64-bit x86 use by default?",
+      "question": "Which memory-management mode does 64-bit x86 use by default?",
       "answer": "Paging only (segmentation remains for backward compatibility)."
     },
     {
@@ -264,12 +265,12 @@
     },
     {
       "id": "p3l2-v2-052",
-      "question": "What are Linux x86 \"large\" and \"huge\" page sizes?",
+      "question": "What are the Linux x86 \"large\" and \"huge\" page sizes?",
       "answer": "Large = 2 MB (21-bit offset); huge = 1 GB (30-bit offset)."
     },
     {
       "id": "p3l2-v2-053",
-      "question": "By how much does each step up (4 KB → 2 MB → 1 GB) shrink the page table?",
+      "question": "Linux x86 page sizes go 4 KB → 2 MB → 1 GB. How much does each step shrink a flat page table?",
       "answer": "512× each step."
     },
     {
@@ -285,7 +286,7 @@
     },
     {
       "id": "p3l2-v2-056",
-      "question": "Where do large/huge pages make the most sense?",
+      "question": "Where do large or huge pages make the most sense?",
       "answer": "Databases and in-memory data stores."
     },
     {
@@ -295,12 +296,12 @@
     },
     {
       "id": "p3l2-v2-058",
-      "question": "Quiz: 12-bit architecture, 32-byte pages. How many PTEs?",
+      "question": "Lecture quiz: 12-bit architecture, single-level page table, 32-byte pages. How many page table entries?",
       "answer": "128 (5-bit offset → 7-bit VPN)"
     },
     {
       "id": "p3l2-v2-059",
-      "question": "Quiz: 12-bit architecture, 512-byte pages. How many PTEs?",
+      "question": "Lecture quiz: 12-bit architecture, single-level page table, 512-byte pages. How many page table entries?",
       "answer": "8 (9-bit offset → 3-bit VPN)"
     },
     {
@@ -315,18 +316,18 @@
     },
     {
       "id": "p3l2-v2-062",
-      "question": "After the kernel gives memory to malloc, who manages it?",
+      "question": "After the kernel hands a region of memory to malloc, who manages it?",
       "answer": "The user-level allocator. The kernel is no longer involved."
     },
     {
       "id": "p3l2-v2-063",
-      "question": "What is external fragmentation?",
+      "question": "In memory allocation, what is external fragmentation?",
       "answer": "Free memory is split into non-contiguous holes, so large contiguous requests fail.",
       "memory": "Enough free seats in the theater, but none of them together."
     },
     {
       "id": "p3l2-v2-064",
-      "question": "How can an allocator limit external fragmentation?",
+      "question": "How can a memory allocator limit external fragmentation?",
       "answer": "Place allocations so freed neighbors can be coalesced into larger free areas."
     },
     {
@@ -336,39 +337,39 @@
     },
     {
       "id": "p3l2-v2-066",
-      "question": "How does the buddy allocator split memory?",
+      "question": "How does the Linux buddy allocator split memory?",
       "answer": "It repeatedly halves power-of-2 regions until it finds the smallest chunk that fits."
     },
     {
       "id": "p3l2-v2-067",
-      "question": "What is the buddy allocator's main strength?",
+      "question": "What is the Linux buddy allocator's main strength?",
       "answer": "Freed buddies are found and coalesced quickly."
     },
     {
       "id": "p3l2-v2-068",
-      "question": "Why are buddy chunks powers of 2?",
+      "question": "Why are buddy-allocator chunks always powers of 2?",
       "answer": "Buddies' addresses differ by just 1 bit, so they're easy to find.",
       "memory": "8 + 8 → 16 + 16 → 32 …"
     },
     {
       "id": "p3l2-v2-069",
-      "question": "What is the buddy allocator's weakness?",
+      "question": "What is the Linux buddy allocator's weakness?",
       "answer": "Internal fragmentation, because objects aren't power-of-2 sized (e.g., task_struct ≈ 1.7 KB)."
     },
     {
       "id": "p3l2-v2-070",
-      "question": "How does the slab allocator work?",
+      "question": "How does the Linux slab allocator work?",
       "answer": "Pre-created caches of fixed-size objects (e.g., task_struct) built on contiguous slabs.",
       "memory": "Slab = egg carton: slots sized exactly for one object type."
     },
     {
       "id": "p3l2-v2-071",
-      "question": "Why does the slab allocator avoid fragmentation?",
+      "question": "Why does the Linux slab allocator avoid both internal and external fragmentation?",
       "answer": "Slots exactly match object size (no internal), and freed slots fit future same-size requests (no external)."
     },
     {
       "id": "p3l2-v2-072",
-      "question": "What is demand paging?",
+      "question": "In memory management, what is demand paging?",
       "answer": "Pages are swapped between memory and a swap partition (disk) as needed."
     },
     {
@@ -378,38 +379,38 @@
     },
     {
       "id": "p3l2-v2-074",
-      "question": "What happens when a process touches a swapped-out page?",
+      "question": "Demand paging: a process touches a page that was swapped out (present bit = 0). What happens, step by step?",
       "answer": "Page fault → OS reads the page from disk → finds a free frame → updates the PTE → restarts the instruction."
     },
     {
       "id": "p3l2-v2-075",
-      "question": "What does pinning a page do?",
+      "question": "In memory management, what does pinning a page do?",
       "answer": "Keeps it in memory at a fixed physical address (swapping disabled)."
     },
     {
       "id": "p3l2-v2-076",
-      "question": "When must pages be pinned?",
+      "question": "When must memory pages be pinned?",
       "answer": "For DMA with devices."
     },
     {
       "id": "p3l2-v2-077",
-      "question": "When does the OS swap pages out?",
+      "question": "When does the OS swap pages out to disk?",
       "answer": "When memory use hits a high-water mark and CPU use is low enough (via a page-out daemon)."
     },
     {
       "id": "p3l2-v2-078",
-      "question": "What does LRU replacement do?",
+      "question": "What does the LRU page replacement policy do?",
       "answer": "Evicts the least recently used page.",
       "memory": "Evict whatever you've touched least recently: the \"dustiest\" page."
     },
     {
       "id": "p3l2-v2-079",
-      "question": "Which PTE bit supports LRU?",
+      "question": "Which page-table-entry bit supports LRU page replacement?",
       "answer": "The accessed bit"
     },
     {
       "id": "p3l2-v2-080",
-      "question": "Why prefer evicting clean (non-dirty) pages?",
+      "question": "When choosing a page to evict, why prefer clean (non-dirty) pages?",
       "answer": "They don't need to be written to disk first."
     },
     {
@@ -419,7 +420,7 @@
     },
     {
       "id": "p3l2-v2-082",
-      "question": "Quiz: loop over 11 pages with 10 frames under LRU. What % of accesses page-fault?",
+      "question": "Lecture quiz: an array of 11 page-sized entries is read in a loop, one entry after another, with 10 physical page frames and LRU replacement. What percentage of accesses must be demand paged?",
       "answer": "100%. Each evicted page is exactly the next one needed.",
       "memory": "LRU's pathological case: a loop that is 1 page too big."
     },
@@ -431,27 +432,27 @@
     },
     {
       "id": "p3l2-v2-084",
-      "question": "How does the OS detect a COW write?",
+      "question": "Copy-on-write: how does the OS find out that a process wrote to a shared page?",
       "answer": "The write-protected page triggers a page fault; the OS then copies the page and updates the page table."
     },
     {
       "id": "p3l2-v2-085",
-      "question": "What is checkpointing?",
+      "question": "In failure management, what is checkpointing?",
       "answer": "Periodically saving process state so recovery restarts from the last checkpoint."
     },
     {
       "id": "p3l2-v2-086",
-      "question": "How does the MMU make checkpointing cheaper?",
+      "question": "How does MMU hardware make checkpointing a running process cheaper?",
       "answer": "Write-protect everything, then copy only dirtied pages (incremental diffs) while the process runs."
     },
     {
       "id": "p3l2-v2-087",
-      "question": "What is the downside of incremental checkpoints?",
+      "question": "What is the downside of incremental (dirty-page-only) checkpoints?",
       "answer": "Recovery must rebuild state from multiple diffs."
     },
     {
       "id": "p3l2-v2-088",
-      "question": "What is rewind-replay?",
+      "question": "What is rewind-replay debugging?",
       "answer": "Debugging by restarting from earlier and earlier checkpoints to find the bug."
     },
     {
@@ -461,14 +462,65 @@
     },
     {
       "id": "p3l2-v2-090",
-      "question": "How is migration done with minimal pause?",
+      "question": "How is a process migrated with only a short pause?",
       "answer": "Repeated fast checkpoints until the remaining dirty state is small, then pause and copy."
     },
     {
       "id": "p3l2-v2-091",
-      "question": "Checkpointing more frequently causes what? (quiz)",
-      "answer": "All of the above: more state saved, higher overhead, faster recovery.",
-      "memory": "Rare checkpoints amortize repeated writes to the same page."
+      "question": "Lecture quiz: what happens when you checkpoint a process more frequently?",
+      "answer": "More state is checkpointed, overhead is higher, and recovery is faster.",
+      "memory": "Rare checkpoints amortize repeated writes to the same page into one dirty page."
+    },
+    {
+      "id": "p3l2-v2-092",
+      "question": "A process accesses a virtual address that was never allocated to it. What happens?",
+      "answer": "The MMU faults and traps to the kernel; the page-fault handler finds the access illegal and typically sends the process SIGSEGV (segmentation fault).",
+      "memory": "Not-present = fixable (bring the page in). Never allocated = illegal (kill/signal)."
+    },
+    {
+      "id": "p3l2-v2-093",
+      "question": "A process writes to a page whose page table entry marks it read-only. What happens?",
+      "answer": "The MMU raises a protection fault; the handler checks why. If the page is copy-on-write, the OS copies it; otherwise it's a violation (SIGSEGV).",
+      "memory": "The fault's error code tells not-present apart from a permission violation."
+    },
+    {
+      "id": "p3l2-v2-094",
+      "question": "Copy-on-write: once the OS has copied a page for the process that wrote to it, does the original page stay write-protected?",
+      "answer": "It depends on who else still shares the original page; protection is removed only when no other process maps it."
+    },
+    {
+      "id": "p3l2-v2-095",
+      "question": "Copy-on-write after fork: what two costs does it save if the shared pages are never written?",
+      "answer": "The memory for a second copy, and the time to copy the pages."
+    },
+    {
+      "id": "p3l2-v2-096",
+      "question": "How do you work out the number of entries in a single-level page table?",
+      "answer": "2^(VPN bits), where VPN bits = virtual address bits − offset bits, and offset bits = log2(page size).",
+      "memory": "12-bit addresses, 32 B pages: 5-bit offset → 7-bit VPN → 128 entries."
+    },
+    {
+      "id": "p3l2-v2-097",
+      "question": "In a hierarchical page table, how much virtual memory does one outer (page table directory) entry cover?",
+      "answer": "2^(inner index bits + offset bits) bytes, i.e., one inner page table's entries × the page size.",
+      "memory": "Lecture quiz: 4-bit inner index + 6-bit offset → 1 KB per outer entry."
+    },
+    {
+      "id": "p3l2-v2-098",
+      "question": "TLB miss on a system with a hierarchical page table: what happens?",
+      "answer": "Each page-table level is read from memory (a page-table walk) to produce the frame number, and the translation is cached in the TLB.",
+      "memory": "A TLB hit skips every one of those page-table memory accesses."
+    },
+    {
+      "id": "p3l2-v2-099",
+      "question": "Why does adding page-table levels make the TLB more important?",
+      "answer": "Each extra level adds a memory access to every translation that misses the TLB.",
+      "memory": "4 levels: 5 memory accesses per reference on a TLB miss."
+    },
+    {
+      "id": "p3l2-v2-100",
+      "question": "How does the OS let processes use more memory than is physically present?",
+      "answer": "Virtual memory plus demand paging: only needed pages stay in physical frames; the rest are swapped to disk and faulted back in on access."
     }
   ]
 }

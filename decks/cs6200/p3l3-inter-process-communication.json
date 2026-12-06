@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "p3l3-v2-001",
-      "question": "What is IPC?",
+      "question": "What is IPC (inter-process communication)?",
       "answer": "OS mechanisms that let processes communicate, coordinate, and synchronize."
     },
     {
@@ -24,27 +24,27 @@
     },
     {
       "id": "p3l3-v2-005",
-      "question": "What makes RPC \"higher-level\" IPC?",
+      "question": "What makes RPC a \"higher-level\" form of IPC than a plain channel?",
       "answer": "It also defines the protocol, data format, and exchange rules, not just a channel."
     },
     {
       "id": "p3l3-v2-006",
-      "question": "Why do synchronization primitives count as IPC?",
+      "question": "Why do synchronization primitives count as a form of IPC?",
       "answer": "Synchronizing also tells the other process where you are in execution."
     },
     {
       "id": "p3l3-v2-007",
-      "question": "In the toy shop analogy, what are the 3 IPC forms?",
+      "question": "In the P3L3 lecture's toy-shop analogy for IPC, what are the 3 forms of communication?",
       "answer": "Shared work areas (shared memory), calling each other (messages), and synchronization."
     },
     {
       "id": "p3l3-v2-008",
-      "question": "In message passing, what does the OS provide?",
+      "question": "In message-passing IPC, what does the OS provide?",
       "answer": "The channel (a buffer/FIFO) plus ports and a send/recv interface."
     },
     {
       "id": "p3l3-v2-009",
-      "question": "Message passing: how many user/kernel crossings and copies does one request+response take?",
+      "question": "Message-passing IPC: how many user/kernel crossings and data copies does one request plus its response take?",
       "answer": "4 crossings and 4 data copies.",
       "memory": "send = 1 syscall + 1 copy in; recv = 1 syscall + 1 copy out. ×2 for the reply."
     },
@@ -60,12 +60,12 @@
     },
     {
       "id": "p3l3-v2-012",
-      "question": "How many endpoints does a pipe have?",
+      "question": "How many processes can communicate through one pipe?",
       "answer": "2 (only two processes can communicate)."
     },
     {
       "id": "p3l3-v2-013",
-      "question": "Does a pipe carry messages?",
+      "question": "Does a pipe carry discrete messages?",
       "answer": "No. It carries an unstructured byte stream."
     },
     {
@@ -91,22 +91,23 @@
     },
     {
       "id": "p3l3-v2-018",
-      "question": "Sockets between two processes on the same machine: what does the OS do?",
+      "question": "Two processes on the same machine talk over sockets. What does the OS do differently from remote traffic?",
       "answer": "It bypasses much of the full network protocol stack."
     },
     {
       "id": "p3l3-v2-019",
-      "question": "In shared-memory IPC, what does the OS set up?",
+      "question": "For two processes to share memory, what does the OS set up?",
       "answer": "It maps the same physical pages into both processes' virtual address spaces."
     },
     {
       "id": "p3l3-v2-020",
-      "question": "Must the shared region have the same virtual address in both processes?",
-      "answer": "No."
+      "question": "In shared-memory IPC, must the shared region have the same virtual address in both processes?",
+      "answer": "No.",
+      "memory": "Each process's page table maps its own VA to the same physical pages."
     },
     {
       "id": "p3l3-v2-021",
-      "question": "Must shared-memory physical pages be contiguous?",
+      "question": "In shared-memory IPC, must the shared physical pages be contiguous?",
       "answer": "No."
     },
     {
@@ -117,7 +118,7 @@
     },
     {
       "id": "p3l3-v2-023",
-      "question": "Does shared memory always eliminate data copies?",
+      "question": "Does shared-memory IPC always eliminate data copies?",
       "answer": "No. Data not allocated in the shared region still has to be copied in."
     },
     {
@@ -127,23 +128,23 @@
     },
     {
       "id": "p3l3-v2-025",
-      "question": "What is Android's shared-memory IPC called?",
+      "question": "What is Android's shared-memory IPC mechanism called?",
       "answer": "Ashmem"
     },
     {
       "id": "p3l3-v2-026",
-      "question": "Which performs better: message-passing or shared-memory IPC?",
+      "question": "Lecture quiz: which performs better, message-passing IPC or shared-memory IPC?",
       "answer": "It depends. Copy costs vs mapping costs."
     },
     {
       "id": "p3l3-v2-027",
-      "question": "Copy vs map: when does mapping (shared memory) win?",
+      "question": "When does mapping memory between processes (shared memory) beat copying data through the kernel (message passing)?",
       "answer": "When the channel is reused many times, or the data is large.",
       "memory": "Mapping is expensive once; copying costs every time and grows with size."
     },
     {
       "id": "p3l3-v2-028",
-      "question": "What is Windows LPC?",
+      "question": "What is Windows LPC (Local Procedure Calls)?",
       "answer": "Local Procedure Calls: small data is copied through a port; large data is mapped."
     },
     {
@@ -163,12 +164,12 @@
     },
     {
       "id": "p3l3-v2-032",
-      "question": "What does attaching a SysV segment do?",
+      "question": "What does attaching a SysV shared memory segment do?",
       "answer": "Maps the segment's physical pages into the process's virtual address space."
     },
     {
       "id": "p3l3-v2-033",
-      "question": "What does detaching a SysV segment do?",
+      "question": "What does detaching a SysV shared memory segment do?",
       "answer": "Invalidates that process's mappings (PTEs). The segment itself still exists."
     },
     {
@@ -179,33 +180,33 @@
     },
     {
       "id": "p3l3-v2-035",
-      "question": "SysV call to create or open a shared memory segment?",
+      "question": "Which SysV call creates or opens a shared memory segment?",
       "answer": "shmget(key, size, flags)",
       "memory": "SysV shm lifecycle: ftok → shmget → shmat → shmdt → shmctl(IPC_RMID)"
     },
     {
       "id": "p3l3-v2-036",
-      "question": "What SysV function generates a key from a path and an int?",
+      "question": "Which SysV function generates an IPC key from a path and an integer?",
       "answer": "ftok() (same args → same key)"
     },
     {
       "id": "p3l3-v2-037",
-      "question": "SysV call to attach a segment?",
+      "question": "Which SysV call attaches a shared memory segment?",
       "answer": "shmat() (pass NULL to let the OS pick the address)"
     },
     {
       "id": "p3l3-v2-038",
-      "question": "SysV call to detach a segment?",
+      "question": "Which SysV call detaches a shared memory segment?",
       "answer": "shmdt()"
     },
     {
       "id": "p3l3-v2-039",
-      "question": "SysV call and command to destroy a segment?",
+      "question": "Which SysV call and command destroy a shared memory segment?",
       "answer": "shmctl() with IPC_RMID"
     },
     {
       "id": "p3l3-v2-040",
-      "question": "What is the key difference in the POSIX shared memory API?",
+      "question": "How does the POSIX shared memory API identify a shared region, unlike SysV's segments and keys?",
       "answer": "It uses \"files\" in tmpfs instead of segments and keys.",
       "memory": "POSIX shm lifecycle: shm_open → mmap → munmap → close → shm_unlink"
     },
@@ -216,17 +217,17 @@
     },
     {
       "id": "p3l3-v2-042",
-      "question": "POSIX shared memory: open and close calls?",
+      "question": "POSIX shared memory: which calls open and close a region?",
       "answer": "shm_open() / close()"
     },
     {
       "id": "p3l3-v2-043",
-      "question": "POSIX shared memory: attach and detach calls?",
+      "question": "POSIX shared memory: which calls attach and detach a region?",
       "answer": "mmap() / munmap()"
     },
     {
       "id": "p3l3-v2-044",
-      "question": "POSIX shared memory: how do you destroy the region?",
+      "question": "POSIX shared memory: which call destroys the region?",
       "answer": "shm_unlink()"
     },
     {
@@ -236,85 +237,111 @@
     },
     {
       "id": "p3l3-v2-046",
-      "question": "Which pthread attribute lets a mutex/CV work across processes?",
+      "question": "Which pthread attribute lets a mutex or condition variable work across processes?",
       "answer": "PTHREAD_PROCESS_SHARED"
     },
     {
       "id": "p3l3-v2-047",
-      "question": "Where must a process-shared mutex be allocated?",
+      "question": "Where must a mutex shared between processes (PTHREAD_PROCESS_SHARED) be allocated?",
       "answer": "Inside the shared memory region itself.",
       "memory": "Just like threads need global mutexes, processes need them in shared memory."
     },
     {
       "id": "p3l3-v2-048",
-      "question": "Why use OS IPC for synchronization instead of pthread mutexes?",
+      "question": "Processes sharing memory: why might they use OS IPC mechanisms for synchronization instead of pthread mutexes?",
       "answer": "PTHREAD_PROCESS_SHARED isn't supported on every platform."
     },
     {
       "id": "p3l3-v2-049",
-      "question": "How can message queues synchronize shared-memory access?",
+      "question": "Two processes share memory. How can a message queue synchronize their access to it?",
       "answer": "P1 writes data and sends \"ready\"; P2 reads it and replies \"ok\"."
     },
     {
       "id": "p3l3-v2-050",
-      "question": "How does a binary semaphore work?",
+      "question": "How does a binary semaphore work as a lock?",
       "answer": "Value 0 → block; value 1 → decrement to 0 and proceed (like taking a lock)."
     },
     {
       "id": "p3l3-v2-051",
-      "question": "Linux syscall to send to a message queue?",
+      "question": "Which Linux system call sends a message to a message queue?",
       "answer": "msgsnd"
     },
     {
       "id": "p3l3-v2-052",
-      "question": "Linux syscall to receive from a message queue?",
+      "question": "Which Linux system call receives a message from a message queue?",
       "answer": "msgrcv"
     },
     {
       "id": "p3l3-v2-053",
-      "question": "Linux syscall for message queue control operations?",
+      "question": "Which Linux system call performs message queue control operations?",
       "answer": "msgctl"
     },
     {
       "id": "p3l3-v2-054",
-      "question": "Linux syscall to get a message queue identifier?",
+      "question": "Which Linux system call gets a message queue identifier?",
       "answer": "msgget",
       "memory": "Same pattern as shm: get / ctl / snd / rcv"
     },
     {
       "id": "p3l3-v2-055",
-      "question": "Command to list IPC facilities? Only shared memory?",
+      "question": "Which Linux command lists IPC facilities, and which flag shows only shared memory?",
       "answer": "ipcs (ipcs -m for shared memory only)"
     },
     {
       "id": "p3l3-v2-056",
-      "question": "Command to remove a shared memory segment?",
+      "question": "Which Linux command removes a shared memory segment?",
       "answer": "ipcrm -m <shmid>"
     },
     {
       "id": "p3l3-v2-057",
-      "question": "What does the OS NOT do for you with shared memory?",
+      "question": "With shared-memory IPC, what does the OS NOT do for you?",
       "answer": "Data-passing and synchronization protocols. Those are up to the programmer."
     },
     {
       "id": "p3l3-v2-058",
-      "question": "One large shared segment: what extra work does it need?",
+      "question": "Shared-memory IPC design: what extra work does using one large segment for all threads require?",
       "answer": "Your own memory manager to allocate and free parts of it."
     },
     {
       "id": "p3l3-v2-059",
-      "question": "Many small segments: what is a good practice?",
+      "question": "Shared-memory IPC design: if threads use many small segments, what is a good practice?",
       "answer": "Pre-allocate a pool and hand out IDs through a queue."
     },
     {
       "id": "p3l3-v2-060",
-      "question": "How does a thread learn which segment a peer picked from the pool?",
+      "question": "Shared-memory IPC design: a thread takes a segment from a pre-allocated pool. How does its peer in the other process learn which segment it picked?",
       "answer": "Send the segment ID over another IPC channel (e.g., a message queue)."
     },
     {
       "id": "p3l3-v2-061",
-      "question": "How do you send data larger than the maximum segment size?",
+      "question": "Shared-memory IPC design: how do you send data larger than the maximum segment size?",
       "answer": "Transfer it in rounds, with a protocol (flags, sync) to track progress."
+    },
+    {
+      "id": "p3l3-v2-062",
+      "question": "Processes communicating through shared memory: what 2 kinds of synchronization do they need?",
+      "answer": "Mutual exclusion for concurrent access (e.g., a mutex) and notification that data is ready (e.g., a condition variable or signal).",
+      "memory": "Same needs as threads sharing an address space."
+    },
+    {
+      "id": "p3l3-v2-063",
+      "question": "Name 3 ways processes that share memory can synchronize (the options from Project 3).",
+      "answer": "Process-shared pthread mutexes and condition variables placed in the shared region; OS message queues (send/recv as notifications); OS semaphores (SysV or POSIX)."
+    },
+    {
+      "id": "p3l3-v2-064",
+      "question": "In message-passing IPC, who copies the data, and where to?",
+      "answer": "The kernel, using CPU cycles: from the sender's address space into the channel, then from the channel into the receiver's address space."
+    },
+    {
+      "id": "p3l3-v2-065",
+      "question": "In shared-memory IPC, what CPU cost replaces the per-message copying of message passing?",
+      "answer": "The one-time cost of mapping the physical pages into each process's address space (a costly operation, but no user/kernel crossings afterward)."
+    },
+    {
+      "id": "p3l3-v2-066",
+      "question": "Why can shared memory beat message passing even for a single, one-time transfer?",
+      "answer": "For large data, the CPU time to copy it exceeds the one-time cost of mapping it."
     }
   ]
 }
