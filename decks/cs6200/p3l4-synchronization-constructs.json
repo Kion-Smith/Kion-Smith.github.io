@@ -1,5 +1,6 @@
 {
   "title": "P3L4: Synchronization Constructs",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l4-v2-001",
@@ -44,47 +45,10 @@
       "answer": "A semaphore initialized to 1. It behaves like a mutex."
     },
     {
-      "id": "p3l4-v2-009",
-      "question": "Who invented semaphores?",
-      "answer": "Edsger Dijkstra"
-    },
-    {
-      "id": "p3l4-v2-010",
-      "question": "In Dijkstra's semaphores, what do the operations P and V stand for?",
-      "answer": "P = proberen (\"to test/try\", wait); V = verhogen (\"to increase\", post).",
-      "memory": "P = \"Please wait\", V = \"Vacate\". Dutch roots."
-    },
-    {
-      "id": "p3l4-v2-011",
-      "question": "What is the POSIX semaphore type, and which header declares it?",
-      "answer": "sem_t in semaphore.h"
-    },
-    {
-      "id": "p3l4-v2-012",
-      "question": "Which calls initialize, wait on, and post a POSIX semaphore?",
-      "answer": "sem_init(), sem_wait(), sem_post()"
-    },
-    {
-      "id": "p3l4-v2-013",
-      "question": "What does the pshared argument of POSIX sem_init() control?",
-      "answer": "Whether the semaphore is shared across processes (non-zero) or only among threads (0)."
-    },
-    {
-      "id": "p3l4-v2-014",
-      "question": "Lecture quiz: how do you initialize a POSIX semaphore so it acts as a mutex among the threads of one process?",
-      "answer": "sem_init(&s, 0, 1)",
-      "memory": "0 = not process-shared; 1 = one thread at a time."
-    },
-    {
       "id": "p3l4-v2-015",
       "question": "Why use a reader/writer lock instead of a plain mutex?",
       "answer": "Reads can share access; writes need exclusive access.",
       "memory": "A library: many readers at once, but only one editor, alone."
-    },
-    {
-      "id": "p3l4-v2-016",
-      "question": "Which Linux kernel calls acquire and release a reader/writer lock (rwlock_t)?",
-      "answer": "read_lock/read_unlock and write_lock/write_unlock on an rwlock_t."
     },
     {
       "id": "p3l4-v2-017",
@@ -106,11 +70,6 @@
       "id": "p3l4-v2-020",
       "question": "What problem do monitors solve compared with raw mutexes and condition variables?",
       "answer": "Errors from manually pairing lock/unlock and wait/signal."
-    },
-    {
-      "id": "p3l4-v2-021",
-      "question": "Which programming language first had monitors?",
-      "answer": "MESA (Xerox PARC)"
     },
     {
       "id": "p3l4-v2-022",
@@ -143,11 +102,6 @@
       "id": "p3l4-v2-027",
       "question": "In synchronization, what is wait-free synchronization?",
       "answer": "An optimistic approach that avoids explicit locks, betting there won't be conflicts."
-    },
-    {
-      "id": "p3l4-v2-028",
-      "question": "What is a Linux example of wait-free synchronization?",
-      "answer": "RCU (read-copy update)"
     },
     {
       "id": "p3l4-v2-029",

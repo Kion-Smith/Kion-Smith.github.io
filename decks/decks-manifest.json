@@ -1,142 +1,158 @@
 {
-  "generatedAt": "2026-12-06T23:53:58.533Z",
+  "generatedAt": "2026-12-09T18:24:47.330Z",
   "decks": [
-    {
-      "path": "biology/cell-structure.json",
-      "title": "Cell Structure",
-      "subject": "biology",
-      "cardCount": 6
-    },
     {
       "path": "cs6200/final-review-p3l1-p4l4.json",
       "title": "Final Review: P3L1–P4L4",
       "subject": "cs6200",
+      "group": "Final",
       "cardCount": 83
     },
     {
       "path": "cs6200/midterm-review-p1l2-p2l5.json",
       "title": "Midterm Review: P1L2–P2L5",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 229
     },
     {
       "path": "cs6200/p1l2-introduction-to-operating-systems.json",
       "title": "P1L2: Introduction to Operating Systems",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 61
     },
     {
       "path": "cs6200/p2-formulas.json",
       "title": "P2L1–P2L5: Formulas",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 34
     },
     {
       "path": "cs6200/p2l1-processes-and-process-management.json",
       "title": "P2L1: Processes and Process Management",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 69
     },
     {
       "path": "cs6200/p2l2-threads-and-concurrency.json",
       "title": "P2L2: Threads and Concurrency",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 109
     },
     {
       "path": "cs6200/p2l3-threads-case-study-pthreads.json",
       "title": "P2L3: Threads Case Study: PThreads",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 51
     },
     {
       "path": "cs6200/p2l4-thread-design-considerations.json",
       "title": "P2L4: Thread Design Considerations",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 98
     },
     {
       "path": "cs6200/p2l5-thread-performance-considerations.json",
       "title": "P2L5: Thread Performance Considerations",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 86
     },
     {
       "path": "cs6200/p3-p4-formulas.json",
       "title": "P3L1–P4L4: Formulas",
       "subject": "cs6200",
-      "cardCount": 42
+      "group": "Final",
+      "cardCount": 41
     },
     {
       "path": "cs6200/p3l1-scheduling.json",
       "title": "P3L1: Scheduling",
       "subject": "cs6200",
-      "cardCount": 112
+      "group": "Final",
+      "cardCount": 103
     },
     {
       "path": "cs6200/p3l2-memory-management.json",
       "title": "P3L2: Memory Management",
       "subject": "cs6200",
-      "cardCount": 100
+      "group": "Final",
+      "cardCount": 92
     },
     {
       "path": "cs6200/p3l3-inter-process-communication.json",
       "title": "P3L3: Inter Process Communication",
       "subject": "cs6200",
-      "cardCount": 66
+      "group": "Final",
+      "cardCount": 43
     },
     {
       "path": "cs6200/p3l4-synchronization-constructs.json",
       "title": "P3L4: Synchronization Constructs",
       "subject": "cs6200",
-      "cardCount": 91
+      "group": "Final",
+      "cardCount": 82
     },
     {
       "path": "cs6200/p3l5-io-management.json",
       "title": "P3L5: IO Management",
       "subject": "cs6200",
-      "cardCount": 94
+      "group": "Final",
+      "cardCount": 77
     },
     {
       "path": "cs6200/p3l6-virtualization.json",
       "title": "P3L6: Virtualization",
       "subject": "cs6200",
-      "cardCount": 87
+      "group": "Final",
+      "cardCount": 70
     },
     {
       "path": "cs6200/p4l1-remote-procedure-calls.json",
       "title": "P4L1: Remote Procedure Calls",
       "subject": "cs6200",
-      "cardCount": 90
+      "group": "Final",
+      "cardCount": 67
     },
     {
       "path": "cs6200/p4l2-distributed-file-systems.json",
       "title": "P4L2: Distributed File Systems",
       "subject": "cs6200",
-      "cardCount": 79
+      "group": "Final",
+      "cardCount": 77
     },
     {
       "path": "cs6200/p4l3-distributed-shared-memory.json",
       "title": "P4L3: Distributed Shared Memory",
       "subject": "cs6200",
+      "group": "Final",
       "cardCount": 71
     },
     {
       "path": "cs6200/p4l4-datacenter-technologies.json",
       "title": "P4L4: Datacenter Technologies",
       "subject": "cs6200",
-      "cardCount": 73
+      "group": "Final",
+      "cardCount": 56
     },
     {
       "path": "cs6200/readings-final-papers.json",
       "title": "Readings: Final Exam Papers (P3–P4)",
       "subject": "cs6200",
-      "cardCount": 177
+      "group": "Final",
+      "cardCount": 145
     },
     {
       "path": "cs6200/readings-gios-papers.json",
       "title": "Readings: GIOS Papers",
       "subject": "cs6200",
+      "group": "Midterm",
       "cardCount": 122
     }
   ]

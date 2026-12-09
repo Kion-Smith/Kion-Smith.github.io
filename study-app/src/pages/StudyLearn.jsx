@@ -4,10 +4,6 @@ import { useDeck } from '../lib/useDeck';
 import { buildStudyQueue } from '../lib/srs';
 import { recordAnswer } from '../lib/storage';
 
-function normalize(text) {
-  return text.trim().toLowerCase().replace(/\s+/g, ' ');
-}
-
 const STOPWORDS = new Set(
   'the a an and or of to in on for with is are was be by it its that this what which why how when does do can from as at into than then there their they you your not no'.split(' '),
 );
@@ -66,22 +62,16 @@ function LearnSession({ deckPath, deck }) {
   const queue = useMemo(() => buildStudyQueue(deck.cards, deckPath), [deck, deckPath]);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState({ correct: 0, incorrect: 0 });
-  const [revealed, setRevealed] = useState(null); // { correct: bool }
-  const [typedValue, setTypedValue] = useState('');
+  const [revealed, setRevealed] = useState(null); // { correct: bool, picked: id }
 
-  const canMultipleChoice = deck.cards.length >= 4;
   const card = queue[index];
-  // Alternate style so it doesn't feel monotonous; falls back to typed if
-  // the deck is too small for good distractors.
-  // Cards with hand-written distractors are always asked as multiple choice.
-  const hasDistractors = Array.isArray(card?.distractors) && card.distractors.length >= 3;
-  const mode = hasDistractors || (canMultipleChoice && index % 2 === 0) ? 'choice' : 'typed';
-
+  // Every question is multiple choice: the right answer plus up to three
+  // wrong ones (fewer only if the deck itself has fewer than four cards).
   const choices = useMemo(() => {
-    if (!card || mode !== 'choice') return [];
+    if (!card) return [];
     const distractors = pickDistractors(deck.cards, card, 3);
-    return [...distractors, card].sort(() => Math.random() - 0.5);
-  }, [card, mode, deck.cards]);
+    return shuffle([...distractors, card]);
+  }, [card, deck.cards]);
 
   if (queue.length === 0) {
     return (
@@ -112,18 +102,8 @@ function LearnSession({ deckPath, deck }) {
     );
   }
 
-  const submitAnswer = (correct) => {
-    recordAnswer(deckPath, card.id, correct);
-    setScore((s) => ({
-      correct: s.correct + (correct ? 1 : 0),
-      incorrect: s.incorrect + (correct ? 0 : 1),
-    }));
-    setRevealed({ correct });
-  };
-
   const next = () => {
     setRevealed(null);
-    setTypedValue('');
     setIndex((i) => i + 1);
   };
 
@@ -139,66 +119,33 @@ function LearnSession({ deckPath, deck }) {
         {card.question}
       </div>
 
-      {mode === 'choice' ? (
-        <div className="choice-list">
-          {choices.map((choice) => {
-            let cls = 'choice';
-            if (revealed) {
-              if (choice.id === card.id) cls += ' correct';
-              else if (revealed.picked === choice.id) cls += ' incorrect';
-            }
-            return (
-              <button
-                key={choice.id}
-                className={cls}
-                disabled={!!revealed}
-                onClick={() => {
-                  const correct = choice.id === card.id;
-                  setRevealed({ correct, picked: choice.id });
-                  recordAnswer(deckPath, card.id, correct);
-                  setScore((s) => ({
-                    correct: s.correct + (correct ? 1 : 0),
-                    incorrect: s.incorrect + (correct ? 0 : 1),
-                  }));
-                }}
-              >
-                {choice.answer}
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <>
-          <input
-            className="answer-input"
-            value={typedValue}
-            disabled={!!revealed}
-            placeholder="Type your answer…"
-            onChange={(e) => setTypedValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !revealed && typedValue.trim()) {
-                submitAnswer(normalize(typedValue) === normalize(card.answer));
-              }
-            }}
-          />
-          {revealed && (
-            <p className={revealed.correct ? 'hint' : 'banner error'}>
-              {revealed.correct ? 'Correct!' : `Correct answer: ${card.answer}`}
-            </p>
-          )}
-          {!revealed && (
-            <div className="btn-row">
-              <button
-                className="btn primary"
-                disabled={!typedValue.trim()}
-                onClick={() => submitAnswer(normalize(typedValue) === normalize(card.answer))}
-              >
-                Check
-              </button>
-            </div>
-          )}
-        </>
-      )}
+      <div className="choice-list">
+        {choices.map((choice) => {
+          let cls = 'choice';
+          if (revealed) {
+            if (choice.id === card.id) cls += ' correct';
+            else if (revealed.picked === choice.id) cls += ' incorrect';
+          }
+          return (
+            <button
+              key={choice.id}
+              className={cls}
+              disabled={!!revealed}
+              onClick={() => {
+                const correct = choice.id === card.id;
+                setRevealed({ correct, picked: choice.id });
+                recordAnswer(deckPath, card.id, correct);
+                setScore((s) => ({
+                  correct: s.correct + (correct ? 1 : 0),
+                  incorrect: s.incorrect + (correct ? 0 : 1),
+                }));
+              }}
+            >
+              {choice.answer}
+            </button>
+          );
+        })}
+      </div>
       {revealed && card.memory && <p className="memory">💡 {card.memory}</p>}
 
       {revealed && (

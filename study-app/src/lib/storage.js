@@ -100,3 +100,15 @@ export function recordAnswer(deckId, cardId, correct) {
 export function resetDeckStats(deckId) {
   localStorage.removeItem(STATS_PREFIX + deckId);
 }
+
+// ---- Home page sections (which subject/exam groups are expanded) --------
+
+const OPEN_PREFIX = 'studyapp:open:';
+
+export function isSectionOpen(sectionId, fallback) {
+  return readJSON(OPEN_PREFIX + sectionId, fallback);
+}
+
+export function setSectionOpen(sectionId, open) {
+  writeJSON(OPEN_PREFIX + sectionId, open);
+}

@@ -1,5 +1,6 @@
 {
   "title": "P3L6: Virtualization",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l6-v2-001",
@@ -106,11 +107,6 @@
       "answer": "The guest VMs."
     },
     {
-      "id": "p3l6-v2-021",
-      "question": "How does VMware ESX (bare-metal) handle device drivers?",
-      "answer": "Its market share lets it require vendors to write ESX drivers."
-    },
-    {
       "id": "p3l6-v2-022",
       "question": "Hosted (Type 2) virtualization: what manages the hardware?",
       "answer": "A full host OS with a VMM module."
@@ -119,36 +115,6 @@
       "id": "p3l6-v2-023",
       "question": "What is the main benefit of hosted (Type 2) virtualization?",
       "answer": "It reuses the host OS's existing services and drivers, and native apps still run."
-    },
-    {
-      "id": "p3l6-v2-024",
-      "question": "What does KVM stand for, and which virtualization model does it use?",
-      "answer": "Kernel-based Virtual Machine; the hosted model (Linux)."
-    },
-    {
-      "id": "p3l6-v2-025",
-      "question": "What are the 2 parts of KVM virtualization?",
-      "answer": "The KVM kernel module + QEMU (in virtualizer mode)."
-    },
-    {
-      "id": "p3l6-v2-026",
-      "question": "What does QEMU do when used in \"virtualizer\" mode with KVM?",
-      "answer": "Exposes the real hardware, intervening only on critical operations like I/O."
-    },
-    {
-      "id": "p3l6-v2-027",
-      "question": "What is KVM's big advantage?",
-      "answer": "It benefits from the Linux community's constant improvements (new hardware, security fixes)."
-    },
-    {
-      "id": "p3l6-v2-028",
-      "question": "Lecture quiz: which of these products are hypervisor-based (bare-metal, Type 1): KVM, Fusion, VirtualBox, VMware Player, VMware ESX, Citrix XenServer, Microsoft Hyper-V?",
-      "answer": "VMware ESX, Citrix XenServer, and Microsoft Hyper-V."
-    },
-    {
-      "id": "p3l6-v2-029",
-      "question": "Lecture quiz: which of these products are hosted (Type 2): KVM, Fusion, VirtualBox, VMware Player, VMware ESX, Citrix XenServer, Microsoft Hyper-V?",
-      "answer": "KVM, VMware Fusion, VirtualBox, and VMware Player."
     },
     {
       "id": "p3l6-v2-030",
@@ -202,11 +168,6 @@
       "answer": "17 privileged instructions failed silently in ring 1 instead of trapping."
     },
     {
-      "id": "p3l6-v2-040",
-      "question": "Give an example of an x86 instruction that broke trap-and-emulate before 2005.",
-      "answer": "POPF/PUSHF (they manipulate the interrupt-enable flag)."
-    },
-    {
       "id": "p3l6-v2-041",
       "question": "Lecture quiz: on pre-2005 x86, POPF/PUSHF fail silently when a guest OS runs them in ring 1. What can the guest no longer do?",
       "answer": "Enable interrupts, disable interrupts, or even find out whether they're enabled. It assumes the instruction worked and misreads what's on the stack."
@@ -216,11 +177,6 @@
       "question": "In x86 virtualization, what is binary translation?",
       "answer": "Dynamically rewriting guest code blocks to replace the 17 problem instructions.",
       "memory": "Find and rewrite the 17 bad instructions before they run."
-    },
-    {
-      "id": "p3l6-v2-043",
-      "question": "Who pioneered binary translation for x86 virtualization, and which company came from it?",
-      "answer": "Mendel Rosenblum (Stanford) → VMware"
     },
     {
       "id": "p3l6-v2-044",
@@ -247,11 +203,6 @@
       "id": "p3l6-v2-048",
       "question": "In paravirtualization, what is a hypercall?",
       "answer": "A paravirtualized guest's explicit call to the hypervisor (like a syscall to the OS)."
-    },
-    {
-      "id": "p3l6-v2-049",
-      "question": "Which hypervisor popularized paravirtualization, and where did it start?",
-      "answer": "Xen, from the University of Cambridge (later XenSource → Citrix)."
     },
     {
       "id": "p3l6-v2-050",
@@ -320,11 +271,6 @@
       "answer": "The hypervisor intercepts each device access, translates it to generic I/O, and runs the real driver."
     },
     {
-      "id": "p3l6-v2-063",
-      "question": "Which product used the hypervisor-direct device virtualization model?",
-      "answer": "VMware ESX"
-    },
-    {
       "id": "p3l6-v2-064",
       "question": "Hypervisor-direct device virtualization: what are its benefits?",
       "answer": "The VM is decoupled from the device, so sharing and migration are easier."
@@ -356,24 +302,9 @@
       "answer": "Yes. Centralized policy control over device sharing."
     },
     {
-      "id": "p3l6-v2-070",
-      "question": "What were AMD's and Intel's 2005 x86 virtualization extensions called?",
-      "answer": "AMD Pacifica and Intel Vanderpool (Intel VT)"
-    },
-    {
       "id": "p3l6-v2-071",
       "question": "What was the first problem the 2005 x86 hardware virtualization extensions fixed?",
       "answer": "The 17 non-virtualizable instructions now trap."
-    },
-    {
-      "id": "p3l6-v2-072",
-      "question": "In Intel hardware virtualization, what is a VMCS?",
-      "answer": "VM Control Structure: per-vCPU state the hardware understands (a VMCB on AMD)."
-    },
-    {
-      "id": "p3l6-v2-073",
-      "question": "What does the VMCS let the hypervisor specify?",
-      "answer": "Which operations (e.g., syscalls) should or shouldn't trap to root mode."
     },
     {
       "id": "p3l6-v2-074",
@@ -390,21 +321,6 @@
       "id": "p3l6-v2-076",
       "question": "Name 2 hardware features for I/O virtualization.",
       "answer": "Multi-queue devices (a logical interface per VM) and interrupt routing to the VM's core."
-    },
-    {
-      "id": "p3l6-v2-077",
-      "question": "Intel's virtualization roadmap, vector 1 (VT-x): what does it cover?",
-      "answer": "CPU fixes: virtualizable instructions and extended page tables."
-    },
-    {
-      "id": "p3l6-v2-078",
-      "question": "Intel's virtualization roadmap, vector 2 (VT-d): what does it cover?",
-      "answer": "Chipset support: SR-IOV, I/O routing, direct device access."
-    },
-    {
-      "id": "p3l6-v2-079",
-      "question": "Intel's virtualization roadmap, vector 3 (IOV / VMDq): what does it cover?",
-      "answer": "Device-level support: DMA remapping and multiple device queues per VM."
     },
     {
       "id": "p3l6-v2-080",

@@ -1,11 +1,7 @@
 {
   "title": "P4L4: Datacenter Technologies",
+  "group": "Final",
   "cards": [
-    {
-      "id": "p4l4-v2-001",
-      "question": "Lecture quiz: about how many data centers existed worldwide in 2011, and how much floor space did they use?",
-      "answer": "~510,000 data centers, ~285.5 million sq ft."
-    },
     {
       "id": "p4l4-v2-002",
       "question": "In the P4L4 lecture, what is an internet service?",
@@ -94,11 +90,6 @@
       "answer": "First profile the demand and resource needs, then add the right resources."
     },
     {
-      "id": "p4l4-v2-019",
-      "question": "Which paper covers the design space of giant-scale internet services?",
-      "answer": "Eric Brewer, \"Lessons from Giant-Scale Services\""
-    },
-    {
       "id": "p4l4-v2-020",
       "question": "P4L4 toy-shop quiz: a homogeneous shop keeps adding workers, benches, and parts as orders grow. Why can't this go on forever?",
       "answer": "Management complexity and physical space/power limits.",
@@ -113,11 +104,6 @@
       "id": "p4l4-v2-022",
       "question": "What did Amazon launch in 2006?",
       "answer": "AWS / EC2: renting its infrastructure to third parties."
-    },
-    {
-      "id": "p4l4-v2-023",
-      "question": "What did the company Animoto do?",
-      "answer": "Turned photo albums into videos (compute-heavy)."
     },
     {
       "id": "p4l4-v2-024",
@@ -156,11 +142,6 @@
       "answer": "In discrete tiers (tiny, medium, large…), not ultra-fine-grained usage."
     },
     {
-      "id": "p4l4-v2-031",
-      "question": "Name 2 cloud management software stacks.",
-      "answer": "OpenStack (open source) and VMware vSphere."
-    },
-    {
       "id": "p4l4-v2-032",
       "question": "In cloud computing, what is the Law of Large Numbers?",
       "answer": "Across many customers, the total demand averages out to roughly constant.",
@@ -170,11 +151,6 @@
       "id": "p4l4-v2-033",
       "question": "In cloud computing, what are economies of scale?",
       "answer": "Hardware cost is amortized across many customers (\"cheaper by the dozen\")."
-    },
-    {
-      "id": "p4l4-v2-034",
-      "question": "Who first envisioned computing as a public utility, and when?",
-      "answer": "John McCarthy, 1961."
     },
     {
       "id": "p4l4-v2-035",
@@ -273,16 +249,6 @@
       "answer": "Virtualization"
     },
     {
-      "id": "p4l4-v2-054",
-      "question": "Which technologies provide dynamic resource provisioning and scheduling in clouds?",
-      "answer": "Mesos and Hadoop YARN"
-    },
-    {
-      "id": "p4l4-v2-055",
-      "question": "Name 2 big-data processing frameworks.",
-      "answer": "Hadoop MapReduce and Spark"
-    },
-    {
       "id": "p4l4-v2-056",
       "question": "What storage technologies do clouds use?",
       "answer": "Distributed (often append-only) file systems, NoSQL, and distributed in-memory storage."
@@ -293,59 +259,9 @@
       "answer": "Giving each tenant its own software-defined slice of compute, storage, and network."
     },
     {
-      "id": "p4l4-v2-058",
-      "question": "Name 3 cloud monitoring or log-processing tools.",
-      "answer": "Flume, CloudWatch (Amazon), and LogInsight (VMware)."
-    },
-    {
-      "id": "p4l4-v2-059",
-      "question": "According to the P4L4 lecture, how much data was created in 2011?",
-      "answer": "1.8 zettabytes"
-    },
-    {
       "id": "p4l4-v2-060",
       "question": "What layers does a big-data cloud stack need?",
       "answer": "Storage, parallel processing, caching, a query language front end, analytics libraries, and streaming."
-    },
-    {
-      "id": "p4l4-v2-061",
-      "question": "What are the 2 dominant open-source big-data stacks?",
-      "answer": "Hadoop and the Berkeley Data Analytics Stack (BDAS)."
-    },
-    {
-      "id": "p4l4-v2-062",
-      "question": "Which proprietary big-data stack predates Hadoop?",
-      "answer": "HPCC (LexisNexis)"
-    },
-    {
-      "id": "p4l4-v2-063",
-      "question": "What is HDFS's role in Hadoop?",
-      "answer": "The storage layer: splits and replicates data and avoids hotspots."
-    },
-    {
-      "id": "p4l4-v2-064",
-      "question": "In Hadoop, what is HBase?",
-      "answer": "A table-like (non-relational) view of stored data in Hadoop."
-    },
-    {
-      "id": "p4l4-v2-065",
-      "question": "In Hadoop, what is Hive?",
-      "answer": "A SQL front end that translates queries into MapReduce jobs."
-    },
-    {
-      "id": "p4l4-v2-066",
-      "question": "In Hadoop, what is Mahout?",
-      "answer": "Hadoop's machine-learning library."
-    },
-    {
-      "id": "p4l4-v2-067",
-      "question": "What does the Berkeley Data Analytics Stack (BDAS) add on top of storage?",
-      "answer": "An in-memory file system, plus Spark (with SQL, streaming, graph, and ML front ends)."
-    },
-    {
-      "id": "p4l4-v2-068",
-      "question": "What does Mesos do in the Berkeley Data Analytics Stack?",
-      "answer": "Low-level resource manager that partitions a cluster among frameworks (Hadoop, Spark, MPI)."
     },
     {
       "id": "p4l4-v2-069",

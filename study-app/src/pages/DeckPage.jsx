@@ -47,7 +47,7 @@ export default function DeckPage() {
         <ModeCard
           to={`/deck/${encodeURIComponent(deckPath)}/learn`}
           title="Learn"
-          desc="Multiple choice and typed answers, mixes in your missed cards."
+          desc="Multiple choice, mixes in your missed cards."
         />
         <ModeCard
           to={`/deck/${encodeURIComponent(deckPath)}/test`}

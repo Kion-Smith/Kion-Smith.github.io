@@ -1,5 +1,6 @@
 {
   "title": "P4L1: Remote Procedure Calls",
+  "group": "Final",
   "cards": [
     {
       "id": "p4l1-v2-001",
@@ -217,11 +218,6 @@
       "answer": "A handle created at binding, passed on every call, that tracks per-client RPC state."
     },
     {
-      "id": "p4l1-v2-043",
-      "question": "What is TI-RPC?",
-      "answer": "Transport-Independent RPC: the protocol is chosen at runtime, not compile time."
-    },
-    {
       "id": "p4l1-v2-044",
       "question": "What 3 identifiers name a SunRPC procedure?",
       "answer": "Program (service) ID, version number, and procedure ID."
@@ -230,98 +226,6 @@
       "id": "p4l1-v2-045",
       "question": "In the lecture's SunRPC example square.x, what is SQUARE_PROC's procedure number used for?",
       "answer": "The runtime (not the name) uses it to identify the procedure on the wire."
-    },
-    {
-      "id": "p4l1-v2-046",
-      "question": "What range may user-defined SunRPC program IDs use?",
-      "answer": "0x20000000 to 0x3FFFFFFF (the rest are reserved or predefined, like NFS)."
-    },
-    {
-      "id": "p4l1-v2-047",
-      "question": "Which command compiles the SunRPC interface file square.x to C?",
-      "answer": "rpcgen -C square.x"
-    },
-    {
-      "id": "p4l1-v2-048",
-      "question": "What 4 files does rpcgen generate from the SunRPC interface file square.x?",
-      "answer": "square.h, square_clnt.c, square_svc.c, square_xdr.c"
-    },
-    {
-      "id": "p4l1-v2-049",
-      "question": "rpcgen output for square.x: what does square_svc.c contain?",
-      "answer": "The server main (registration) plus the request-parsing and dispatch code."
-    },
-    {
-      "id": "p4l1-v2-050",
-      "question": "Lecture's SunRPC square example: which function must the developer write on the server side?",
-      "answer": "The procedure body: squareproc_1_svc()"
-    },
-    {
-      "id": "p4l1-v2-051",
-      "question": "Lecture's SunRPC square example: which function does the client call?",
-      "answer": "squareproc_1() (an auto-generated wrapper)",
-      "memory": "Naming: <proc>_<version>, plus _svc on the server."
-    },
-    {
-      "id": "p4l1-v2-052",
-      "question": "Is the C code from \"rpcgen -C\" thread-safe?",
-      "answer": "No. It uses statically allocated results."
-    },
-    {
-      "id": "p4l1-v2-053",
-      "question": "Which rpcgen flag makes the generated code thread-safe?",
-      "answer": "-M (multithread-safe)"
-    },
-    {
-      "id": "p4l1-v2-054",
-      "question": "Lecture quiz: in the SunRPC square example, what does squareproc_1 return when generated with rpcgen -C, and with rpcgen -M?",
-      "answer": "-C returns a square_out* pointer; -M returns enum clnt_stat, with the result passed as an argument."
-    },
-    {
-      "id": "p4l1-v2-055",
-      "question": "Does \"rpcgen -M\" create a multithreaded server?",
-      "answer": "No. Use -a on Solaris; on Linux you build it by hand."
-    },
-    {
-      "id": "p4l1-v2-056",
-      "question": "What is the SunRPC registry daemon called?",
-      "answer": "portmapper (/sbin/portmap, needs sudo)",
-      "memory": "portmapper on port 111: \"1-1-1, where's everyone?\""
-    },
-    {
-      "id": "p4l1-v2-057",
-      "question": "Which command lists the services registered with SunRPC's portmapper?",
-      "answer": "rpcinfo -p"
-    },
-    {
-      "id": "p4l1-v2-058",
-      "question": "Which port does SunRPC's portmapper listen on?",
-      "answer": "111, on both TCP and UDP."
-    },
-    {
-      "id": "p4l1-v2-059",
-      "question": "Which SunRPC client call binds to a server?",
-      "answer": "clnt_create(host, PROG, VERS, protocol)"
-    },
-    {
-      "id": "p4l1-v2-060",
-      "question": "Why must a SunRPC client be recompiled to use a new version of a service?",
-      "answer": "PROG and VERS are #defines generated into the .h file."
-    },
-    {
-      "id": "p4l1-v2-061",
-      "question": "In XDR, what are the hyper and quadruple data types?",
-      "answer": "hyper = 64-bit integer; quadruple = 128-bit float."
-    },
-    {
-      "id": "p4l1-v2-062",
-      "question": "In XDR, what is \"opaque\" data?",
-      "answer": "Uninterpreted binary data (like C bytes, e.g., for images)."
-    },
-    {
-      "id": "p4l1-v2-063",
-      "question": "What does an XDR const compile to in C?",
-      "answer": "#define"
     },
     {
       "id": "p4l1-v2-064",
@@ -343,11 +247,6 @@
       "id": "p4l1-v2-067",
       "question": "Lecture quiz: an RPC routine uses an XDR variable-length int array with a maximum of 5 elements, and the array is full. How many bytes does it take in memory in C on a 32-bit machine?",
       "answer": "28 bytes: len (4) + val pointer (4) + 5 × 4."
-    },
-    {
-      "id": "p4l1-v2-068",
-      "question": "In SunRPC, which generated routine frees the memory of RPC arguments and results?",
-      "answer": "xdr_free, called from square_prog_1_freeresult (user-defined)."
     },
     {
       "id": "p4l1-v2-069",
@@ -396,24 +295,9 @@
       "answer": "Java Remote Method Invocation: an RPC-like system for Java objects."
     },
     {
-      "id": "p4l1-v2-078",
-      "question": "What is the Java RMI server-side stub called?",
-      "answer": "A skeleton"
-    },
-    {
       "id": "p4l1-v2-079",
       "question": "What IDL does Java RMI use?",
       "answer": "Java itself (language-specific)."
-    },
-    {
-      "id": "p4l1-v2-080",
-      "question": "What are the 2 layers of the Java RMI runtime?",
-      "answer": "The remote reference layer and the transport layer."
-    },
-    {
-      "id": "p4l1-v2-081",
-      "question": "What does Java RMI's remote reference layer provide?",
-      "answer": "Reference semantics: unicast, broadcast (first response or all matching), and more."
     },
     {
       "id": "p4l1-v2-082",

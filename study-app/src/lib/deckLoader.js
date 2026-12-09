@@ -43,7 +43,8 @@ function applyOverlay(deckId, deckData) {
 
 /** Builds the exact JSON file contents to hand back for re-committing. */
 export function serializeDeckForExport(deckData) {
-  return JSON.stringify({ title: deckData.title, cards: deckData.cards }, null, 2) + '\n';
+  const { title, group, cards } = deckData;
+  return JSON.stringify({ title, ...(group && { group }), cards }, null, 2) + '\n';
 }
 
 export function downloadTextFile(filename, contents) {

@@ -32,15 +32,17 @@ function toDeckEntry(fullPath) {
   const subject = relPath.includes('/') ? relPath.split('/')[0] : null;
   let title = relPath;
   let cardCount = 0;
+  let group = null;
   try {
     const data = JSON.parse(readFileSync(fullPath, 'utf8'));
     title = data.title || relPath;
     cardCount = Array.isArray(data.cards) ? data.cards.length : 0;
+    group = data.group || null;
   } catch (err) {
     console.warn(`Skipping unparsable deck file ${relPath}: ${err.message}`);
     return null;
   }
-  return { path: relPath, title, subject, cardCount };
+  return { path: relPath, title, subject, group, cardCount };
 }
 
 const deckFiles = walk(decksDir);

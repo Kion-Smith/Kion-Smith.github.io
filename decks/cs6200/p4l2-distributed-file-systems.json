@@ -1,5 +1,6 @@
 {
   "title": "P4L2: Distributed File Systems",
+  "group": "Final",
   "cards": [
     {
       "id": "p4l2-v2-001",
@@ -205,11 +206,6 @@
       "answer": "Replicated: 0%. Partitioned: 33%."
     },
     {
-      "id": "p4l2-v2-041",
-      "question": "Who created NFS (Network File System)?",
-      "answer": "Sun (it motivated SunRPC)."
-    },
-    {
       "id": "p4l2-v2-042",
       "question": "What path does an NFS file request take?",
       "answer": "App → VFS → NFS client → RPC → NFS server → server VFS → local file system."
@@ -270,11 +266,6 @@
       "id": "p4l2-v2-053",
       "question": "Why does NFS use lease-based locks?",
       "answer": "If a client fails, the lease expires and the lock can be reassigned."
-    },
-    {
-      "id": "p4l2-v2-054",
-      "question": "What is an NFSv4 share reservation?",
-      "answer": "A reader/writer lock, with upgrade and downgrade support."
     },
     {
       "id": "p4l2-v2-055",

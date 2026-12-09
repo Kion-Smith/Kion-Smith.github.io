@@ -1,5 +1,6 @@
 {
   "title": "P3L2: Memory Management",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l2-v2-001",
@@ -100,11 +101,6 @@
       "answer": "One per process."
     },
     {
-      "id": "p3l2-v2-020",
-      "question": "Which x86 register points to the active page table?",
-      "answer": "CR3 (updated on each context switch)"
-    },
-    {
       "id": "p3l2-v2-021",
       "question": "What does the page-table-entry dirty bit mean?",
       "answer": "The page has been written to.",
@@ -114,27 +110,6 @@
       "id": "p3l2-v2-022",
       "question": "What does the page-table-entry accessed bit mean?",
       "answer": "The page has been read or written."
-    },
-    {
-      "id": "p3l2-v2-023",
-      "question": "x86 page table entry: what does the R/W bit mean?",
-      "answer": "0 = read-only, 1 = read/write"
-    },
-    {
-      "id": "p3l2-v2-024",
-      "question": "x86 page table entry: what does the U/S bit mean?",
-      "answer": "Whether the page can be accessed from user mode or only supervisor (kernel) mode."
-    },
-    {
-      "id": "p3l2-v2-025",
-      "question": "What do the CPU and OS do when the MMU raises a page fault?",
-      "answer": "The CPU pushes an error code on the kernel stack and traps to the kernel's page-fault handler."
-    },
-    {
-      "id": "p3l2-v2-026",
-      "question": "On x86, which register holds the address that caused a page fault?",
-      "answer": "CR2",
-      "memory": "CR3 = current page table. CR2 = the address that faulted."
     },
     {
       "id": "p3l2-v2-027",
@@ -208,11 +183,6 @@
       "answer": "Memory references have high temporal and spatial locality."
     },
     {
-      "id": "p3l2-v2-041",
-      "question": "Example from the lecture: how big are the Intel i7's TLBs?",
-      "answer": "Per core: 64-entry data + 128-entry instruction TLB; shared L2 TLB: 512 entries."
-    },
-    {
       "id": "p3l2-v2-042",
       "question": "What is an inverted page table?",
       "answer": "One entry per physical frame, holding (pid, VPN).",
@@ -254,11 +224,6 @@
       "answer": "Segmentation produces a linear address, which paging then translates to a physical address."
     },
     {
-      "id": "p3l2-v2-050",
-      "question": "Which memory-management mode does 64-bit x86 use by default?",
-      "answer": "Paging only (segmentation remains for backward compatibility)."
-    },
-    {
       "id": "p3l2-v2-051",
       "question": "What is the default page size on Linux x86?",
       "answer": "4 KB"
@@ -288,11 +253,6 @@
       "id": "p3l2-v2-056",
       "question": "Where do large or huge pages make the most sense?",
       "answer": "Databases and in-memory data stores."
-    },
-    {
-      "id": "p3l2-v2-057",
-      "question": "What page sizes does Solaris 10 on SPARC offer?",
-      "answer": "8 KB, 4 MB, or 2 GB"
     },
     {
       "id": "p3l2-v2-058",

@@ -1,5 +1,6 @@
 {
   "title": "P3L3: Inter Process Communication",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l3-v2-001",
@@ -80,11 +81,6 @@
       "answer": "They carry formatted messages and support priorities and delivery scheduling."
     },
     {
-      "id": "p3l3-v2-016",
-      "question": "Name the 2 UNIX message queue APIs.",
-      "answer": "POSIX and System V"
-    },
-    {
       "id": "p3l3-v2-017",
       "question": "What does the socket() call create in the kernel?",
       "answer": "A kernel socket buffer plus its protocol processing (e.g., the TCP/IP stack)."
@@ -127,11 +123,6 @@
       "answer": "Processes must synchronize explicitly, and the developer must define the protocol and buffer management."
     },
     {
-      "id": "p3l3-v2-025",
-      "question": "What is Android's shared-memory IPC mechanism called?",
-      "answer": "Ashmem"
-    },
-    {
       "id": "p3l3-v2-026",
       "question": "Lecture quiz: which performs better, message-passing IPC or shared-memory IPC?",
       "answer": "It depends. Copy costs vs mapping costs."
@@ -141,26 +132,6 @@
       "question": "When does mapping memory between processes (shared memory) beat copying data through the kernel (message passing)?",
       "answer": "When the channel is reused many times, or the data is large.",
       "memory": "Mapping is expensive once; copying costs every time and grows with size."
-    },
-    {
-      "id": "p3l3-v2-028",
-      "question": "What is Windows LPC (Local Procedure Calls)?",
-      "answer": "Local Procedure Calls: small data is copied through a port; large data is mapped."
-    },
-    {
-      "id": "p3l3-v2-029",
-      "question": "SysV shared memory: what is the unit of sharing?",
-      "answer": "A segment (not necessarily contiguous physical pages)."
-    },
-    {
-      "id": "p3l3-v2-030",
-      "question": "SysV shared memory: are there system-wide limits on segments?",
-      "answer": "Yes, e.g., a limit on count (4000 in current Linux) and total size."
-    },
-    {
-      "id": "p3l3-v2-031",
-      "question": "How do processes identify a SysV shared memory segment?",
-      "answer": "By a unique key."
     },
     {
       "id": "p3l3-v2-032",
@@ -177,63 +148,6 @@
       "question": "When is a SysV shared memory segment destroyed?",
       "answer": "Only on explicit removal or a reboot.",
       "memory": "Like a file: it persists after the processes exit."
-    },
-    {
-      "id": "p3l3-v2-035",
-      "question": "Which SysV call creates or opens a shared memory segment?",
-      "answer": "shmget(key, size, flags)",
-      "memory": "SysV shm lifecycle: ftok → shmget → shmat → shmdt → shmctl(IPC_RMID)"
-    },
-    {
-      "id": "p3l3-v2-036",
-      "question": "Which SysV function generates an IPC key from a path and an integer?",
-      "answer": "ftok() (same args → same key)"
-    },
-    {
-      "id": "p3l3-v2-037",
-      "question": "Which SysV call attaches a shared memory segment?",
-      "answer": "shmat() (pass NULL to let the OS pick the address)"
-    },
-    {
-      "id": "p3l3-v2-038",
-      "question": "Which SysV call detaches a shared memory segment?",
-      "answer": "shmdt()"
-    },
-    {
-      "id": "p3l3-v2-039",
-      "question": "Which SysV call and command destroy a shared memory segment?",
-      "answer": "shmctl() with IPC_RMID"
-    },
-    {
-      "id": "p3l3-v2-040",
-      "question": "How does the POSIX shared memory API identify a shared region, unlike SysV's segments and keys?",
-      "answer": "It uses \"files\" in tmpfs instead of segments and keys.",
-      "memory": "POSIX shm lifecycle: shm_open → mmap → munmap → close → shm_unlink"
-    },
-    {
-      "id": "p3l3-v2-041",
-      "question": "What is tmpfs?",
-      "answer": "A memory-backed pseudo file system; its \"files\" are just pages in RAM."
-    },
-    {
-      "id": "p3l3-v2-042",
-      "question": "POSIX shared memory: which calls open and close a region?",
-      "answer": "shm_open() / close()"
-    },
-    {
-      "id": "p3l3-v2-043",
-      "question": "POSIX shared memory: which calls attach and detach a region?",
-      "answer": "mmap() / munmap()"
-    },
-    {
-      "id": "p3l3-v2-044",
-      "question": "POSIX shared memory: which call destroys the region?",
-      "answer": "shm_unlink()"
-    },
-    {
-      "id": "p3l3-v2-045",
-      "question": "Since which Linux version is POSIX shared memory supported?",
-      "answer": "2.4"
     },
     {
       "id": "p3l3-v2-046",
@@ -260,37 +174,6 @@
       "id": "p3l3-v2-050",
       "question": "How does a binary semaphore work as a lock?",
       "answer": "Value 0 → block; value 1 → decrement to 0 and proceed (like taking a lock)."
-    },
-    {
-      "id": "p3l3-v2-051",
-      "question": "Which Linux system call sends a message to a message queue?",
-      "answer": "msgsnd"
-    },
-    {
-      "id": "p3l3-v2-052",
-      "question": "Which Linux system call receives a message from a message queue?",
-      "answer": "msgrcv"
-    },
-    {
-      "id": "p3l3-v2-053",
-      "question": "Which Linux system call performs message queue control operations?",
-      "answer": "msgctl"
-    },
-    {
-      "id": "p3l3-v2-054",
-      "question": "Which Linux system call gets a message queue identifier?",
-      "answer": "msgget",
-      "memory": "Same pattern as shm: get / ctl / snd / rcv"
-    },
-    {
-      "id": "p3l3-v2-055",
-      "question": "Which Linux command lists IPC facilities, and which flag shows only shared memory?",
-      "answer": "ipcs (ipcs -m for shared memory only)"
-    },
-    {
-      "id": "p3l3-v2-056",
-      "question": "Which Linux command removes a shared memory segment?",
-      "answer": "ipcrm -m <shmid>"
     },
     {
       "id": "p3l3-v2-057",

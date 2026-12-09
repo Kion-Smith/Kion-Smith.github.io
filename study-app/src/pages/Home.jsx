@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchManifest } from '../lib/deckLoader';
+import { isSectionOpen, setSectionOpen } from '../lib/storage';
 
 export default function Home() {
   const [manifest, setManifest] = useState(null);
@@ -38,22 +39,66 @@ export default function Home() {
 
   return (
     <div>
-      {Object.entries(bySubject).map(([subject, decks]) => (
-        <div key={subject}>
-          <div className="subject-heading">{subject}</div>
-          <div className="deck-grid">
-            {decks.map((deck) => (
-              <Link
-                key={deck.path}
-                to={`/deck/${encodeURIComponent(deck.path)}`}
-                className="deck-tile"
-              >
-                <h3>{deck.title}</h3>
-                <div className="meta">{deck.cardCount} cards</div>
-              </Link>
-            ))}
-          </div>
-        </div>
+      {Object.entries(bySubject).map(([subject, decks]) => {
+        // Decks can set a "group" (e.g. Midterm / Final) to nest them under a
+        // second collapsible level; ungrouped decks sit directly in the subject.
+        const byGroup = Object.entries(groupBy(decks, (d) => d.group || '')).sort(([a], [b]) =>
+          a.localeCompare(b),
+        );
+        return (
+          <Section key={subject} id={subject} title={subject} decks={decks} className="subject-section" defaultOpen>
+            {byGroup.map(([group, groupDecks]) =>
+              group ? (
+                <Section
+                  key={group}
+                  id={`${subject}/${group}`}
+                  title={group}
+                  decks={groupDecks}
+                  className="group-section"
+                >
+                  <DeckGrid decks={groupDecks} />
+                </Section>
+              ) : (
+                <DeckGrid key="ungrouped" decks={groupDecks} />
+              ),
+            )}
+          </Section>
+        );
+      })}
+    </div>
+  );
+}
+
+// Collapsible section that remembers whether it was left open, so coming
+// back from a deck doesn't collapse everything again.
+function Section({ id, title, decks, className, defaultOpen = false, children }) {
+  const [initiallyOpen] = useState(() => isSectionOpen(id, defaultOpen));
+  const cardCount = decks.reduce((sum, d) => sum + d.cardCount, 0);
+  return (
+    <details
+      className={`section ${className}`}
+      open={initiallyOpen}
+      onToggle={(e) => setSectionOpen(id, e.currentTarget.open)}
+    >
+      <summary>
+        {title}
+        <span className="count">
+          {decks.length} decks · {cardCount} cards
+        </span>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+function DeckGrid({ decks }) {
+  return (
+    <div className="deck-grid">
+      {decks.map((deck) => (
+        <Link key={deck.path} to={`/deck/${encodeURIComponent(deck.path)}`} className="deck-tile">
+          <h3>{deck.title}</h3>
+          <div className="meta">{deck.cardCount} cards</div>
+        </Link>
       ))}
     </div>
   );

@@ -1,5 +1,6 @@
 {
   "title": "P3L5: IO Management",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l5-v2-001",
@@ -35,21 +36,6 @@
       "id": "p3l5-v2-007",
       "question": "How do I/O devices connect to the CPU complex?",
       "answer": "Through a device controller on a CPU-device interconnect (e.g., PCI)."
-    },
-    {
-      "id": "p3l5-v2-008",
-      "question": "What does PCI stand for?",
-      "answer": "Peripheral Component Interconnect"
-    },
-    {
-      "id": "p3l5-v2-009",
-      "question": "How does PCI Express compare with PCI-X?",
-      "answer": "More bandwidth, lower latency, and more devices; PCI-X stays for backward compatibility."
-    },
-    {
-      "id": "p3l5-v2-010",
-      "question": "Besides PCI, which 2 other buses does the P3L5 lecture mention for connecting devices?",
-      "answer": "SCSI bus (disks) and a peripheral bus (keyboards)."
     },
     {
       "id": "p3l5-v2-011",
@@ -93,41 +79,10 @@
       "answer": "As special files under /dev."
     },
     {
-      "id": "p3l5-v2-019",
-      "question": "Which special file systems back /dev in Linux?",
-      "answer": "tmpfs and devfs"
-    },
-    {
-      "id": "p3l5-v2-020",
-      "question": "What does a command like \"cat file > /dev/lp0\" do?",
-      "answer": "Print to the first line printer."
-    },
-    {
-      "id": "p3l5-v2-021",
-      "question": "Which Linux pseudo-device discards all output written to it?",
-      "answer": "/dev/null",
-      "memory": "The black hole."
-    },
-    {
-      "id": "p3l5-v2-022",
-      "question": "Which Linux pseudo-device produces pseudo-random bytes?",
-      "answer": "/dev/random (and /dev/urandom)"
-    },
-    {
-      "id": "p3l5-v2-023",
-      "question": "In Linux's /dev, what are hda/sda and tty?",
-      "answer": "hda/sda = disk drives (HDD, SSD, CD-ROM); tty = terminals."
-    },
-    {
       "id": "p3l5-v2-024",
       "question": "What is memory-mapped I/O?",
       "answer": "Device registers appear as physical memory addresses that the CPU reads and writes.",
       "memory": "Device registers disguised as memory addresses."
-    },
-    {
-      "id": "p3l5-v2-025",
-      "question": "What configures a device's memory-mapped I/O region?",
-      "answer": "Base Address Registers (BARs), set up at boot via PCI configuration."
     },
     {
       "id": "p3l5-v2-026",
@@ -320,36 +275,6 @@
       "answer": "Files, inodes, and the superblock (not dentries)."
     },
     {
-      "id": "p3l5-v2-063",
-      "question": "What does the Linux file system name ext2 stand for?",
-      "answer": "Second Extended Filesystem"
-    },
-    {
-      "id": "p3l5-v2-064",
-      "question": "What does block 0 of an ext2 partition hold?",
-      "answer": "It isn't used by Linux (often boot code)."
-    },
-    {
-      "id": "p3l5-v2-065",
-      "question": "What 5 parts make up an ext2 block group?",
-      "answer": "Superblock, group descriptor, bitmaps, inodes, data blocks."
-    },
-    {
-      "id": "p3l5-v2-066",
-      "question": "What does an ext2 group descriptor contain?",
-      "answer": "Bitmap locations, free-inode count, and directory count."
-    },
-    {
-      "id": "p3l5-v2-067",
-      "question": "What are the bitmaps in an ext2 block group for?",
-      "answer": "Quickly finding free inodes and data blocks."
-    },
-    {
-      "id": "p3l5-v2-068",
-      "question": "How big is an ext2 inode?",
-      "answer": "128 bytes"
-    },
-    {
       "id": "p3l5-v2-069",
       "question": "How is a file uniquely identified in the Linux VFS?",
       "answer": "By its inode number."
@@ -402,11 +327,6 @@
       "answer": "An in-memory cache of file data that reduces disk accesses."
     },
     {
-      "id": "p3l5-v2-079",
-      "question": "Which system call flushes a file's cached changes to disk?",
-      "answer": "fsync()"
-    },
-    {
       "id": "p3l5-v2-080",
       "question": "What does disk I/O scheduling do?",
       "answer": "Reorders disk requests to maximize sequential access (e.g., with the head at 15, write 17 before 25)."
@@ -432,11 +352,6 @@
       "id": "p3l5-v2-084",
       "question": "Why journal writes instead of only buffering them in memory?",
       "answer": "Buffered writes are lost on a crash; the log persists them with sequential I/O."
-    },
-    {
-      "id": "p3l5-v2-085",
-      "question": "Which Linux file systems use journaling?",
-      "answer": "ext3 and ext4"
     },
     {
       "id": "p3l5-v2-086",

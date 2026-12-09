@@ -1,5 +1,6 @@
 {
   "title": "P3L1: Scheduling",
+  "group": "Final",
   "cards": [
     {
       "id": "p3l1-v2-001",
@@ -272,19 +273,9 @@
       "memory": "Guess \"interactive,\" then correct the guess with feedback."
     },
     {
-      "id": "p3l1-v2-053",
-      "question": "Who received the Turing Award partly for the multi-level feedback queue?",
-      "answer": "Fernando Corbató"
-    },
-    {
       "id": "p3l1-v2-054",
       "question": "Why is a multi-level feedback queue more than a set of priority queues?",
       "answer": "Each level has its own policy, and tasks move between levels through feedback."
-    },
-    {
-      "id": "p3l1-v2-055",
-      "question": "Roughly what is the Solaris CPU scheduler?",
-      "answer": "An MLFQ with 60 levels and complex feedback rules."
     },
     {
       "id": "p3l1-v2-056",
@@ -300,16 +291,6 @@
       "id": "p3l1-v2-058",
       "question": "Linux O(1) scheduler: which priority levels are real-time, and which are timesharing?",
       "answer": "0–99 are real-time; 100–139 are timesharing."
-    },
-    {
-      "id": "p3l1-v2-059",
-      "question": "Linux O(1) scheduler: what is a user process's default priority?",
-      "answer": "120"
-    },
-    {
-      "id": "p3l1-v2-060",
-      "question": "Linux O(1) scheduler: what adjusts a user process's priority, and over what range?",
-      "answer": "The nice value, from −20 to +19."
     },
     {
       "id": "p3l1-v2-061",
@@ -352,16 +333,6 @@
       "question": "What was the main reason Linux replaced the O(1) scheduler with CFS?",
       "answer": "Interactive tasks could wait unpredictably long (jitter) once they were expired.",
       "memory": "Skype, streaming, and gaming made the jitter unacceptable."
-    },
-    {
-      "id": "p3l1-v2-069",
-      "question": "Who wrote both the Linux O(1) scheduler and CFS?",
-      "answer": "Ingo Molnar"
-    },
-    {
-      "id": "p3l1-v2-070",
-      "question": "Since which Linux version has CFS (the Completely Fair Scheduler) been the default for non-real-time tasks?",
-      "answer": "2.6.23 (for non-real-time tasks)"
     },
     {
       "id": "p3l1-v2-071",
@@ -420,20 +391,10 @@
       "answer": "Bind tasks to CPUs close to the memory node holding their state."
     },
     {
-      "id": "p3l1-v2-082",
-      "question": "What interconnect links CPUs and memory nodes on Intel NUMA platforms?",
-      "answer": "QPI (QuickPath Interconnect)"
-    },
-    {
       "id": "p3l1-v2-083",
       "question": "What is hyperthreading?",
       "answer": "One CPU with multiple register sets (hardware contexts), so switching between threads is very fast.",
       "memory": "Also called SMT, hardware multithreading, or chip multithreading."
-    },
-    {
-      "id": "p3l1-v2-084",
-      "question": "Hyperthreading: how many hardware threads per core are typical, and what is the high-end maximum?",
-      "answer": "Typically 2; up to 8 on high-end servers."
     },
     {
       "id": "p3l1-v2-085",
@@ -475,11 +436,6 @@
       "id": "p3l1-v2-092",
       "question": "What hardware feature helps a scheduler tell CPU-bound threads from memory-bound ones?",
       "answer": "Hardware counters (cache misses, instructions retired, power, …)"
-    },
-    {
-      "id": "p3l1-v2-093",
-      "question": "Name 2 Linux tools for reading hardware performance counters.",
-      "answer": "oprofile and perf"
     },
     {
       "id": "p3l1-v2-094",
