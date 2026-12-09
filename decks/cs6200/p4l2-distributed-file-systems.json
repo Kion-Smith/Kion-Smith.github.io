@@ -389,7 +389,8 @@
     {
       "id": "p4l2-v2-078",
       "question": "Sprite walkthrough: W2 has a file open for writing when W3 opens it for writing too. What happens?",
-      "answer": "Concurrent sharing: the server collects W2's dirty blocks and marks the file uncacheable; both writers then send every access to the server."
+      "answer": "Concurrent sharing: the server collects W2's dirty blocks and marks the file uncacheable; both writers then send every access to the server.",
+      "diagram": "```mermaid\nsequenceDiagram\n  participant W2 as Client W2 (writing f)\n  participant S as Sprite server\n  participant W3 as Client W3\n  W3->>S: open(f) for writing\n  S->>W2: write back your dirty blocks of f\n  W2-->>S: dirty blocks\n  S->>W2: stop caching f\n  S-->>W3: open succeeds, caching of f disabled\n  Note over W2,W3: every read and write of f now goes to the server\n```"
     },
     {
       "id": "p4l2-v2-079",

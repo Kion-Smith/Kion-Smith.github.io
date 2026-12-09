@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useDeck } from '../lib/useDeck';
 import { buildStudyQueue } from '../lib/srs';
 import { recordAnswer } from '../lib/storage';
+import CardText from '../components/CardText';
 
 const STOPWORDS = new Set(
   'the a an and or of to in on for with is are was be by it its that this what which why how when does do can from as at into than then there their they you your not no'.split(' '),
@@ -116,7 +117,7 @@ function LearnSession({ deckPath, deck }) {
         {index + 1} / {queue.length}
       </p>
       <div className="flashcard-face" style={{ position: 'static', minHeight: 'auto', width: '100%', maxWidth: 560 }}>
-        {card.question}
+        <CardText text={card.question} />
       </div>
 
       <div className="choice-list">
@@ -141,12 +142,13 @@ function LearnSession({ deckPath, deck }) {
                 }));
               }}
             >
-              {choice.answer}
+              <CardText text={choice.answer} />
             </button>
           );
         })}
       </div>
-      {revealed && card.memory && <p className="memory">💡 {card.memory}</p>}
+      {revealed && card.diagram && <CardText text={card.diagram} className="diagram panel-diagram" />}
+      {revealed && card.memory && <CardText text={`💡 ${card.memory}`} className="memory" />}
 
       {revealed && (
         <div className="btn-row">

@@ -129,7 +129,8 @@
     {
       "id": "p3l6-v2-032",
       "question": "x86 without hardware virtualization support: in which rings do the hypervisor, the guest OS, and applications run?",
-      "answer": "Hypervisor in ring 0, guest OS in ring 1, apps in ring 3."
+      "answer": "Hypervisor in ring 0, guest OS in ring 1, apps in ring 3.",
+      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |"
     },
     {
       "id": "p3l6-v2-033",
@@ -139,7 +140,8 @@
     {
       "id": "p3l6-v2-034",
       "question": "x86 with hardware virtualization support: where do the guest OS and its applications run?",
-      "answer": "Non-root ring 0 (apps in non-root ring 3)."
+      "answer": "Non-root ring 0 (apps in non-root ring 3).",
+      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |"
     },
     {
       "id": "p3l6-v2-035",
@@ -284,6 +286,7 @@
       "id": "p3l6-v2-066",
       "question": "How does the split device driver model of device virtualization work?",
       "answer": "The guest's front-end driver sends messages to a back-end (real) driver in the service VM or host.",
+      "diagram": "```mermaid\nflowchart LR\n  subgraph G[\"guest VM (paravirtualized)\"]\n    APP[\"app\"] --> FE[\"front-end driver\"]\n  end\n  subgraph SVC[\"service VM (Xen dom0) or host OS\"]\n    BE[\"back-end driver\"] --> REAL[\"real device driver\"]\n  end\n  FE -- \"requests in shared buffers\" --> BE\n  REAL --> DEV[(\"device\")]\n```",
       "memory": "Front-end (guest) = the order form. Back-end (service VM) = the real kitchen."
     },
     {

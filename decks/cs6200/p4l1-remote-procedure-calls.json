@@ -92,7 +92,8 @@
     {
       "id": "p4l1-v2-018",
       "question": "List the RPC steps in order, from the server starting up to the client receiving its result.",
-      "answer": "Register → bind → call → marshal → send → receive → unmarshal → execute → return the result."
+      "answer": "Register → bind → call → marshal → send → receive → unmarshal → execute → return the result.",
+      "diagram": "```mermaid\nsequenceDiagram\n  participant C as Client\n  participant CS as Client stub\n  participant R as Registry\n  participant SS as Server stub\n  participant S as Server\n  S->>R: 1. register procedures\n  C->>R: 2. bind: find the server\n  C->>CS: 3. call add(i, j)\n  CS->>CS: 4. marshal arguments\n  CS->>SS: 5. send request\n  SS->>SS: 6. receive, 7. unmarshal\n  SS->>S: 8. execute add(i, j)\n  S-->>SS: result\n  SS-->>C: 9. return result (marshalled back the same way)\n```"
     },
     {
       "id": "p4l1-v2-019",

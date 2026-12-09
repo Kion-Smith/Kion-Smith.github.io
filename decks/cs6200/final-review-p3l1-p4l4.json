@@ -307,6 +307,7 @@
       "id": "fin-029",
       "question": "Practice: 32-bit addresses split 10-bit outer / 10-bit inner / 12-bit offset, 4-byte entries. A process uses only 8 MB of code at the bottom and 4 MB of stack at the top. How much memory do its page tables take?",
       "answer": "16 KB: each inner table covers 2^10 × 4 KB = 4 MB, so 3 inner tables (2 for code, 1 for stack) × 4 KB + the 4 KB outer table.",
+      "diagram": "| outer index | inner index | offset |\n| --- | --- | --- |\n| 10 bits | 10 bits | 12 bits |\n\nOne inner table = 2^10 entries × 4 KB pages = 4 MB of address space.\n\n```mermaid\nflowchart LR\n  OUT[\"outer table (4 KB)\"] --> C1[\"inner table: code 0-4 MB\"]\n  OUT --> C2[\"inner table: code 4-8 MB\"]\n  OUT --> GAP[\"middle of address space:<br/>no inner tables\"]\n  OUT --> ST[\"inner table: stack (top 4 MB)\"]\n  style GAP stroke-dasharray: 5 5\n```",
       "memory": "A flat table would need 4 MB.",
       "distractors": [
         "4 MB, the same as a flat page table.",
@@ -510,6 +511,7 @@
       "id": "fin-048",
       "question": "Practice: an inode has 10 direct pointers plus one single and one double indirect pointer; blocks are 4 KB and pointers 4 B. What is the maximum file size?",
       "answer": "About 4 GB: P = 4 KB ÷ 4 B = 1024, and (10 + 1024 + 1024²) × 4 KB = 40 KB + 4 MB + 4 GB.",
+      "diagram": "```mermaid\nflowchart LR\n  I[\"inode\"] --> D[\"10 direct pointers\"] --> DB1[(\"data blocks\")]\n  I --> S[\"single indirect\"] --> S1[\"block of pointers\"] --> DB2[(\"data blocks\")]\n  I --> DI[\"double indirect\"] --> D1[\"block of pointers\"] --> D2[\"blocks of pointers\"] --> DB3[(\"data blocks\")]\n```",
       "distractors": [
         "About 4 TB.",
         "About 4 MB.",
@@ -780,7 +782,7 @@
     },
     {
       "id": "fin-074",
-      "question": "Consistency practice: P1 writes x = 1. P2 reads x = 1, then writes y = 2. P3 reads y = 2, then reads x = 0. Causally consistent? Sequentially consistent?",
+      "question": "Consistency practice. Memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | write x = 1 |  |  |  |  |\n| P2 |  | read x = 1 | write y = 2 |  |  |\n| P3 |  |  |  | read y = 2 | read x = 0 |\n\nCausally consistent? Sequentially consistent?",
       "answer": "Neither. P2 read x = 1 before writing y, so y = 2 causally depends on x = 1; P3 saw y = 2 but not x = 1.",
       "distractors": [
         "Causal yes, sequential no.",
@@ -790,7 +792,7 @@
     },
     {
       "id": "fin-075",
-      "question": "Consistency practice: P1 writes x = 1; P2 independently writes y = 2. P3 reads x = 1, then y = 0. P4 reads y = 2, then x = 0. Sequentially consistent? Causally consistent?",
+      "question": "Consistency practice. P1 and P2 write independently (neither read the other). Memory starts at 0.\n\n|  | t1 | t2 | t3 |\n| --- | --- | --- | --- |\n| P1 | write x = 1 |  |  |\n| P2 | write y = 2 |  |  |\n| P3 |  | read x = 1 | read y = 0 |\n| P4 |  | read y = 2 | read x = 0 |\n\nSequentially consistent? Causally consistent?",
       "answer": "Not sequential (P3 and P4 saw the writes in opposite orders); causal yes (the writes are concurrent, unrelated).",
       "distractors": [
         "Sequential yes, causal no.",
@@ -800,7 +802,7 @@
     },
     {
       "id": "fin-076",
-      "question": "Consistency practice: P1 writes x = 1, then x = 2. P2 reads x = 2, then x = 1. Sequentially consistent? Causally consistent?",
+      "question": "Consistency practice. Memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 |\n| --- | --- | --- | --- | --- |\n| P1 | write x = 1 | write x = 2 |  |  |\n| P2 |  |  | read x = 2 | read x = 1 |\n\nSequentially consistent? Causally consistent?",
       "answer": "Neither: both models keep a single process's writes in program order.",
       "distractors": [
         "Causal yes, sequential no.",
@@ -879,6 +881,56 @@
         "IaaS: provider runs the app. SaaS: you manage the hardware.",
         "PaaS: you manage the hardware; IaaS: provider manages the app.",
         "All three leave the OS to the customer."
+      ]
+    },
+    {
+      "id": "fin-084",
+      "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder UNIX semantics, what does P2 read at t = 4 s?",
+      "answer": "\"ab\": under UNIX semantics every write is visible to all readers immediately.",
+      "distractors": [
+        "\"a\": P1 hasn't closed f yet, so its write isn't visible.",
+        "\"b\": the write replaced the file's contents.",
+        "Nothing: P2 blocks until P1 closes f."
+      ]
+    },
+    {
+      "id": "fin-085",
+      "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder NFS semantics, what does P2 read at t = 4 s?",
+      "answer": "\"a\": NFS gives session semantics plus periodic checks every 3 s for files, so P1's write at t = 2 s hasn't reached the server or P2 by t = 4 s.",
+      "distractors": [
+        "\"ab\": NFS pushes every write to the server immediately.",
+        "\"ab\": P2's open at t = 3 s fetches the latest data from P1.",
+        "\"b\": the write replaced the file's contents."
+      ]
+    },
+    {
+      "id": "fin-086",
+      "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder Sprite semantics, what does P2 read at t = 4 s?",
+      "answer": "\"ab\": when P2 opens f, the Sprite server sees that P1 is writing it, collects P1's dirty blocks, and disables caching, so P2 reads the latest data.",
+      "distractors": [
+        "\"a\": Sprite writes dirty blocks back only after 30 s.",
+        "\"a\": Sprite uses session semantics, so the write appears only after close.",
+        "\"b\": the write replaced the file's contents."
+      ]
+    },
+    {
+      "id": "fin-087",
+      "question": "Sample final, consistency models. Distributed shared memory; W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | W_m1(1) | R_m1(2) | W_m1(3) |  |  |\n| P2 | W_m1(2) | R_m1(1) | W_m1(4) | R_m1(4) | R_m1(3) |\n| P3 |  |  |  | R_m1(3) | R_m1(2) |\n\nWhich processors (P1, P2, P3) observe causally consistent reads?",
+      "answer": "P1 and P2 only. P1 read 2 before writing 3, so W_m1(2) causally precedes W_m1(3), yet P3 reads 3 and then 2. P2 reading 4 then 3 is fine: those two writes are concurrent.",
+      "distractors": [
+        "All three: each processor sees its own writes in order.",
+        "P1 and P3 only: P2 reads 4 then 3, reversing causally related writes.",
+        "P3 only: it is the only processor that never writes."
+      ]
+    },
+    {
+      "id": "fin-088",
+      "question": "Sample final, consistency models. Distributed shared memory; W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | W_m1(1) | R_m1(2) | W_m1(3) |  |  |\n| P2 | W_m1(2) | R_m1(1) | W_m1(4) | R_m1(4) | R_m1(3) |\n| P3 |  |  |  | R_m1(3) | R_m1(2) |\n\nIs this execution causally consistent?",
+      "answer": "No. W_m1(2) by P2 and W_m1(3) by P1 are causally related (P1 read 2 before writing 3), so no processor may see 3 before 2, but P3 does.",
+      "distractors": [
+        "Yes: every write to m1 is concurrent, so any order is allowed.",
+        "No: P2 sees W_m1(4) and W_m1(3) in reverse order, and they are causally related.",
+        "Yes: causal consistency only constrains writes to different locations."
       ]
     }
   ]

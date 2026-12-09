@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useDeck } from '../lib/useDeck';
 import { buildStudyQueue } from '../lib/srs';
 import { recordAnswer } from '../lib/storage';
+import CardText from '../components/CardText';
 
 export default function StudyFlashcards() {
   const { deckPath, deck, error } = useDeck();
@@ -69,10 +70,13 @@ function FlashcardSession({ deckPath, deck }) {
         onClick={() => setFlipped((f) => !f)}
       >
         <div className="flashcard-inner">
-          <div className="flashcard-face front">{card.question}</div>
+          <div className="flashcard-face front">
+            <CardText text={card.question} />
+          </div>
           <div className="flashcard-face back">
-            <div>{card.answer}</div>
-            {card.memory && <div className="memory">💡 {card.memory}</div>}
+            <CardText text={card.answer} />
+            <CardText text={card.diagram} className="diagram" />
+            {card.memory && <CardText text={`💡 ${card.memory}`} className="memory" />}
           </div>
         </div>
       </div>

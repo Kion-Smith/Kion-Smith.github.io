@@ -312,18 +312,18 @@
     },
     {
       "id": "p4l3-v2-061",
-      "question": "Lecture consistency quiz: P1 writes x to m1, then y to m3. P2 reads m1 and gets x, then later reads m3 and gets y. Is this execution sequentially consistent?",
+      "question": "Lecture consistency quiz. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 |\n| --- | --- | --- | --- | --- |\n| P1 | W_m1(x) | W_m3(y) |  |  |\n| P2 |  |  | R_m1(x) | R_m3(y) |\n\nIs this execution sequentially consistent?",
       "answer": "Yes. All writes come from P1, and P2 sees them in P1's order.",
       "memory": "If P2 had read m3 = y but then m1 = 0, P1's write order would be broken: not sequential."
     },
     {
       "id": "p4l3-v2-062",
-      "question": "Lecture consistency quiz: P1 writes x to m1; P2 independently writes y to m2 (it never read m1). P3 sees m1 = x before m2 = y, while P4 sees m2 = y while m1 is still 0. Is this sequentially consistent? Causally consistent?",
+      "question": "Lecture consistency quiz. P2 never read m1 before writing. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 |\n| --- | --- | --- | --- |\n| P1 | W_m1(x) |  |  |\n| P2 | W_m2(y) |  |  |\n| P3 |  | R_m1(x) | R_m2(y) |\n| P4 |  | R_m2(y) | R_m1(0) |\n\nIs this sequentially consistent? Causally consistent?",
       "answer": "Not sequential (P3 and P4 see different orders); yes causal (the two writes aren't causally related)."
     },
     {
       "id": "p4l3-v2-063",
-      "question": "Lecture consistency quiz: P2 writes y to m2; P1 reads m2 = y, then writes z to m3. P3 sees m2 = y before m3 = z, while P4 sees m3 = z while m2 is still 0. Is this sequentially consistent? Causally consistent?",
+      "question": "Lecture consistency quiz. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 |  | R_m2(y) | W_m3(z) |  |  |\n| P2 | W_m2(y) |  |  |  |  |\n| P3 |  |  |  | R_m2(y) | R_m3(z) |\n| P4 |  |  |  | R_m3(z) | R_m2(0) |\n\nIs this sequentially consistent? Causally consistent?",
       "answer": "No and no: P1 read y before writing z, so the writes are causally related and everyone must see m2 = y first."
     },
     {
@@ -355,7 +355,8 @@
     {
       "id": "p4l3-v2-069",
       "question": "Sketch how a page-based DSM handles a read of a page that isn't mapped locally.",
-      "answer": "The MMU faults (no valid mapping); the OS passes the fault to the DSM layer, which finds the home node from the address, gets the page from its owner, maps it locally (write-protected if cached), and the home node records the new reader."
+      "answer": "The MMU faults (no valid mapping); the OS passes the fault to the DSM layer, which finds the home node from the address, gets the page from its owner, maps it locally (write-protected if cached), and the home node records the new reader.",
+      "diagram": "```mermaid\nsequenceDiagram\n  participant P as Process on node A\n  participant A as OS + DSM layer (node A)\n  participant H as Home node\n  participant O as Owner node\n  P->>A: read: no valid mapping, MMU faults\n  A->>H: request page (home found from the address)\n  H->>O: forward to the current owner\n  O-->>A: page contents\n  H->>H: record node A as a reader\n  A->>A: map page locally, write-protected\n  A-->>P: restart the read\n```"
     },
     {
       "id": "p4l3-v2-070",

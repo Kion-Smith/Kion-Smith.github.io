@@ -249,12 +249,14 @@
     {
       "id": "p3l1-v2-048",
       "question": "What is a multi-level feedback queue (MLFQ)?",
-      "answer": "Multiple queues, each with its own timeslice, where tasks move between levels based on their behavior."
+      "answer": "Multiple queues, each with its own timeslice, where tasks move between levels based on their behavior.",
+      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```"
     },
     {
       "id": "p3l1-v2-049",
       "question": "The lecture's 3-level multi-level feedback queue: what timeslice does each level get?",
-      "answer": "Top: 8 ms (most I/O-bound); middle: 16 ms; bottom: ∞ (FCFS, CPU-bound)."
+      "answer": "Top: 8 ms (most I/O-bound); middle: 16 ms; bottom: ∞ (FCFS, CPU-bound).",
+      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```"
     },
     {
       "id": "p3l1-v2-050",
@@ -306,7 +308,8 @@
     {
       "id": "p3l1-v2-063",
       "question": "What 2 arrays make up the Linux O(1) scheduler's runqueue?",
-      "answer": "Active and Expired (each indexed by priority level)."
+      "answer": "Active and Expired (each indexed by priority level).",
+      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```"
     },
     {
       "id": "p3l1-v2-064",
@@ -321,7 +324,8 @@
     {
       "id": "p3l1-v2-066",
       "question": "Linux O(1) scheduler: what happens when the Active array becomes empty?",
-      "answer": "Swap the Active and Expired pointers."
+      "answer": "Swap the Active and Expired pointers.",
+      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```"
     },
     {
       "id": "p3l1-v2-067",

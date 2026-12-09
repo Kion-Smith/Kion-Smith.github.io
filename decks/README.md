@@ -27,6 +27,32 @@ Create a JSON file under a subject folder, e.g. `decks/chemistry/bonds.json`:
 - `decks-manifest.json` in this folder is auto-generated — don't hand-edit
   it, the build will overwrite it.
 
+## Formatting, tables and diagrams
+
+`question`, `answer`, `memory` and `diagram` are rendered as Markdown
+(GitHub-flavored, so tables work). A fenced ```` ```mermaid ```` block is
+drawn as a [Mermaid](https://mermaid.js.org) diagram.
+
+- Put a visual on the **question** when it is part of the setup, such as a
+  timeline table for a consistency-model question.
+- Put a visual in the optional **`diagram`** field when it explains the
+  answer. It is shown on the back of the flashcard, after answering in
+  Learn, and in Test results.
+- Keep **`answer`** short text. Learn mode shows answers as multiple-choice
+  options, so a diagram there would become a giant button.
+
+```json
+{
+  "id": "p3l1-v2-048",
+  "question": "What is a multi-level feedback queue (MLFQ)?",
+  "answer": "Multiple queues, each with its own timeslice, ...",
+  "diagram": "```mermaid\nflowchart TD\n  A[\"Top level: 8 ms\"] --> B[\"Middle level: 16 ms\"]\n```"
+}
+```
+
+In Mermaid labels, wrap text in quotes and avoid `;` and `#`, which
+Mermaid treats as syntax.
+
 ## Editing existing cards
 
 You can either hand-edit the JSON files directly and commit, or use the

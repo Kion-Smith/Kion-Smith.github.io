@@ -214,7 +214,8 @@
     {
       "id": "p3l5-v2-051",
       "question": "Which layers does a read from a block device travel through?",
-      "answer": "POSIX API → file system → generic block layer → driver → device."
+      "answer": "POSIX API → file system → generic block layer → driver → device.",
+      "diagram": "```mermaid\nflowchart TD\n  APP[\"application\"] --> API[\"POSIX file API (open, read, write)\"]\n  API --> VFS[\"VFS + file system (files to blocks)\"]\n  VFS --> GBL[\"generic block layer (one interface for all block devices)\"]\n  GBL --> DRV[\"device driver\"]\n  DRV --> DEV[(\"block device\")]\n```"
     },
     {
       "id": "p3l5-v2-052",
@@ -314,12 +315,14 @@
       "id": "p3l5-v2-076",
       "question": "Lecture inode quiz: an inode has 12 direct block pointers plus one single, one double, and one triple indirect pointer; every pointer is 4 bytes. With 1 KB blocks, what is the maximum file size?",
       "answer": "≈ 16 GB",
+      "diagram": "```mermaid\nflowchart LR\n  I[\"inode\"] --> D[\"12 direct pointers\"] --> DB1[(\"data blocks\")]\n  I --> S[\"single indirect\"] --> S1[\"block of pointers\"] --> DB2[(\"data blocks\")]\n  I --> DI[\"double indirect\"] --> D1[\"block of pointers\"] --> D2[\"blocks of pointers\"] --> DB3[(\"data blocks\")]\n  I --> TI[\"triple indirect\"] --> T1[\"block of pointers\"] --> T2[\"blocks of pointers\"] --> T3[\"blocks of pointers\"] --> DB4[(\"data blocks\")]\n```",
       "memory": "(12 + 256 + 256² + 256³) × 1 KB"
     },
     {
       "id": "p3l5-v2-077",
       "question": "Lecture inode quiz: an inode has 12 direct block pointers plus one single, one double, and one triple indirect pointer; every pointer is 4 bytes. With 8 KB blocks, what is the maximum file size?",
-      "answer": "≈ 64 TB: 8 KB ÷ 4 B = 2K pointers per block, and (12 + 2K + 2K² + 2K³) × 8 KB ≈ 2^46 B."
+      "answer": "≈ 64 TB: 8 KB ÷ 4 B = 2K pointers per block, and (12 + 2K + 2K² + 2K³) × 8 KB ≈ 2^46 B.",
+      "diagram": "```mermaid\nflowchart LR\n  I[\"inode\"] --> D[\"12 direct pointers\"] --> DB1[(\"data blocks\")]\n  I --> S[\"single indirect\"] --> S1[\"block of pointers\"] --> DB2[(\"data blocks\")]\n  I --> DI[\"double indirect\"] --> D1[\"block of pointers\"] --> D2[\"blocks of pointers\"] --> DB3[(\"data blocks\")]\n  I --> TI[\"triple indirect\"] --> T1[\"block of pointers\"] --> T2[\"blocks of pointers\"] --> T3[\"blocks of pointers\"] --> DB4[(\"data blocks\")]\n```"
     },
     {
       "id": "p3l5-v2-078",

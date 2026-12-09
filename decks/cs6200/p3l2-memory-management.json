@@ -160,6 +160,7 @@
       "id": "p3l2-v2-036",
       "question": "Lecture quiz: a process uses 12-bit addresses, and only the first 2 KB and the last 1 KB of its address space are allocated. With a 2-level page table (2-bit outer index, 4-bit inner index, 6-bit offset), how many inner page table entries are needed?",
       "answer": "48: each outer entry covers 2^(4+6) = 1 KB, so 3 of the 4 inner tables exist, × 16 entries each.",
+      "diagram": "Address split (12 bits):\n\n| outer index | inner index | offset |\n| --- | --- | --- |\n| 2 bits | 4 bits | 6 bits |\n\nEach outer entry covers 2^(4+6) = 1 KB:\n\n| outer entry | addresses | allocated? | inner table? |\n| --- | --- | --- | --- |\n| 0 | 0-1 KB | yes | 16 entries |\n| 1 | 1-2 KB | yes | 16 entries |\n| 2 | 2-3 KB | no | none |\n| 3 | 3-4 KB | yes | 16 entries |",
       "memory": "Single-level needs 64 entries, so the 2-level table saves 25%."
     },
     {
@@ -469,6 +470,7 @@
       "id": "p3l2-v2-098",
       "question": "TLB miss on a system with a hierarchical page table: what happens?",
       "answer": "Each page-table level is read from memory (a page-table walk) to produce the frame number, and the translation is cached in the TLB.",
+      "diagram": "```mermaid\nflowchart LR\n  VA[\"virtual address\"] --> TLB{\"TLB hit?\"}\n  TLB -- yes --> PA[\"physical address\"]\n  TLB -- no --> L1[\"read outer table entry\"] --> L2[\"read inner table entry\"] --> PFN[\"frame number\"]\n  PFN --> FILL[\"cache translation in TLB\"] --> PA\n```",
       "memory": "A TLB hit skips every one of those page-table memory accesses."
     },
     {

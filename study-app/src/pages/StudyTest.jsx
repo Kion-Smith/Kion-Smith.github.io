@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDeck } from '../lib/useDeck';
 import { recordAnswer } from '../lib/storage';
+import CardText from '../components/CardText';
 
 function normalize(text) {
   return text.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -61,9 +62,11 @@ function TestSession({ deckPath, deck }) {
           .filter((r) => !r.correct)
           .map((r) => (
             <div key={r.card.id} className="panel">
-              <strong>{r.card.question}</strong>
+              <CardText text={r.card.question} className="question" />
               <p className="hint">Your answer: {r.typed || '(blank)'}</p>
-              <p className="hint">Correct answer: {r.card.answer}</p>
+              <div className="hint">Correct answer:</div>
+              <CardText text={r.card.answer} />
+              <CardText text={r.card.diagram} className="diagram" />
             </div>
           ))}
         <div className="btn-row" style={{ justifyContent: 'center', marginTop: '1rem' }}>
@@ -80,11 +83,8 @@ function TestSession({ deckPath, deck }) {
       <h1>{deck.title} — Test</h1>
       {cards.map((card, i) => (
         <div key={card.id} className="panel">
-          <p>
-            <strong>
-              {i + 1}. {card.question}
-            </strong>
-          </p>
+          <div className="hint">Question {i + 1}</div>
+          <CardText text={card.question} className="question" />
           <input
             className="answer-input"
             value={answers[card.id] || ''}

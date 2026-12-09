@@ -304,7 +304,8 @@
     {
       "id": "p3l4-v2-067",
       "question": "Anderson's queueing lock: what are its data structures?",
-      "answer": "A flags array (one per CPU: has-lock / must-wait) plus a queuelast index."
+      "answer": "A flags array (one per CPU: has-lock / must-wait) plus a queuelast index.",
+      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```"
     },
     {
       "id": "p3l4-v2-068",
@@ -314,7 +315,8 @@
     {
       "id": "p3l4-v2-069",
       "question": "Anderson's queueing lock: how does the holder release the lock?",
-      "answer": "Set own flag to must-wait, then set flags[myplace+1] to has-lock."
+      "answer": "Set own flag to must-wait, then set flags[myplace+1] to has-lock.",
+      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```"
     },
     {
       "id": "p3l4-v2-070",
