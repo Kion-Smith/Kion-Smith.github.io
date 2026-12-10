@@ -5,226 +5,441 @@
     {
       "id": "p3l3-v2-001",
       "question": "What is IPC (inter-process communication)?",
-      "answer": "OS mechanisms that let processes communicate, coordinate, and synchronize."
+      "answer": "OS mechanisms that let processes communicate, coordinate, and synchronize.",
+      "distractors": [
+        "OS mechanisms that let processes share CPU time, memory, and devices fairly.",
+        "OS mechanisms that move processes between machines over a network.",
+        "Hardware mechanisms that let CPUs exchange cache lines and interrupts."
+      ]
     },
     {
       "id": "p3l3-v2-002",
       "question": "What are the 2 broad categories of IPC?",
       "answer": "Message-based and memory-based.",
-      "memory": "Messages = mailing letters. Memory = a shared whiteboard."
+      "memory": "Messages = mailing letters. Memory = a shared whiteboard.",
+      "distractors": [
+        "Kernel-based and user-based.",
+        "Synchronous and asynchronous.",
+        "Local and remote."
+      ]
     },
     {
       "id": "p3l3-v2-003",
       "question": "Name 3 message-based IPC mechanisms.",
-      "answer": "Sockets, pipes, and message queues."
+      "answer": "Sockets, pipes, and message queues.",
+      "distractors": [
+        "Sockets, pipes, and shared pages.",
+        "Pipes, semaphores, and mmap'd files.",
+        "Message queues, mutexes, and signals."
+      ]
     },
     {
       "id": "p3l3-v2-004",
       "question": "Name 2 memory-based IPC mechanisms.",
-      "answer": "Shared physical pages and memory-mapped files."
+      "answer": "Shared physical pages and memory-mapped files.",
+      "distractors": [
+        "Anonymous pipes and POSIX message queues.",
+        "Sockets and named files on a shared disk.",
+        "Signals and SysV semaphore sets per process."
+      ]
     },
     {
       "id": "p3l3-v2-005",
       "question": "What makes RPC a \"higher-level\" form of IPC than a plain channel?",
-      "answer": "It also defines the protocol, data format, and exchange rules, not just a channel."
+      "answer": "It also defines the protocol, data format, and exchange rules, not just a channel.",
+      "distractors": [
+        "It runs inside the kernel, so it skips the user/kernel crossings a channel needs.",
+        "It uses shared memory underneath, so it avoids the copies a plain channel makes.",
+        "It only works across machines, so it adds network routing on top of a channel."
+      ]
     },
     {
       "id": "p3l3-v2-006",
       "question": "Why do synchronization primitives count as a form of IPC?",
-      "answer": "Synchronizing also tells the other process where you are in execution."
+      "answer": "Synchronizing also tells the other process where you are in execution.",
+      "distractors": [
+        "Synchronizing also copies the shared data into the other process's address space.",
+        "Synchronizing is done through sockets, so it uses the same channel as messages.",
+        "Synchronizing also lets the kernel move a process's pages into the other's memory."
+      ]
     },
     {
       "id": "p3l3-v2-007",
       "question": "In the P3L3 lecture's toy-shop analogy for IPC, what are the 3 forms of communication?",
-      "answer": "Shared work areas (shared memory), calling each other (messages), and synchronization."
+      "answer": "Shared work areas (shared memory), calling each other (messages), and synchronization.",
+      "distractors": [
+        "Shared toolboxes (sockets), passing notes (shared memory), and timers.",
+        "Shared work areas (shared memory), passing notes (pipes), and a manager (scheduler).",
+        "Calling each other (messages), shared work areas (files), and a foreman (kernel)."
+      ]
     },
     {
       "id": "p3l3-v2-008",
       "question": "In message-passing IPC, what does the OS provide?",
-      "answer": "The channel (a buffer/FIFO) plus ports and a send/recv interface."
+      "answer": "The channel (a buffer/FIFO) plus ports and a send/recv interface.",
+      "distractors": [
+        "A shared memory region that both processes map at the same address.",
+        "Mutexes and condition variables placed in the processes' memory.",
+        "A protocol and data format, generated from an interface definition."
+      ]
     },
     {
       "id": "p3l3-v2-009",
       "question": "Message-passing IPC: how many user/kernel crossings and data copies does one request plus its response take?",
       "answer": "4 crossings and 4 data copies.",
-      "memory": "send = 1 syscall + 1 copy in; recv = 1 syscall + 1 copy out. ×2 for the reply."
+      "memory": "send = 1 syscall + 1 copy in; recv = 1 syscall + 1 copy out. ×2 for the reply.",
+      "distractors": [
+        "2 crossings and 2 data copies.",
+        "4 crossings and 2 data copies.",
+        "2 crossings and 4 data copies."
+      ]
     },
     {
       "id": "p3l3-v2-010",
       "question": "What is the main downside of message-based IPC?",
-      "answer": "Overhead of kernel crossings and data copies."
+      "answer": "Overhead of kernel crossings and data copies.",
+      "distractors": [
+        "Processes must synchronize explicitly.",
+        "The developer must manage buffers by hand.",
+        "Data can only flow in one direction."
+      ]
     },
     {
       "id": "p3l3-v2-011",
       "question": "What is the main upside of message-based IPC?",
-      "answer": "Simplicity: the kernel handles channel management and synchronization."
+      "answer": "Simplicity: the kernel handles channel management and synchronization.",
+      "distractors": [
+        "Speed: data moves without user/kernel crossings or copies.",
+        "Flexibility: processes can share pointers and data structures.",
+        "Capacity: messages can be larger than physical memory."
+      ]
     },
     {
       "id": "p3l3-v2-012",
       "question": "How many processes can communicate through one pipe?",
-      "answer": "2 (only two processes can communicate)."
+      "answer": "2 (only two processes can communicate).",
+      "distractors": [
+        "Any number, as long as they share a parent.",
+        "1 (a process talks to itself through it).",
+        "Up to the pipe's buffer size, in bytes."
+      ]
     },
     {
       "id": "p3l3-v2-013",
       "question": "Does a pipe carry discrete messages?",
-      "answer": "No. It carries an unstructured byte stream."
+      "answer": "No. It carries an unstructured byte stream.",
+      "distractors": [
+        "Yes. Each write is delivered as one message.",
+        "Yes. It carries typed, prioritized messages.",
+        "No. It carries fixed-size 4 KB packets."
+      ]
     },
     {
       "id": "p3l3-v2-014",
       "question": "What is a common use of a pipe?",
       "answer": "Connecting one process's output to another's input.",
-      "memory": "cat file | grep foo"
+      "memory": "cat file | grep foo",
+      "distractors": [
+        "Letting unrelated processes share pages.",
+        "Sending prioritized messages between servers.",
+        "Locking a file shared by two processes."
+      ]
     },
     {
       "id": "p3l3-v2-015",
       "question": "How do message queues differ from pipes?",
-      "answer": "They carry formatted messages and support priorities and delivery scheduling."
+      "answer": "They carry formatted messages and support priorities and delivery scheduling.",
+      "distractors": [
+        "They carry an unstructured byte stream and connect exactly two processes.",
+        "They work only between machines, while pipes work only on one machine.",
+        "They are memory-based, mapping a shared buffer into each process."
+      ]
     },
     {
       "id": "p3l3-v2-017",
       "question": "What does the socket() call create in the kernel?",
-      "answer": "A kernel socket buffer plus its protocol processing (e.g., the TCP/IP stack)."
+      "answer": "A kernel socket buffer plus its protocol processing (e.g., the TCP/IP stack).",
+      "distractors": [
+        "A shared memory region mapped into the process plus a lock for it.",
+        "A pipe between the process and the network card, with no protocol.",
+        "A new process that handles the network protocol on the caller's behalf."
+      ]
     },
     {
       "id": "p3l3-v2-018",
       "question": "Two processes on the same machine talk over sockets. What does the OS do differently from remote traffic?",
-      "answer": "It bypasses much of the full network protocol stack."
+      "answer": "It bypasses much of the full network protocol stack.",
+      "distractors": [
+        "It routes the data through the network card and back.",
+        "It switches the sockets to shared memory automatically.",
+        "It adds encryption, since the processes are local."
+      ]
     },
     {
       "id": "p3l3-v2-019",
       "question": "For two processes to share memory, what does the OS set up?",
-      "answer": "It maps the same physical pages into both processes' virtual address spaces."
+      "answer": "It maps the same physical pages into both processes' virtual address spaces.",
+      "distractors": [
+        "It copies each process's pages into the other on every write.",
+        "It gives both processes one shared page table to switch into.",
+        "It merges the two processes into a single address space."
+      ]
     },
     {
       "id": "p3l3-v2-020",
       "question": "In shared-memory IPC, must the shared region have the same virtual address in both processes?",
-      "answer": "No.",
-      "memory": "Each process's page table maps its own VA to the same physical pages."
+      "answer": "No: each process can map it at its own virtual address.",
+      "memory": "Each process's page table maps its own VA to the same physical pages.",
+      "distractors": [
+        "Yes: the OS must map it at one address in every process.",
+        "Yes, if the region holds any pointers.",
+        "Only for SysV segments, not POSIX ones."
+      ]
     },
     {
       "id": "p3l3-v2-021",
       "question": "In shared-memory IPC, must the shared physical pages be contiguous?",
-      "answer": "No."
+      "answer": "No: each process's page table can map scattered frames.",
+      "distractors": [
+        "Yes: the region must be one contiguous run of frames.",
+        "Yes, so the TLB can cover it with one entry.",
+        "Only if the region is larger than one page."
+      ]
     },
     {
       "id": "p3l3-v2-022",
       "question": "What is the main benefit of shared-memory IPC?",
       "answer": "After setup, the OS is out of the way: no syscalls to exchange data.",
-      "memory": "Set up the whiteboard once; after that, no kernel middleman."
+      "memory": "Set up the whiteboard once; after that, no kernel middleman.",
+      "distractors": [
+        "The kernel copies data for you, so there are no bugs in sharing it.",
+        "Synchronization is automatic, so no locks are needed to share it.",
+        "Messages arrive in order, with priorities set by the sender."
+      ]
     },
     {
       "id": "p3l3-v2-023",
       "question": "Does shared-memory IPC always eliminate data copies?",
-      "answer": "No. Data not allocated in the shared region still has to be copied in."
+      "answer": "No. Data not allocated in the shared region still has to be copied in.",
+      "distractors": [
+        "Yes. Once mapped, data needs no copy, wherever it was produced.",
+        "Yes. The kernel moves the pages instead of copying the data.",
+        "No. The kernel still copies each write into the other process."
+      ]
     },
     {
       "id": "p3l3-v2-024",
       "question": "Name 2 downsides of shared-memory IPC.",
-      "answer": "Processes must synchronize explicitly, and the developer must define the protocol and buffer management."
+      "answer": "Processes must synchronize explicitly, and the developer must define the protocol and buffer management.",
+      "distractors": [
+        "Every exchange needs system calls, and the kernel must copy the data in and out of the channel.",
+        "Processes must share one virtual address, and the region must be physically contiguous memory.",
+        "Data flows in only one direction, and the region can't be larger than one memory page."
+      ]
     },
     {
       "id": "p3l3-v2-026",
       "question": "Lecture quiz: which performs better, message-passing IPC or shared-memory IPC?",
-      "answer": "It depends. Copy costs vs mapping costs."
+      "answer": "It depends. Copy costs vs mapping costs.",
+      "distractors": [
+        "Shared memory. Mapping costs less than any copy.",
+        "Message passing. Mapping costs more than copying.",
+        "Message passing, unless the data holds pointers."
+      ]
     },
     {
       "id": "p3l3-v2-027",
       "question": "When does mapping memory between processes (shared memory) beat copying data through the kernel (message passing)?",
       "answer": "When the channel is reused many times, or the data is large.",
-      "memory": "Mapping is expensive once; copying costs every time and grows with size."
+      "memory": "Mapping is expensive once; copying costs every time and grows with size.",
+      "distractors": [
+        "When the channel is used once, or the data is small.",
+        "When the processes run on different machines.",
+        "When the data includes pointers to the heap."
+      ]
     },
     {
       "id": "p3l3-v2-032",
       "question": "What does attaching a SysV shared memory segment do?",
-      "answer": "Maps the segment's physical pages into the process's virtual address space."
+      "answer": "Maps the segment's physical pages into the process's virtual address space.",
+      "distractors": [
+        "Creates the segment and allocates its physical pages from the kernel.",
+        "Copies the segment's contents into the attaching process's heap.",
+        "Locks the segment so that other processes can't attach it as well."
+      ]
     },
     {
       "id": "p3l3-v2-033",
       "question": "What does detaching a SysV shared memory segment do?",
-      "answer": "Invalidates that process's mappings (PTEs). The segment itself still exists."
+      "answer": "Invalidates that process's mappings (PTEs). The segment itself still exists.",
+      "distractors": [
+        "Destroys the segment and frees its physical pages for reuse.",
+        "Copies the segment's contents to disk before unmapping it.",
+        "Removes every process's mapping, but keeps the segment's data."
+      ]
     },
     {
       "id": "p3l3-v2-034",
       "question": "When is a SysV shared memory segment destroyed?",
       "answer": "Only on explicit removal or a reboot.",
-      "memory": "Like a file: it persists after the processes exit."
+      "memory": "Like a file: it persists after the processes exit.",
+      "distractors": [
+        "When the last process detaches.",
+        "When the creating process exits.",
+        "After a fixed timeout with no use."
+      ]
     },
     {
       "id": "p3l3-v2-046",
       "question": "Which pthread attribute lets a mutex or condition variable work across processes?",
-      "answer": "PTHREAD_PROCESS_SHARED"
+      "answer": "PTHREAD_PROCESS_SHARED",
+      "distractors": [
+        "PTHREAD_MUTEX_RECURSIVE",
+        "PTHREAD_SCOPE_SYSTEM",
+        "PTHREAD_CREATE_DETACHED"
+      ]
     },
     {
       "id": "p3l3-v2-047",
       "question": "Where must a mutex shared between processes (PTHREAD_PROCESS_SHARED) be allocated?",
       "answer": "Inside the shared memory region itself.",
-      "memory": "Just like threads need global mutexes, processes need them in shared memory."
+      "memory": "Just like threads need global mutexes, processes need them in shared memory.",
+      "distractors": [
+        "In each process's heap, as a global.",
+        "In the kernel, behind a system call.",
+        "On each process's own stack."
+      ]
     },
     {
       "id": "p3l3-v2-048",
       "question": "Processes sharing memory: why might they use OS IPC mechanisms for synchronization instead of pthread mutexes?",
-      "answer": "PTHREAD_PROCESS_SHARED isn't supported on every platform."
+      "answer": "PTHREAD_PROCESS_SHARED isn't supported on every platform.",
+      "distractors": [
+        "Pthread mutexes can't be placed in shared memory at all.",
+        "OS mechanisms are faster, since they avoid system calls.",
+        "Pthread mutexes only work between threads of one process."
+      ]
     },
     {
       "id": "p3l3-v2-049",
       "question": "Two processes share memory. How can a message queue synchronize their access to it?",
-      "answer": "P1 writes data and sends \"ready\"; P2 reads it and replies \"ok\"."
+      "answer": "P1 writes data and sends \"ready\"; P2 reads it and replies \"ok\".",
+      "distractors": [
+        "P1 locks the queue, writes the data, then unlocks; P2 polls the queue for it.",
+        "P1 sends the data through the queue; P2 copies it into shared memory.",
+        "P1 and P2 each read the queue's length to decide whose turn it is."
+      ]
     },
     {
       "id": "p3l3-v2-050",
       "question": "How does a binary semaphore work as a lock?",
-      "answer": "Value 0 → block; value 1 → decrement to 0 and proceed (like taking a lock)."
+      "answer": "Value 0 → block; value 1 → decrement to 0 and proceed (like taking a lock).",
+      "distractors": [
+        "Value 1 → block; value 0 → increment to 1 and proceed (like taking a lock).",
+        "Value 0 → proceed; value 1 → decrement to 0 and block (like waiting on a lock).",
+        "Any value → increment by 1 and proceed; block when it reaches 2 (two holders)."
+      ]
     },
     {
       "id": "p3l3-v2-057",
       "question": "With shared-memory IPC, what does the OS NOT do for you?",
-      "answer": "Data-passing and synchronization protocols. Those are up to the programmer."
+      "answer": "Data-passing and synchronization protocols. Those are up to the programmer.",
+      "distractors": [
+        "Mapping pages into each process. That's up to the programmer.",
+        "Allocating the shared pages. Those come from the programmer's heap.",
+        "Removing the mappings at exit. Those must be detached by hand."
+      ]
     },
     {
       "id": "p3l3-v2-058",
       "question": "Shared-memory IPC design: what extra work does using one large segment for all threads require?",
-      "answer": "Your own memory manager to allocate and free parts of it."
+      "answer": "Your own memory manager to allocate and free parts of it.",
+      "distractors": [
+        "A separate lock for each thread's private segment.",
+        "A copy of the segment in every thread's stack.",
+        "One message queue per thread for notifications."
+      ]
     },
     {
       "id": "p3l3-v2-059",
       "question": "Shared-memory IPC design: if threads use many small segments, what is a good practice?",
-      "answer": "Pre-allocate a pool and hand out IDs through a queue."
+      "answer": "Pre-allocate a pool and hand out IDs through a queue.",
+      "distractors": [
+        "Create a new segment per message and destroy it after.",
+        "Give each thread one segment, fixed at compile time.",
+        "Map every segment into every process at startup."
+      ]
     },
     {
       "id": "p3l3-v2-060",
       "question": "Shared-memory IPC design: a thread takes a segment from a pre-allocated pool. How does its peer in the other process learn which segment it picked?",
-      "answer": "Send the segment ID over another IPC channel (e.g., a message queue)."
+      "answer": "Send the segment ID over another IPC channel (e.g., a message queue).",
+      "distractors": [
+        "Recompute it from the thread ID, using the same hash in both.",
+        "Read the shared region's header, where the kernel records it.",
+        "Scan every segment for the one whose lock is currently held."
+      ]
     },
     {
       "id": "p3l3-v2-061",
       "question": "Shared-memory IPC design: how do you send data larger than the maximum segment size?",
-      "answer": "Transfer it in rounds, with a protocol (flags, sync) to track progress."
+      "answer": "Transfer it in rounds, with a protocol (flags, sync) to track progress.",
+      "distractors": [
+        "Raise the system's maximum segment size, then send it in one go.",
+        "Split it into pipes, one pipe for each piece of the data.",
+        "Compress it until it fits inside one segment, then send it."
+      ]
     },
     {
       "id": "p3l3-v2-062",
       "question": "Processes communicating through shared memory: what 2 kinds of synchronization do they need?",
       "answer": "Mutual exclusion for concurrent access (e.g., a mutex) and notification that data is ready (e.g., a condition variable or signal).",
-      "memory": "Same needs as threads sharing an address space."
+      "memory": "Same needs as threads sharing an address space.",
+      "distractors": [
+        "Mutual exclusion for concurrent access (e.g., a mutex) and memory ordering between cores (e.g., a barrier instruction).",
+        "Notification that data is ready (e.g., a condition variable) and a priority order among waiting processes (e.g., a scheduler).",
+        "Atomic access to each byte of the region (e.g., test_and_set) and a reference count of attached processes (e.g., a counter)."
+      ]
     },
     {
       "id": "p3l3-v2-063",
       "question": "Name 3 ways processes that share memory can synchronize (the options from Project 3).",
-      "answer": "Process-shared pthread mutexes and condition variables placed in the shared region; OS message queues (send/recv as notifications); OS semaphores (SysV or POSIX)."
+      "answer": "Process-shared pthread mutexes and condition variables placed in the shared region; OS message queues (send/recv as notifications); OS semaphores (SysV or POSIX).",
+      "distractors": [
+        "Ordinary pthread mutexes and condition variables declared as globals in each process; pipes for notifications; file locks on the segment.",
+        "Process-shared pthread mutexes kept in each process's private heap; the kernel links the copies when the region is attached.",
+        "Spinlocks built from plain loads and stores in the shared region; signals (SIGUSR1) as notifications; busy-waiting on flags."
+      ]
     },
     {
       "id": "p3l3-v2-064",
       "question": "In message-passing IPC, who copies the data, and where to?",
-      "answer": "The kernel, using CPU cycles: from the sender's address space into the channel, then from the channel into the receiver's address space."
+      "answer": "The kernel, using CPU cycles: from the sender's address space into the channel, then from the channel into the receiver's address space.",
+      "distractors": [
+        "The kernel, but once: it maps the sender's buffer into the receiver, so the receiver reads the sender's data in place.",
+        "The sender's process, using its own CPU time: it writes straight into the receiver's address space through the channel.",
+        "The network card, via DMA: from the sender's buffer into the receiver's buffer, without using any CPU cycles."
+      ]
     },
     {
       "id": "p3l3-v2-065",
       "question": "In shared-memory IPC, what CPU cost replaces the per-message copying of message passing?",
-      "answer": "The one-time cost of mapping the physical pages into each process's address space (a costly operation, but no user/kernel crossings afterward)."
+      "answer": "The one-time cost of mapping the physical pages into each process's address space (a costly operation, but no user/kernel crossings afterward).",
+      "distractors": [
+        "The per-access cost of a system call each time a process reads or writes the region (the kernel must check every access).",
+        "The per-message cost of the kernel copying data into the region once per send (still cheaper than two copies).",
+        "The ongoing cost of flushing the TLB on every write to the region (needed to keep both processes' views consistent)."
+      ]
     },
     {
       "id": "p3l3-v2-066",
       "question": "Why can shared memory beat message passing even for a single, one-time transfer?",
-      "answer": "For large data, the CPU time to copy it exceeds the one-time cost of mapping it."
+      "answer": "For large data, the CPU time to copy it exceeds the one-time cost of mapping it.",
+      "distractors": [
+        "For small data, the system-call overhead is larger than the cost of mapping it once.",
+        "For any data, mapping is free after the first use, so it wins from the start.",
+        "For large data, the copy can't fit in the kernel's buffer, so the send fails."
+      ]
     }
   ]
 }

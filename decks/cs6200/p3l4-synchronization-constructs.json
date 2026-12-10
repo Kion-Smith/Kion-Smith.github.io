@@ -5,430 +5,840 @@
     {
       "id": "p3l4-v2-001",
       "question": "Name 3 limitations of mutexes and condition variables.",
-      "answer": "Error-prone (forgotten unlocks, wrong signals), limited expressive power, and they need hardware atomics."
+      "answer": "Error-prone (forgotten unlocks, wrong signals), limited expressive power, and they need hardware atomics.",
+      "distractors": [
+        "Too slow (every lock is a system call), no support for multiple CPUs, and they can't be used across processes.",
+        "Error-prone (forgotten unlocks, wrong signals), no support for multiple CPUs, and they need a kernel scheduler.",
+        "Too much memory per lock, limited expressive power, and they can't be implemented on top of spinlocks."
+      ]
     },
     {
       "id": "p3l4-v2-002",
       "question": "In the P3L4 lecture's toy-shop analogy, what are the 2 ways an elf can wait for a co-worker to finish?",
-      "answer": "Keep asking \"are you done?\" (spinning), or wait to be told (signaling)."
+      "answer": "Keep asking \"are you done?\" (spinning), or wait to be told (signaling).",
+      "distractors": [
+        "Take a nap and set an alarm (sleeping), or check the clock (timing).",
+        "Do the work yourself (preemption), or skip that step (cancelling).",
+        "Lock the workbench (mutex), or hand off the tools (message passing)."
+      ]
     },
     {
       "id": "p3l4-v2-003",
       "question": "How does a spinlock differ from a mutex when the lock is busy?",
       "answer": "The thread spins, burning CPU and re-checking, instead of blocking.",
-      "memory": "Spinlock = pacing outside the door. Mutex = sitting down in the waiting room."
+      "memory": "Spinlock = pacing outside the door. Mutex = sitting down in the waiting room.",
+      "distractors": [
+        "The thread blocks and is woken by the OS, instead of re-checking in a loop.",
+        "The thread gives up and returns an error, instead of waiting for it.",
+        "The thread is queued in FIFO order, instead of competing for the lock."
+      ]
     },
     {
       "id": "p3l4-v2-004",
       "question": "A thread is spinning on a busy spinlock. When does it stop spinning without getting the lock?",
-      "answer": "When it is preempted (its timeslice expires or a higher-priority thread arrives)."
+      "answer": "When it is preempted (its timeslice expires or a higher-priority thread arrives).",
+      "distractors": [
+        "When the lock owner sends it a signal telling it to back off.",
+        "When it has spun for a fixed number of iterations set by the lock.",
+        "Only when the lock is freed; until then it keeps spinning forever."
+      ]
     },
     {
       "id": "p3l4-v2-005",
       "question": "Why are spinlocks important even though spinning wastes CPU cycles?",
-      "answer": "They're the basic building block for more complex synchronization constructs."
+      "answer": "They're the basic building block for more complex synchronization constructs.",
+      "distractors": [
+        "They're faster than mutexes for long waits, so the wasted cycles pay for themselves.",
+        "They're the only lock that works across machines in a distributed system.",
+        "They're required by the scheduler to switch between user-level threads."
+      ]
     },
     {
       "id": "p3l4-v2-006",
       "question": "In synchronization, what is a semaphore?",
       "answer": "An integer counter: wait decrements it (or blocks at 0); post increments it.",
-      "memory": "A parking lot with N spaces: wait takes a space; post frees one."
+      "memory": "A parking lot with N spaces: wait takes a space; post frees one.",
+      "distractors": [
+        "A boolean flag: wait sets it to 1 (or blocks at 1); post clears it to 0.",
+        "An integer counter: wait increments it (or blocks at max); post decrements it.",
+        "A queue of threads: wait adds the caller; post removes and runs every waiter."
+      ]
     },
     {
       "id": "p3l4-v2-007",
       "question": "What does a semaphore's initial value mean?",
-      "answer": "The maximum number of threads allowed to proceed at once."
+      "answer": "The maximum number of threads allowed to proceed at once.",
+      "distractors": [
+        "The number of threads currently blocked on the semaphore.",
+        "The priority given to the first thread that waits on it.",
+        "How many times one thread may lock it recursively."
+      ]
     },
     {
       "id": "p3l4-v2-008",
       "question": "What is a binary semaphore?",
-      "answer": "A semaphore initialized to 1. It behaves like a mutex."
+      "answer": "A semaphore initialized to 1. It behaves like a mutex.",
+      "distractors": [
+        "A semaphore initialized to 0. It behaves like a barrier.",
+        "A semaphore limited to 2 threads. It behaves like a lock pair.",
+        "A semaphore with two queues. It behaves like a reader/writer lock."
+      ]
     },
     {
       "id": "p3l4-v2-015",
       "question": "Why use a reader/writer lock instead of a plain mutex?",
       "answer": "Reads can share access; writes need exclusive access.",
-      "memory": "A library: many readers at once, but only one editor, alone."
+      "memory": "A library: many readers at once, but only one editor, alone.",
+      "distractors": [
+        "Writes can share access; reads need exclusive access.",
+        "Reads and writes can both share access if they're short.",
+        "Readers skip the lock, so it avoids priority inversion."
+      ]
     },
     {
       "id": "p3l4-v2-017",
       "question": "What are the read and write modes of a reader/writer lock also called?",
-      "answer": "Shared locks (read) and exclusive locks (write)."
+      "answer": "Shared locks (read) and exclusive locks (write).",
+      "distractors": [
+        "Exclusive locks (read) and shared locks (write).",
+        "Recursive locks (read) and simple locks (write).",
+        "Soft locks (read) and hard locks (write)."
+      ]
     },
     {
       "id": "p3l4-v2-018",
       "question": "Name 2 ways reader/writer lock implementations differ from each other.",
-      "answer": "Recursive read_unlock semantics, and priority (e.g., reader upgrade, blocking readers for a waiting writer)."
+      "answer": "Recursive read_unlock semantics, and priority (e.g., reader upgrade, blocking readers for a waiting writer).",
+      "distractors": [
+        "Whether they use spinning or blocking to wait, and whether they work across machines over a network.",
+        "The number of readers they allow at once, and whether writers can share access with other writers.",
+        "Whether they need hardware atomic instructions, and whether they allow nested locks of different types."
+      ]
     },
     {
       "id": "p3l4-v2-019",
       "question": "In synchronization, what is a monitor?",
       "answer": "A high-level construct that specifies the resource, entry procedures, and CVs; locking and signaling happen on entry and exit.",
-      "memory": "A monitor is a room with a bouncer: lock on entry, unlock on exit, automatically."
+      "memory": "A monitor is a room with a bouncer: lock on entry, unlock on exit, automatically.",
+      "distractors": [
+        "A low-level construct that busy-waits on a flag until the resource is free; locking is done by hand on each access.",
+        "A kernel thread that watches a resource and kills any process that holds its lock too long, then resets it.",
+        "A hardware unit that tracks which CPU owns each cache line; locking and signaling happen in the cache controller."
+      ]
     },
     {
       "id": "p3l4-v2-020",
       "question": "What problem do monitors solve compared with raw mutexes and condition variables?",
-      "answer": "Errors from manually pairing lock/unlock and wait/signal."
+      "answer": "Errors from manually pairing lock/unlock and wait/signal.",
+      "distractors": [
+        "The overhead of system calls on every lock and unlock operation.",
+        "The need for hardware atomic instructions to build any lock.",
+        "Deadlocks between threads that take two locks in different orders."
+      ]
     },
     {
       "id": "p3l4-v2-022",
       "question": "How does Java support monitors?",
       "answer": "Every object has an internal lock; synchronized methods are entry points.",
-      "memory": "Catch: notify() must still be called explicitly."
+      "memory": "Catch: notify() must still be called explicitly.",
+      "distractors": [
+        "Every thread has an internal lock; volatile fields are entry points.",
+        "Every class has a global lock; static methods are entry points.",
+        "Every object has an internal lock; final methods are entry points."
+      ]
     },
     {
       "id": "p3l4-v2-023",
       "question": "In synchronization, what are serializers?",
-      "answer": "A construct that makes priorities easy to specify and hides explicit signaling and CVs."
+      "answer": "A construct that makes priorities easy to specify and hides explicit signaling and CVs.",
+      "distractors": [
+        "A construct that runs critical sections one at a time on a dedicated thread, hiding locks from callers.",
+        "A construct that converts objects into byte streams so they can be locked as a single unit.",
+        "A construct that orders atomic instructions at the memory controller, hiding cache coherence."
+      ]
     },
     {
       "id": "p3l4-v2-024",
       "question": "In synchronization, what are path expressions?",
-      "answer": "A regular expression describing allowed access patterns (e.g., many reads OR one write)."
+      "answer": "A regular expression describing allowed access patterns (e.g., many reads OR one write).",
+      "distractors": [
+        "A file-system path that names the lock a thread must hold to reach a resource (e.g., /locks/db).",
+        "A list of the code paths that may take a lock, checked by the compiler before the program runs.",
+        "A trace of the order threads acquired locks in, recorded at run time to detect deadlocks."
+      ]
     },
     {
       "id": "p3l4-v2-025",
       "question": "In synchronization, what is a barrier?",
       "answer": "Blocks all threads until n threads arrive.",
-      "memory": "The reverse of a semaphore: a semaphore lets n through; a barrier waits for n."
+      "memory": "The reverse of a semaphore: a semaphore lets n through; a barrier waits for n.",
+      "distractors": [
+        "Lets one thread at a time through a section.",
+        "Blocks writers while any reader is active.",
+        "Wakes every waiting thread when signaled."
+      ]
     },
     {
       "id": "p3l4-v2-026",
       "question": "In synchronization, what is a rendezvous point?",
-      "answer": "A point where multiple threads wait to meet before continuing."
+      "answer": "A point where multiple threads wait to meet before continuing.",
+      "distractors": [
+        "A point where a thread releases every lock it holds before continuing.",
+        "A point where a thread hands its lock directly to the next waiter in line.",
+        "A point where the scheduler picks which thread runs next on each CPU."
+      ]
     },
     {
       "id": "p3l4-v2-027",
       "question": "In synchronization, what is wait-free synchronization?",
-      "answer": "An optimistic approach that avoids explicit locks, betting there won't be conflicts."
+      "answer": "An optimistic approach that avoids explicit locks, betting there won't be conflicts.",
+      "distractors": [
+        "A pessimistic approach that takes every lock up front, betting there will be conflicts.",
+        "An approach where each thread works on a private copy of all data, so threads don't wait.",
+        "A scheduling approach that removes the waiting time between a lock's release and its next acquire."
+      ]
     },
     {
       "id": "p3l4-v2-029",
       "question": "What does every synchronization construct ultimately rely on?",
-      "answer": "Hardware atomic instructions."
+      "answer": "Hardware atomic instructions.",
+      "distractors": [
+        "Kernel system calls.",
+        "Cache coherence protocols.",
+        "Periodic timer interrupts."
+      ]
     },
     {
       "id": "p3l4-v2-030",
       "question": "Lecture spinlock quiz: why is \"while (lock == busy); lock = busy;\" an incorrect spinlock?",
-      "answer": "Two threads can both see \"free\" and both set \"busy\", so both enter."
+      "answer": "Two threads can both see \"free\" and both set \"busy\", so both enter.",
+      "distractors": [
+        "The loop can't end, since the compiler caches the lock in a register.",
+        "Setting lock = busy needs a system call, which can't run inside a loop.",
+        "One thread can see \"busy\" forever and starve, even when the lock is free."
+      ]
     },
     {
       "id": "p3l4-v2-031",
       "question": "Can a correct spinlock be written purely in software (check the lock, then set it)?",
-      "answer": "No. Check-and-set must be atomic, which needs hardware support."
+      "answer": "No. Check-and-set must be atomic, which needs hardware support.",
+      "distractors": [
+        "Yes. A while loop that re-checks the lock after setting it is enough.",
+        "Yes, if the lock variable is declared volatile so it's re-read.",
+        "No. Spinlocks need a system call to put the waiting thread to sleep."
+      ]
     },
     {
       "id": "p3l4-v2-032",
       "question": "Name 3 hardware atomic instructions.",
-      "answer": "test_and_set, read_and_increment, compare_and_swap"
+      "answer": "test_and_set, read_and_increment, compare_and_swap",
+      "distractors": [
+        "test_and_set, fetch_and_sleep, load_and_link",
+        "compare_and_swap, test_and_wait, read_and_clear",
+        "read_and_increment, lock_and_yield, swap_and_wait"
+      ]
     },
     {
       "id": "p3l4-v2-033",
       "question": "What does the atomic test_and_set(lock) do?",
-      "answer": "Atomically returns the old value and sets the lock to 1 (busy)."
+      "answer": "Atomically returns the old value and sets the lock to 1 (busy).",
+      "distractors": [
+        "Atomically returns the new value and sets the lock to 0 (free).",
+        "Atomically checks the lock and, if busy, puts the caller to sleep.",
+        "Atomically sets the lock to 1 (busy) without returning a value."
+      ]
     },
     {
       "id": "p3l4-v2-034",
       "question": "Why must synchronization code often be ported between hardware platforms?",
-      "answer": "Different hardware supports different atomics, with different efficiencies."
+      "answer": "Different hardware supports different atomics, with different efficiencies.",
+      "distractors": [
+        "Different hardware uses different memory sizes, which changes lock layouts.",
+        "Different OSes use different system calls to put waiting threads to sleep.",
+        "Different compilers optimize loops differently, which breaks spin loops."
+      ]
     },
     {
       "id": "p3l4-v2-035",
       "question": "What is an SMP (symmetric multiprocessor)?",
-      "answer": "A shared-memory (symmetric) multiprocessor: multiple CPUs sharing memory."
+      "answer": "A shared-memory (symmetric) multiprocessor: multiple CPUs sharing memory.",
+      "distractors": [
+        "A single CPU with multiple hardware threads (hyperthreads).",
+        "A cluster of machines sharing memory over the network.",
+        "Multiple CPUs, each with its own separate private memory."
+      ]
     },
     {
       "id": "p3l4-v2-036",
       "question": "In a shared-memory multiprocessor, how many memory references can be in flight with a shared bus, and with an interconnect?",
-      "answer": "Bus: one at a time. Interconnect: several (to different memory modules)."
+      "answer": "Bus: one at a time. Interconnect: several (to different memory modules).",
+      "distractors": [
+        "Bus: several at once. Interconnect: one at a time (it's serialized).",
+        "Bus: one at a time. Interconnect: one at a time (same as a bus).",
+        "Bus: several (to different modules). Interconnect: several as well."
+      ]
     },
     {
       "id": "p3l4-v2-037",
       "question": "Multiprocessor caches: what is the no-write-to-cache write policy?",
-      "answer": "Writes go straight to memory and any cached copy is invalidated."
+      "answer": "Writes go straight to memory and any cached copy is invalidated.",
+      "distractors": [
+        "Writes update only the cache; memory is updated later on eviction.",
+        "Writes update both the cache and memory at the same time.",
+        "Writes are buffered and sent to memory in batches by the CPU."
+      ]
     },
     {
       "id": "p3l4-v2-038",
       "question": "Multiprocessor caches: what is the write-through write policy?",
-      "answer": "Writes update both the cache and memory."
+      "answer": "Writes update both the cache and memory.",
+      "distractors": [
+        "Writes update only the cache, and memory later.",
+        "Writes go to memory; cached copies are invalidated.",
+        "Writes update other CPUs' caches, but not memory."
+      ]
     },
     {
       "id": "p3l4-v2-039",
       "question": "Multiprocessor caches: what is the write-back write policy?",
-      "answer": "Writes update the cache; memory is updated later (e.g., on eviction)."
+      "answer": "Writes update the cache; memory is updated later (e.g., on eviction).",
+      "distractors": [
+        "Writes update both the cache and memory at the same moment.",
+        "Writes go straight to memory; any cached copy is invalidated.",
+        "Writes update other CPUs' caches; memory is updated on reboot."
+      ]
     },
     {
       "id": "p3l4-v2-040",
       "question": "What is a non-cache-coherent (NCC) multiprocessor architecture?",
-      "answer": "Hardware doesn't keep caches consistent; software must."
+      "answer": "Hardware doesn't keep caches consistent; software must.",
+      "distractors": [
+        "Hardware keeps caches consistent; software doesn't have to.",
+        "CPUs have no caches, so there's no consistency to manage.",
+        "All CPUs share one cache, so it stays consistent by design."
+      ]
     },
     {
       "id": "p3l4-v2-041",
       "question": "Cache coherence: what does a write-invalidate protocol do?",
       "answer": "A write invalidates other caches' copies of that address.",
-      "memory": "Invalidate = \"your copy is stale, throw it out.\" Update = \"here's the new value.\""
+      "memory": "Invalidate = \"your copy is stale, throw it out.\" Update = \"here's the new value.\"",
+      "distractors": [
+        "A write pushes the new value into other caches' copies.",
+        "A write goes to memory only, skipping every cache.",
+        "A write locks the address until other caches re-read it."
+      ]
     },
     {
       "id": "p3l4-v2-042",
       "question": "Cache coherence: what does a write-update protocol do?",
-      "answer": "A write pushes the new value into other caches' copies."
+      "answer": "A write pushes the new value into other caches' copies.",
+      "distractors": [
+        "A write invalidates other caches' copies of that address.",
+        "A write goes to memory, and other caches re-read it later.",
+        "A write is queued until other caches acknowledge it."
+      ]
     },
     {
       "id": "p3l4-v2-043",
       "question": "What is the advantage of a write-invalidate cache-coherence protocol?",
-      "answer": "Less bandwidth (sends only the address), and the cost amortizes over repeated writes."
+      "answer": "Less bandwidth (sends only the address), and the cost amortizes over repeated writes.",
+      "distractors": [
+        "Other CPUs see the new value immediately as a cache hit, with no need to re-read memory.",
+        "It works without any hardware support, since software can invalidate caches by hand.",
+        "Writes reach memory faster, because they bypass every cache on the way there."
+      ]
     },
     {
       "id": "p3l4-v2-044",
       "question": "What is the advantage of a write-update cache-coherence protocol?",
-      "answer": "Other CPUs see the new value immediately (a cache hit)."
+      "answer": "Other CPUs see the new value immediately (a cache hit).",
+      "distractors": [
+        "Less bandwidth: only the address is sent on a write.",
+        "It works without hardware support for coherence.",
+        "Each write reaches memory sooner, bypassing caches."
+      ]
     },
     {
       "id": "p3l4-v2-045",
       "question": "Can a programmer choose between write-invalidate and write-update cache coherence?",
-      "answer": "No. It's fixed by the hardware."
+      "answer": "No. It's fixed by the hardware.",
+      "distractors": [
+        "Yes, with a flag passed to mmap.",
+        "Yes, per process, through a syscall.",
+        "Only in kernel mode, per page."
+      ]
     },
     {
       "id": "p3l4-v2-046",
       "question": "On a cache-coherent multiprocessor, why do atomic instructions bypass the caches?",
       "answer": "To order all atomics at the memory controller, which makes correctness easy.",
-      "memory": "One place (the memory controller) decides the order, so there's no confusion."
+      "memory": "One place (the memory controller) decides the order, so there's no confusion.",
+      "distractors": [
+        "To keep the cache free of lock variables, which would pollute it for other data.",
+        "To avoid needing cache coherence, so the hardware can be cheaper to build.",
+        "To run faster, since memory is quicker to reach than the cache for writes."
+      ]
     },
     {
       "id": "p3l4-v2-047",
       "question": "Why are atomic instructions more expensive on an SMP than on a single CPU?",
-      "answer": "They go to memory, contend on the bus, and always trigger coherence traffic."
+      "answer": "They go to memory, contend on the bus, and always trigger coherence traffic.",
+      "distractors": [
+        "They need a system call on an SMP, plus a context switch to the kernel.",
+        "They run in software on an SMP, since the hardware can't do them there.",
+        "They must lock every CPU's cache, plus flush the TLB of each core."
+      ]
     },
     {
       "id": "p3l4-v2-048",
       "question": "What are Anderson's 3 performance goals for a spinlock?",
       "answer": "Low latency, low delay (waiting time), and low contention.",
-      "memory": "\"LDC\": Latency, Delay, Contention."
+      "memory": "\"LDC\": Latency, Delay, Contention.",
+      "distractors": [
+        "Low latency, high throughput, and fairness.",
+        "Low contention, low memory use, and portability.",
+        "Low delay, no starvation, and low power use."
+      ]
     },
     {
       "id": "p3l4-v2-049",
       "question": "Spinlock performance: what is latency?",
-      "answer": "Time to acquire a free lock (ideally 1 atomic)."
+      "answer": "Time to acquire a free lock (ideally 1 atomic).",
+      "distractors": [
+        "Time from release to a spinner acquiring it.",
+        "Memory traffic generated while spinning on it.",
+        "Total time a thread holds the lock."
+      ]
     },
     {
       "id": "p3l4-v2-050",
       "question": "Spinlock performance: what is delay (waiting time)?",
-      "answer": "Time from the lock being released to a spinner acquiring it."
+      "answer": "Time from the lock being released to a spinner acquiring it.",
+      "distractors": [
+        "Time to acquire a free lock (ideally a single atomic).",
+        "Memory traffic generated while the lock is being held.",
+        "Time a thread spends inside the critical section."
+      ]
     },
     {
       "id": "p3l4-v2-051",
       "question": "Lecture quiz: which of the spinlock goals (low latency, low delay, low contention) conflict with each other?",
       "answer": "Latency ↔ contention, and delay ↔ contention. Latency vs delay depends on the algorithm.",
-      "memory": "Attempting the atomic sooner or spinning harder both add traffic."
+      "memory": "Attempting the atomic sooner or spinning harder both add traffic.",
+      "distractors": [
+        "Latency ↔ delay, and delay ↔ contention. Latency vs contention depends on the algorithm.",
+        "Latency ↔ contention only. Delay is independent of the other two goals.",
+        "No pair conflicts. Each goal can be optimized without hurting the other two."
+      ]
     },
     {
       "id": "p3l4-v2-052",
       "question": "How does the basic test_and_set spinlock (spinning on the atomic itself) rate on latency, delay, and contention?",
-      "answer": "Latency: great. Delay: good. Contention: terrible (every spin is an atomic to memory)."
+      "answer": "Latency: great. Delay: good. Contention: terrible (every spin is an atomic to memory).",
+      "distractors": [
+        "Latency: terrible. Delay: good. Contention: great (each spin stays in the cache).",
+        "Latency: great. Delay: terrible. Contention: good (only one spinner at a time).",
+        "Latency: good. Delay: great. Contention: good (atomics are cheap on an SMP)."
+      ]
     },
     {
       "id": "p3l4-v2-053",
       "question": "What is the main advantage of the basic test_and_set spinlock?",
       "answer": "Portability: nearly all hardware supports test_and_set.",
-      "memory": "Simple and portable, but everyone hammers memory while spinning."
+      "memory": "Simple and portable, but everyone hammers memory while spinning.",
+      "distractors": [
+        "Lowest contention: spinners don't touch memory.",
+        "Lowest delay: the next waiter is handed the lock.",
+        "Fairness: waiters get the lock in arrival order."
+      ]
     },
     {
       "id": "p3l4-v2-054",
       "question": "What does Anderson's paper call the test-and-test-and-set spinlock?",
-      "answer": "Spin on read (Anderson's term: \"spin-on-read\")."
+      "answer": "Spin on read (Anderson's term: \"spin-on-read\").",
+      "distractors": [
+        "Queueing lock (Anderson's term: \"queue-on-read\").",
+        "Delay lock (Anderson's term: \"spin-then-wait\").",
+        "Ticket lock (Anderson's term: \"spin-on-ticket\")."
+      ]
     },
     {
       "id": "p3l4-v2-055",
       "question": "How does the test-and-test-and-set (spin-on-read) spinlock work?",
       "answer": "Spin on the cached value; attempt test_and_set only when it looks free.",
-      "memory": "while (lock == busy || test_and_set(lock) == busy);"
+      "memory": "while (lock == busy || test_and_set(lock) == busy);",
+      "distractors": [
+        "Spin on test_and_set; read the value only when the lock looks free.",
+        "Spin on a private flag; the holder sets it when it releases the lock.",
+        "Sleep until woken; attempt test_and_set once the lock is released."
+      ]
     },
     {
       "id": "p3l4-v2-056",
       "question": "On which cache-coherence protocol does the test-and-test-and-set spinlock perform worst, and why?",
-      "answer": "Write-invalidate: every atomic invalidates all spinners' caches, forcing memory reads."
+      "answer": "Write-invalidate: every atomic invalidates all spinners' caches, forcing memory reads.",
+      "distractors": [
+        "Write-update: every atomic updates all spinners' caches, forcing extra memory writes.",
+        "Non-cache-coherent: spinners don't see the release, so they spin until preempted.",
+        "Write-invalidate: spinners' reads go to memory every iteration, even while the lock is held."
+      ]
     },
     {
       "id": "p3l4-v2-057",
       "question": "Lecture quiz: test-and-test-and-set spinlock on an N-CPU SMP with write-update caches. What is the memory contention when the lock is released?",
-      "answer": "O(N)"
+      "answer": "O(N)",
+      "distractors": [
+        "O(1)",
+        "O(N²)",
+        "O(log N)"
+      ]
     },
     {
       "id": "p3l4-v2-058",
       "question": "Lecture quiz: test-and-test-and-set spinlock on an N-CPU SMP with write-invalidate caches. What is the memory contention when the lock is released?",
       "answer": "O(N²)",
-      "memory": "Everyone rereads, many try test_and_set, and each attempt invalidates everyone again."
+      "memory": "Everyone rereads, many try test_and_set, and each attempt invalidates everyone again.",
+      "distractors": [
+        "O(N)",
+        "O(1)",
+        "O(N³)"
+      ]
     },
     {
       "id": "p3l4-v2-059",
       "question": "Delay-based spinlocks: why wait a little after seeing the lock released before trying test_and_set?",
-      "answer": "So not every spinner fires test_and_set at the same moment."
+      "answer": "So not every spinner fires test_and_set at the same moment.",
+      "distractors": [
+        "So the lock holder has time to finish its critical section first.",
+        "So each spinner's cache is refilled before it tries again.",
+        "So the spinner yields the CPU to other threads while it waits."
+      ]
     },
     {
       "id": "p3l4-v2-060",
       "question": "What is the downside of a spinlock that delays after the lock is released?",
-      "answer": "Worse delay: time is wasted when there's no contention."
+      "answer": "Worse delay: time is wasted when there's no contention.",
+      "distractors": [
+        "More contention: spinners all fire at once.",
+        "Higher latency to acquire a free lock.",
+        "It needs a more complex atomic, like read_and_increment."
+      ]
     },
     {
       "id": "p3l4-v2-061",
       "question": "A spinlock that delays after every lock reference (every loop iteration): what is its benefit and its cost?",
-      "answer": "Pro: works without cache coherence. Con: even more delay."
+      "answer": "Pro: works without cache coherence. Con: even more delay.",
+      "distractors": [
+        "Pro: lower delay after release. Con: needs cache coherence.",
+        "Pro: works without cache coherence. Con: more contention.",
+        "Pro: lower latency. Con: needs read_and_increment support."
+      ]
     },
     {
       "id": "p3l4-v2-062",
       "question": "Delay-based spinlocks with a static delay: how is the delay chosen, and what is the drawback?",
-      "answer": "Fixed per CPU (e.g., CPU ID × critical-section length); wastes time under low contention."
+      "answer": "Fixed per CPU (e.g., CPU ID × critical-section length); wastes time under low contention.",
+      "distractors": [
+        "Random per attempt (e.g., backoff range by failures); wastes time under high contention.",
+        "Fixed per CPU (e.g., CPU ID × critical-section length); causes more contention under load.",
+        "Fixed for all CPUs (e.g., one critical-section length); wastes time under low contention."
+      ]
     },
     {
       "id": "p3l4-v2-063",
       "question": "Delay-based spinlocks with a dynamic delay: how is the delay chosen?",
-      "answer": "Random backoff, with the range based on perceived contention."
+      "answer": "Random backoff, with the range based on perceived contention.",
+      "distractors": [
+        "Fixed per CPU, based on the CPU's ID and the critical-section length.",
+        "The same for all CPUs, set to one critical-section length.",
+        "Taken from a FIFO ticket, so threads retry in arrival order."
+      ]
     },
     {
       "id": "p3l4-v2-064",
       "question": "How can a dynamic-delay spinlock estimate how much contention there is?",
-      "answer": "Count failed test_and_set attempts."
+      "answer": "Count failed test_and_set attempts.",
+      "distractors": [
+        "Read the lock's queue length.",
+        "Count the threads in the runqueue.",
+        "Time each critical section."
+      ]
     },
     {
       "id": "p3l4-v2-065",
       "question": "Dynamic-delay spinlock: what is the pitfall of growing the delay after each failed attempt?",
-      "answer": "A long critical section looks like contention and inflates the delay."
+      "answer": "A long critical section looks like contention and inflates the delay.",
+      "distractors": [
+        "A short critical section looks like no contention and shrinks the delay too far.",
+        "A failed attempt resets the counter, so the delay stays at a single step.",
+        "Random delays can collide, so two threads keep retrying at exactly the same time."
+      ]
     },
     {
       "id": "p3l4-v2-066",
       "question": "What core problem does Anderson's queueing lock solve?",
       "answer": "Everyone seeing the lock is free (and grabbing for it) at the same time.",
-      "memory": "A deli ticket line: only the next number is called, so no stampede."
+      "memory": "A deli ticket line: only the next number is called, so no stampede.",
+      "distractors": [
+        "The lock holder having to spin while waiting to release the lock to the next thread.",
+        "Spinners on a non-coherent system failing to see that the lock has become free.",
+        "Threads starving because a newly arriving thread can grab the lock first."
+      ]
     },
     {
       "id": "p3l4-v2-067",
       "question": "Anderson's queueing lock: what are its data structures?",
       "answer": "A flags array (one per CPU: has-lock / must-wait) plus a queuelast index.",
-      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```"
+      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```",
+      "distractors": [
+        "A single lock word plus a counter of waiting threads (one per lock).",
+        "A linked list of waiting threads plus a head pointer (one per lock).",
+        "A flags array (one per thread: busy / free) plus a ticket counter."
+      ]
     },
     {
       "id": "p3l4-v2-068",
       "question": "Anderson's queueing lock: how does an arriving thread get its place in line?",
-      "answer": "Atomic read_and_increment on queuelast (mod N) returns its ticket."
+      "answer": "Atomic read_and_increment on queuelast (mod N) returns its ticket.",
+      "distractors": [
+        "Atomic test_and_set on its own flag returns the next free place.",
+        "It scans the flags array for the first must-wait entry it can take.",
+        "Atomic compare_and_swap on the lock word returns its CPU's ID."
+      ]
     },
     {
       "id": "p3l4-v2-069",
       "question": "Anderson's queueing lock: how does the holder release the lock?",
       "answer": "Set own flag to must-wait, then set flags[myplace+1] to has-lock.",
-      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```"
+      "diagram": "```mermaid\nflowchart LR\n  F0[\"flags[0]<br/>has-lock<br/>(holder)\"] --- F1[\"flags[1]<br/>must-wait\"] --- F2[\"flags[2]<br/>must-wait\"] --- F3[\"flags[3]<br/>next free slot\"]\n  QL([\"queuelast = 3\"]) -.-> F3\n  F0 -. \"on release: own flag = must-wait,<br/>flags[myplace+1] = has-lock\" .-> F1\n```",
+      "distractors": [
+        "Set flags[myplace+1] to must-wait, then set its own flag to has-lock.",
+        "Set own flag to has-lock, then decrement queuelast atomically.",
+        "Set every flag to must-wait, then let the spinners race for it."
+      ]
     },
     {
       "id": "p3l4-v2-070",
       "question": "How does Anderson's queueing lock rate on latency, delay, and contention?",
-      "answer": "Latency: worse (complex atomic). Delay: great (direct handoff). Contention: best."
+      "answer": "Latency: worse (complex atomic). Delay: great (direct handoff). Contention: best.",
+      "distractors": [
+        "Latency: great (simple atomic). Delay: worse (indirect handoff). Contention: best.",
+        "Latency: worse (complex atomic). Delay: great (direct handoff). Contention: worst.",
+        "Latency: great (simple atomic). Delay: great (direct handoff). Contention: good."
+      ]
     },
     {
       "id": "p3l4-v2-071",
       "question": "Anderson's queueing lock: why doesn't the atomic instruction disturb the threads that are spinning?",
-      "answer": "The atomic hits queuelast; spinners spin on separate flag elements."
+      "answer": "The atomic hits queuelast; spinners spin on separate flag elements.",
+      "distractors": [
+        "The atomic hits the spinners' flags, but only after they've stopped spinning.",
+        "The atomic bypasses the caches, so it can't affect spinning threads at all.",
+        "The spinners spin on queuelast, which the atomic leaves unchanged."
+      ]
     },
     {
       "id": "p3l4-v2-072",
       "question": "Anderson's queueing lock: what 2 hardware conditions make it work well?",
-      "answer": "A cache-coherent architecture, and each flag in its own cache line."
+      "answer": "A cache-coherent architecture, and each flag in its own cache line.",
+      "distractors": [
+        "A write-update cache protocol, and all flags packed into one cache line.",
+        "A non-cache-coherent architecture, and flags stored in main memory only.",
+        "A single CPU, and each flag stored in its own CPU's local memory."
+      ]
     },
     {
       "id": "p3l4-v2-073",
       "question": "What is the space cost of Anderson's queueing lock?",
-      "answer": "N entries, each padded to a cache line (not 1 word)."
+      "answer": "N entries, each padded to a cache line (not 1 word).",
+      "distractors": [
+        "N entries, each one word wide (one per CPU).",
+        "1 entry, padded to a cache line (a single lock).",
+        "N entries, each one bit wide (a bitmap)."
+      ]
     },
     {
       "id": "p3l4-v2-074",
       "question": "Lecture quiz: Anderson's queueing lock on a 32-CPU system (each flag is has-lock or must-wait). How big is the flags array: 32 bits, 32 bytes, or neither?",
-      "answer": "Neither 32 bits nor 32 bytes: 32 × cache-line size (e.g., 32 × 64 B)."
+      "answer": "Neither 32 bits nor 32 bytes: 32 × cache-line size (e.g., 32 × 64 B).",
+      "distractors": [
+        "32 bytes: one byte per flag, since each flag is has-lock or must-wait.",
+        "32 bits: one bit per flag, since each flag is has-lock or must-wait.",
+        "Neither: 32 × page size, since each flag needs its own page."
+      ]
     },
     {
       "id": "p3l4-v2-075",
       "question": "Anderson's spinlock experiments: what platform did they run on?",
-      "answer": "Sequent Symmetry: 20 CPUs, cache-coherent, write-invalidate."
+      "answer": "Sequent Symmetry: 20 CPUs, cache-coherent, write-invalidate.",
+      "distractors": [
+        "Intel Xeon: 64 CPUs, cache-coherent, write-update.",
+        "Sequent Symmetry: 20 CPUs, non-cache-coherent.",
+        "IBM Power: 32 CPUs, cache-coherent, write-update."
+      ]
     },
     {
       "id": "p3l4-v2-076",
       "question": "Anderson's spinlock experiments (20 CPUs, write-invalidate), high load: which spinlock was best, and which was worst?",
-      "answer": "Best: queueing lock. Worst: test-and-test-and-set (spin on read)."
+      "answer": "Best: queueing lock. Worst: test-and-test-and-set (spin on read).",
+      "distractors": [
+        "Best: test-and-test-and-set (spin on read). Worst: queueing lock.",
+        "Best: static delay. Worst: queueing lock.",
+        "Best: queueing lock. Worst: dynamic delay."
+      ]
     },
     {
       "id": "p3l4-v2-077",
       "question": "Anderson's spinlock experiments, high load: which did better, a static delay or a dynamic delay?",
-      "answer": "Static is slightly better (fewer random collisions)."
+      "answer": "Static is slightly better (fewer random collisions).",
+      "distractors": [
+        "Dynamic is slightly better (random spreading).",
+        "They performed exactly the same.",
+        "Neither; both lost to plain test_and_set."
+      ]
     },
     {
       "id": "p3l4-v2-078",
       "question": "Anderson's spinlock experiments, high load: which did better, delaying after every reference or delaying only after release?",
-      "answer": "After each reference is slightly better (fewer invalidations)."
+      "answer": "After each reference is slightly better (fewer invalidations).",
+      "distractors": [
+        "After release only is slightly better (less delay).",
+        "They performed the same under high load.",
+        "Neither; both lost to spin-on-read under load."
+      ]
     },
     {
       "id": "p3l4-v2-079",
       "question": "Anderson's spinlock experiments, light load: which spinlock did well, and which was worst?",
-      "answer": "test-and-test-and-set did well (low latency); the queueing lock was worst (high latency)."
+      "answer": "test-and-test-and-set did well (low latency); the queueing lock was worst (high latency).",
+      "distractors": [
+        "The queueing lock did well (direct handoff); test-and-test-and-set was worst (contention).",
+        "Both did equally well; the static-delay lock was worst (wasted delay).",
+        "Static delay did well (low contention); test-and-test-and-set was worst."
+      ]
     },
     {
       "id": "p3l4-v2-080",
       "question": "Anderson's spinlock experiments, light load: which did better, a static delay or a dynamic delay?",
-      "answer": "Dynamic is better (lower delay)."
+      "answer": "Dynamic is better (lower delay).",
+      "distractors": [
+        "Static is better (fewer collisions).",
+        "They performed exactly the same.",
+        "Both lost to the queueing lock."
+      ]
     },
     {
       "id": "p3l4-v2-081",
       "question": "What is the takeaway from Anderson's spinlock performance results?",
-      "answer": "No single best design; it depends on the workload and architecture."
+      "answer": "No single best design; it depends on the workload and architecture.",
+      "distractors": [
+        "The queueing lock is the best design, so it should replace the others.",
+        "Spinlocks beat blocking locks on any multiprocessor.",
+        "Test-and-set is enough, since contention rarely matters."
+      ]
     },
     {
       "id": "p3l4-v2-082",
       "question": "Anderson's spinlock evolution: what problem with the basic test_and_set spinlock does test-and-test-and-set (spin on read) fix?",
-      "answer": "Spinning on the atomic sends every iteration to memory (atomics bypass caches), causing heavy contention. Spin-on-read spins on the cached copy and tries the atomic only when the lock looks free."
+      "answer": "Spinning on the atomic sends every iteration to memory (atomics bypass caches), causing heavy contention. Spin-on-read spins on the cached copy and tries the atomic only when the lock looks free.",
+      "distractors": [
+        "Spinning on the atomic takes several bus cycles per iteration, so acquiring a free lock is slow (high latency). Spin-on-read reads the lock first, so it can grab a free lock with a single access.",
+        "Spinning on the atomic lets every spinner see the release at once, so they all rush in together (high contention). Spin-on-read lets only one spinner's cache see the release, so just one tries.",
+        "Spinning on the atomic can starve a spinner indefinitely, since any thread may win each round (unfair). Spin-on-read hands out the lock in the order threads started spinning on it."
+      ]
     },
     {
       "id": "p3l4-v2-083",
       "question": "Anderson's spinlock evolution: what problem with test-and-test-and-set do delay-based spinlocks fix?",
-      "answer": "On release, every spinner sees the lock free at once and they all try test_and_set at once (O(N²) traffic with write-invalidate). A delay staggers their attempts."
+      "answer": "On release, every spinner sees the lock free at once and they all try test_and_set at once (O(N²) traffic with write-invalidate). A delay staggers their attempts.",
+      "distractors": [
+        "On release, spinners don't see the lock free because their cached copy is stale (with write-invalidate). A delay makes them re-read memory after a while.",
+        "On release, the lock goes to a random spinner each time, so some threads starve (with write-update). A delay hands it over in arrival order instead.",
+        "On release, the holder must invalidate N caches one at a time (O(N²) traffic). A delay lets the holder skip that invalidation step."
+      ]
     },
     {
       "id": "p3l4-v2-084",
       "question": "Anderson's spinlock evolution: what problem with delay-based spinlocks does the queueing lock fix?",
-      "answer": "Everyone still sees the lock become free at the same time, and delays waste time when there's no contention. The queueing lock gives each waiter a private flag, so only the next thread sees the release (direct handoff)."
+      "answer": "Everyone still sees the lock become free at the same time, and delays waste time when there's no contention. The queueing lock gives each waiter a private flag, so only the next thread sees the release (direct handoff).",
+      "distractors": [
+        "Delays still need an atomic per attempt, and every attempt goes to memory. The queueing lock uses plain loads and stores on a shared flag, so it needs no atomic instruction at all.",
+        "Everyone still sees the lock become free at the same time, and delays waste time when there's no contention. The queueing lock has each waiter back off by a random amount, so they collide less.",
+        "Delays still cost too much under heavy load, since waiters time out. The queueing lock spins all waiters on one shared flag, so it has the lowest latency of any lock under light load."
+      ]
     },
     {
       "id": "p3l4-v2-085",
       "question": "What new costs does Anderson's queueing lock introduce compared with test_and_set spinlocks?",
-      "answer": "It needs read_and_increment (less widely supported than test_and_set), has higher latency, and needs N cache-line-sized flags plus cache coherence."
+      "answer": "It needs read_and_increment (less widely supported than test_and_set), has higher latency, and needs N cache-line-sized flags plus cache coherence.",
+      "distractors": [
+        "It needs compare_and_swap (more widely supported than test_and_set), has lower latency, and needs one shared flag, with no cache-coherence requirement.",
+        "It needs a system call per acquire, has higher contention, and must pin its flags array in physical memory so it can't be swapped out.",
+        "It needs test_and_set on every flag, has higher delay, and needs N cache-line-sized flags, but works without cache coherence."
+      ]
     },
     {
       "id": "p3l4-v2-086",
       "question": "When is a spinlock a better choice than a blocking mutex?",
-      "answer": "On a multiprocessor, when critical sections are short (shorter than about two context switches), so spinning briefly costs less than blocking and being woken."
+      "answer": "On a multiprocessor, when critical sections are short (shorter than about two context switches), so spinning briefly costs less than blocking and being woken.",
+      "distractors": [
+        "On a single CPU, when critical sections are long (longer than about two context switches), so spinning keeps the cache warm for the lock owner.",
+        "On a multiprocessor, when critical sections are long (longer than a timeslice), so spinning avoids being descheduled in the middle of the section.",
+        "On any machine, when many threads contend for the lock, so spinning spreads the load across CPUs instead of queueing waiters in the kernel."
+      ]
     },
     {
       "id": "p3l4-v2-087",
       "question": "Would you replace every mutex with a spinlock? Why or why not?",
       "answer": "No. For long critical sections, or on a single CPU (where the owner can't run while you spin), spinning burns CPU that blocking would give to other threads.",
-      "memory": "Spinlocks are a building block for mutexes, not a drop-in replacement."
+      "memory": "Spinlocks are a building block for mutexes, not a drop-in replacement.",
+      "distractors": [
+        "Yes. Spinlocks avoid the context switches mutexes pay, so they win for short and long critical sections alike, on any number of CPUs.",
+        "No. Spin only on a single CPU, where the owner releases quickly; on a multiprocessor, spinning wastes cycles that other cores need.",
+        "No. Spinlocks can't guarantee mutual exclusion under preemption, so they're only safe to use inside interrupt handlers."
+      ]
     },
     {
       "id": "p3l4-v2-088",
       "question": "Why does a reader/writer lock allow more concurrency than a mutex?",
-      "answer": "It distinguishes shared (read) access from exclusive (write) access, so many readers can hold it at once; a mutex serializes every access."
+      "answer": "It distinguishes shared (read) access from exclusive (write) access, so many readers can hold it at once; a mutex serializes every access.",
+      "distractors": [
+        "It lets writers share access with each other as long as no reader holds it, so updates run in parallel; a mutex serializes them.",
+        "It spins instead of blocking a waiting thread, so threads avoid the cost of sleeping and waking; a mutex blocks every waiter.",
+        "It lets each thread hold several locks at once without deadlock, so more critical sections can run together; a mutex allows only one."
+      ]
     },
     {
       "id": "p3l4-v2-089",
       "question": "What makes higher-level constructs like reader/writer locks and monitors more powerful than spinlocks, or mutexes with condition variables?",
       "answer": "They express the access policy directly (shared vs exclusive, entry procedures) and handle locking and signaling for you, which means more expressive power and fewer bugs.",
-      "memory": "Mutex + CV needed helper variables (e.g., resource_counter) to express readers/writer rules."
+      "memory": "Mutex + CV needed helper variables (e.g., resource_counter) to express readers/writer rules.",
+      "distractors": [
+        "They avoid hardware atomic instructions (building on plain loads and stores), so each acquire and release costs less and runs on any hardware.",
+        "They spin instead of blocking a waiting thread, so they avoid context switches, which makes them faster for long critical sections too.",
+        "They work across machines (through the kernel's network stack), so the same lock can protect data shared by a distributed program."
+      ]
     },
     {
       "id": "p3l4-v2-090",
       "question": "Why do mutexes and condition variables lack expressive power, according to the P3L4 lecture?",
-      "answer": "They can't directly express conditions like reader/writer access or priorities; programmers must add helper variables and extra logic."
+      "answer": "They can't directly express conditions like reader/writer access or priorities; programmers must add helper variables and extra logic.",
+      "distractors": [
+        "They need a system call for every operation, so they're too slow to express fine-grained conditions like reader/writer access.",
+        "They only work between threads of one process; processes must add shared memory and extra logic to use them.",
+        "They can't be built without hardware atomics; programmers must write assembly helpers and extra logic on each platform."
+      ]
     },
     {
       "id": "p3l4-v2-091",
       "question": "Even when the value at an address doesn't change, why does an atomic instruction on a cache-coherent SMP still generate coherence traffic?",
-      "answer": "To guarantee atomicity safely, every atomic updates or invalidates all cached copies of that address."
+      "answer": "To guarantee atomicity safely, every atomic updates or invalidates all cached copies of that address.",
+      "distractors": [
+        "The atomic reads the value through the cache, and the cache refills every other CPU's copy whenever any line is touched.",
+        "The hardware can't tell whether the value changed until the write reaches memory, so it flushes all caches every time.",
+        "Atomics also flush the TLB on every CPU, and the TLB shootdown is sent as coherence traffic on the bus."
+      ]
     }
   ]
 }

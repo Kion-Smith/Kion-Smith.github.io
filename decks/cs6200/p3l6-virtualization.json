@@ -5,365 +5,715 @@
     {
       "id": "p3l6-v2-001",
       "question": "Where and when did virtualization originate?",
-      "answer": "IBM mainframes in the 1960s."
+      "answer": "IBM mainframes in the 1960s.",
+      "distractors": [
+        "Bell Labs UNIX in the 1970s.",
+        "Intel x86 PCs in the 1980s.",
+        "VMware workstations in the 1990s."
+      ]
     },
     {
       "id": "p3l6-v2-002",
       "question": "In virtualization, what is a virtual machine (VM)?",
-      "answer": "A guest OS plus its applications and virtual resources, believing it owns the hardware."
+      "answer": "A guest OS plus its applications and virtual resources, believing it owns the hardware.",
+      "distractors": [
+        "A program that emulates a different CPU's instructions, so code built for that CPU can run.",
+        "A process with its own virtual address space, running under a single shared OS kernel.",
+        "A language runtime that runs portable bytecode on top of any host operating system."
+      ]
     },
     {
       "id": "p3l6-v2-003",
       "question": "What are 2 other names for a virtual machine?",
-      "answer": "Guest, or domain."
+      "answer": "Guest, or domain.",
+      "distractors": [
+        "Host, or container.",
+        "Hypervisor, or VMM.",
+        "Process, or job."
+      ]
     },
     {
       "id": "p3l6-v2-004",
       "question": "What is the software layer that manages virtual machines called?",
-      "answer": "The virtual machine monitor (VMM), or hypervisor."
+      "answer": "The virtual machine monitor (VMM), or hypervisor.",
+      "distractors": [
+        "The guest operating system (guest OS), or domain.",
+        "The service VM (dom0), or the host OS.",
+        "The container runtime, or the process manager."
+      ]
     },
     {
       "id": "p3l6-v2-005",
       "question": "What is Popek & Goldberg's definition of a VM?",
-      "answer": "\"An efficient, isolated duplicate of the real machine.\""
+      "answer": "\"An efficient, isolated duplicate of the real machine.\"",
+      "distractors": [
+        "\"A fast, shared emulator of any other machine.\"",
+        "\"A secure process that has its own kernel.\"",
+        "\"An isolated runtime for portable program code.\""
+      ]
     },
     {
       "id": "p3l6-v2-006",
       "question": "What are the 3 essential properties of a virtual machine monitor (VMM)?",
       "answer": "Fidelity (an identical environment), performance (near-native), and safety/isolation (full control of resources).",
-      "memory": "\"FPS\": Fidelity, Performance, Safety."
+      "memory": "\"FPS\": Fidelity, Performance, Safety.",
+      "distractors": [
+        "Fidelity (an identical environment), portability (runs on any hardware), and fairness (equal shares of resources).",
+        "Speed (faster than native), safety (full control of resources), and transparency (no guest can detect it).",
+        "Compatibility (any guest ISA), performance (near-native), and isolation (no shared hardware between VMs)."
+      ]
     },
     {
       "id": "p3l6-v2-007",
       "question": "Does a virtual machine monitor have to inspect every hardware access a VM makes?",
-      "answer": "No. It decides who gets access, and VMs can't override those decisions."
+      "answer": "No. It decides who gets access, and VMs can't override those decisions.",
+      "distractors": [
+        "Yes. Every instruction and access must be checked, or VMs could interfere.",
+        "Yes, for memory accesses only; device accesses go straight to hardware.",
+        "No. VMs police themselves, and the VMM steps in only after a crash."
+      ]
     },
     {
       "id": "p3l6-v2-008",
       "question": "Lecture quiz (Popek & Goldberg's definition): which of VirtualBox, the Java Virtual Machine, and a Virtual GameBoy emulator count as virtualization?",
-      "answer": "Only VirtualBox."
+      "answer": "Only VirtualBox.",
+      "distractors": [
+        "All three.",
+        "VirtualBox and the JVM.",
+        "Only the GameBoy emulator."
+      ]
     },
     {
       "id": "p3l6-v2-009",
       "question": "Why isn't the Java Virtual Machine \"virtualization\" in Popek & Goldberg's sense?",
-      "answer": "It's a language runtime, not a duplicate of the real machine."
+      "answer": "It's a language runtime, not a duplicate of the real machine.",
+      "distractors": [
+        "It runs too slowly to count as an efficient duplicate of the machine.",
+        "It can't isolate one Java program from another in the same JVM.",
+        "It runs inside a host OS rather than directly on the hardware."
+      ]
     },
     {
       "id": "p3l6-v2-010",
       "question": "Why isn't a GameBoy emulator \"virtualization\" in Popek & Goldberg's sense?",
-      "answer": "It emulates different hardware, not the host machine."
+      "answer": "It emulates different hardware, not the host machine.",
+      "distractors": [
+        "It runs too slowly to be an efficient duplicate.",
+        "It runs inside a host OS, not on bare metal.",
+        "It can't isolate one game from another."
+      ]
     },
     {
       "id": "p3l6-v2-011",
       "question": "In virtualization, what is consolidation?",
       "answer": "Running multiple VMs on one physical machine.",
-      "memory": "Leads to lower cost (space, admins, power) and easier management."
+      "memory": "Leads to lower cost (space, admins, power) and easier management.",
+      "distractors": [
+        "Merging several guest OSes into one OS image.",
+        "Packing many processes into one VM to save memory.",
+        "Combining several physical machines into one VM."
+      ]
     },
     {
       "id": "p3l6-v2-012",
       "question": "How does virtualization improve availability and reliability?",
-      "answer": "VMs can be migrated or cloned easily (e.g., off a failing host, or to meet load)."
+      "answer": "VMs can be migrated or cloned easily (e.g., off a failing host, or to meet load).",
+      "distractors": [
+        "VMs rarely crash, since the hypervisor catches each guest error before it can spread to the host.",
+        "Each VM runs on several physical hosts at once, so a host failure is invisible to the guest.",
+        "VMs keep a full copy of their memory on disk, so they reboot instantly after a host crash."
+      ]
     },
     {
       "id": "p3l6-v2-013",
       "question": "Besides consolidation and migration, name 3 benefits of virtualization.",
-      "answer": "Security/bug containment, OS research and debugging, and support for legacy OSes."
+      "answer": "Security/bug containment, OS research and debugging, and support for legacy OSes.",
+      "distractors": [
+        "Faster-than-native speed, automatic patching of guest OSes, and fewer device drivers overall.",
+        "Lower memory use, guaranteed real-time behavior, and no need for host operating systems.",
+        "Unlimited CPU cores per VM, free OS licenses, and direct access to every hardware device."
+      ]
     },
     {
       "id": "p3l6-v2-014",
       "question": "Lecture quiz: virtualization existed since the 1960s. Why wasn't it widely used for decades?",
-      "answer": "Mainframes weren't common, and x86 hardware was cheap: just buy another box."
+      "answer": "Mainframes weren't common, and x86 hardware was cheap: just buy another box.",
+      "distractors": [
+        "Hardware virtualization support didn't exist yet, so no VMM could run on any platform.",
+        "Operating systems couldn't support more than one user per machine until the 1990s.",
+        "Virtualization was patented by IBM, so no other vendor could legally use it."
+      ]
     },
     {
       "id": "p3l6-v2-015",
       "question": "Lecture quiz: what made virtualization popular again?",
       "answer": "Huge, underutilized data centers (10–20% utilization) with rising admin, power, and cooling costs.",
-      "memory": "About 70% of IT budgets went to operating expenses."
+      "memory": "About 70% of IT budgets went to operating expenses.",
+      "distractors": [
+        "Hyperthreading made each CPU look like two, so VMs could finally run side by side without slowing each other down.",
+        "Java's success showed that virtual machines were fast enough for real workloads in large data centers.",
+        "Cheap x86 hardware meant one box per app was affordable, so companies wanted more OSes per user."
+      ]
     },
     {
       "id": "p3l6-v2-016",
       "question": "What are the 2 main virtualization models?",
       "answer": "Bare-metal (Type 1, hypervisor-based) and hosted (Type 2).",
-      "memory": "Type 1 = hypervisor on bare metal. Type 2 = VMM inside a host OS."
+      "memory": "Type 1 = hypervisor on bare metal. Type 2 = VMM inside a host OS.",
+      "distractors": [
+        "Emulated (Type 1, translation-based) and paravirtualized (Type 2).",
+        "Hosted (Type 1, hypervisor-based) and bare-metal (Type 2).",
+        "Container-based (Type 1) and process-based (Type 2)."
+      ]
     },
     {
       "id": "p3l6-v2-017",
       "question": "Bare-metal (Type 1) virtualization: what is the challenge with device drivers?",
-      "answer": "The hypervisor would need drivers for every device."
+      "answer": "The hypervisor would need drivers for every device.",
+      "distractors": [
+        "The hypervisor can't run any drivers, since it lacks ring 0.",
+        "Each guest needs its own copy of the hardware's firmware.",
+        "Device drivers can only run inside a full host OS kernel."
+      ]
     },
     {
       "id": "p3l6-v2-018",
       "question": "How does bare-metal (Type 1) virtualization solve the device-driver problem?",
-      "answer": "A privileged service VM runs standard device drivers and management tasks."
+      "answer": "A privileged service VM runs standard device drivers and management tasks.",
+      "distractors": [
+        "Each guest VM runs its own copy of every device driver it needs.",
+        "The hypervisor emulates every device in software, so no real driver is needed.",
+        "The hardware vendor builds drivers into the hypervisor's firmware."
+      ]
     },
     {
       "id": "p3l6-v2-019",
       "question": "In Xen, what is dom0?",
-      "answer": "The privileged service domain; it runs the device drivers."
+      "answer": "The privileged service domain; it runs the device drivers.",
+      "distractors": [
+        "The first guest VM to boot; it runs the user apps.",
+        "The hypervisor's own code, which runs in ring 0.",
+        "An unprivileged domain used only for migration."
+      ]
     },
     {
       "id": "p3l6-v2-020",
       "question": "In Xen, what are domUs?",
-      "answer": "The guest VMs."
+      "answer": "The guest VMs.",
+      "distractors": [
+        "Driver domains.",
+        "Xen's modules.",
+        "Service VMs."
+      ]
     },
     {
       "id": "p3l6-v2-022",
       "question": "Hosted (Type 2) virtualization: what manages the hardware?",
-      "answer": "A full host OS with a VMM module."
+      "answer": "A full host OS with a VMM module.",
+      "distractors": [
+        "A bare-metal hypervisor with a service VM.",
+        "The guest OS, through hypercalls.",
+        "A dedicated hardware controller."
+      ]
     },
     {
       "id": "p3l6-v2-023",
       "question": "What is the main benefit of hosted (Type 2) virtualization?",
-      "answer": "It reuses the host OS's existing services and drivers, and native apps still run."
+      "answer": "It reuses the host OS's existing services and drivers, and native apps still run.",
+      "distractors": [
+        "It runs faster than bare-metal, since the host OS caches every guest page.",
+        "It needs no host OS, so the hypervisor's code base stays tiny and secure.",
+        "Guests get exclusive, direct access to each device, avoiding emulation."
+      ]
     },
     {
       "id": "p3l6-v2-030",
       "question": "Lecture quiz: what are the 4 requirements a virtualization solution must meet?",
-      "answer": "Present a virtual platform, isolate VMs, protect the guest OS from its apps, and protect the VMM from the guest OS."
+      "answer": "Present a virtual platform, isolate VMs, protect the guest OS from its apps, and protect the VMM from the guest OS.",
+      "distractors": [
+        "Present a virtual platform, emulate a different ISA, protect apps from each other, and run guests faster than native.",
+        "Run every guest unmodified, share one kernel between VMs, protect the VMM from apps, and hide all devices.",
+        "Isolate VMs, give each guest ring 0, protect the guest OS from the VMM, and translate every instruction."
+      ]
     },
     {
       "id": "p3l6-v2-031",
       "question": "How many x86 protection rings are there, and which is most privileged?",
-      "answer": "4 rings (0–3); ring 0 is the most privileged."
+      "answer": "4 rings (0–3); ring 0 is the most privileged.",
+      "distractors": [
+        "2 rings (0–1); ring 1 is the most privileged.",
+        "4 rings (0–3); ring 3 is the most privileged.",
+        "8 rings (0–7); ring 0 is the most privileged."
+      ]
     },
     {
       "id": "p3l6-v2-032",
       "question": "x86 without hardware virtualization support: in which rings do the hypervisor, the guest OS, and applications run?",
       "answer": "Hypervisor in ring 0, guest OS in ring 1, apps in ring 3.",
-      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |"
+      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |",
+      "distractors": [
+        "Hypervisor in ring 1, guest OS in ring 0, apps in ring 3.",
+        "Hypervisor and guest OS in ring 0, apps in ring 3.",
+        "Hypervisor in ring 0, guest OS in ring 3, apps in ring 1."
+      ]
     },
     {
       "id": "p3l6-v2-033",
       "question": "What are the 2 protection modes added by x86 hardware virtualization support (VT)?",
-      "answer": "Root (host, hypervisor) and non-root (guest), each with 4 rings."
+      "answer": "Root (host, hypervisor) and non-root (guest), each with 4 rings.",
+      "distractors": [
+        "User (guest) and kernel (hypervisor), each with 2 rings.",
+        "Root (guest) and non-root (hypervisor), each with 4 rings.",
+        "Real (host) and protected (guest), each with 1 ring."
+      ]
     },
     {
       "id": "p3l6-v2-034",
       "question": "x86 with hardware virtualization support: where do the guest OS and its applications run?",
       "answer": "Non-root ring 0 (apps in non-root ring 3).",
-      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |"
+      "diagram": "|  | Before hardware support | With VT: root mode | With VT: non-root mode |\n| --- | --- | --- | --- |\n| ring 0 | hypervisor | hypervisor | guest OS |\n| ring 1 | guest OS | - | - |\n| ring 3 | applications | - | guest applications |",
+      "distractors": [
+        "Root ring 0 (apps in root ring 3).",
+        "Non-root ring 1 (apps in non-root ring 3).",
+        "Root ring 1 (apps in non-root ring 3)."
+      ]
     },
     {
       "id": "p3l6-v2-035",
       "question": "In x86 hardware virtualization, what is a VMexit?",
-      "answer": "A trap from the guest (non-root) into the hypervisor (root mode)."
+      "answer": "A trap from the guest (non-root) into the hypervisor (root mode).",
+      "distractors": [
+        "A switch from the hypervisor back into the guest (non-root mode).",
+        "A guest's exit from user mode into its own kernel (ring 3 to ring 0).",
+        "A guest VM shutting down and releasing its memory to the host."
+      ]
     },
     {
       "id": "p3l6-v2-036",
       "question": "In x86 hardware virtualization, what is a VMentry?",
-      "answer": "Returning control from the hypervisor back to the guest (non-root mode)."
+      "answer": "Returning control from the hypervisor back to the guest (non-root mode).",
+      "distractors": [
+        "A trap from the guest (non-root) into the hypervisor (root mode).",
+        "The first instruction a guest runs after it boots up.",
+        "A system call from a guest app into the guest kernel."
+      ]
     },
     {
       "id": "p3l6-v2-037",
       "question": "Does the hypervisor intercept every instruction a guest executes?",
-      "answer": "No. Guest instructions run directly on the hardware."
+      "answer": "No. Guest instructions run directly on the hardware.",
+      "distractors": [
+        "Yes. Each instruction is decoded and emulated in software.",
+        "Yes, but the hardware speeds up each interception.",
+        "No. The guest's instructions are translated ahead of time."
+      ]
     },
     {
       "id": "p3l6-v2-038",
       "question": "In CPU virtualization, what is trap-and-emulate?",
       "answer": "A privileged instruction traps to the hypervisor, which kills the VM (if illegal) or emulates the effect (if legal).",
-      "memory": "Guest tries something privileged → trap → hypervisor fakes the result."
+      "memory": "Guest tries something privileged → trap → hypervisor fakes the result.",
+      "distractors": [
+        "A privileged instruction is rewritten ahead of time so it calls the hypervisor, which emulates its effect without a trap.",
+        "An unprivileged instruction traps to the guest OS, which emulates it if legal or kills the app if illegal.",
+        "A page fault traps to the hypervisor, which loads the page from disk (if swapped) or kills the VM (if invalid)."
+      ]
     },
     {
       "id": "p3l6-v2-039",
       "question": "Why did trap-and-emulate fail on x86 before 2005?",
-      "answer": "17 privileged instructions failed silently in ring 1 instead of trapping."
+      "answer": "17 privileged instructions failed silently in ring 1 instead of trapping.",
+      "distractors": [
+        "Ring 1 didn't exist on x86 before 2005, so guests had to run in ring 0.",
+        "Every instruction trapped in ring 1, which made guests far too slow to use.",
+        "x86 had no MMU before 2005, so guest memory couldn't be isolated at all."
+      ]
     },
     {
       "id": "p3l6-v2-041",
       "question": "Lecture quiz: on pre-2005 x86, POPF/PUSHF fail silently when a guest OS runs them in ring 1. What can the guest no longer do?",
-      "answer": "Enable interrupts, disable interrupts, or even find out whether they're enabled. It assumes the instruction worked and misreads what's on the stack."
+      "answer": "Enable interrupts, disable interrupts, or even find out whether they're enabled. It assumes the instruction worked and misreads what's on the stack.",
+      "distractors": [
+        "Take page faults: the interrupt flag stays cleared after the silent failure, so the guest's page-fault handler can't be called.",
+        "Run user-level code: once POPF fails, the guest stays in ring 1 and can't switch its applications back to ring 3.",
+        "Read or write its own stack: the instructions trap in ring 1, so the hypervisor must emulate every push and pop the guest makes."
+      ]
     },
     {
       "id": "p3l6-v2-042",
       "question": "In x86 virtualization, what is binary translation?",
       "answer": "Dynamically rewriting guest code blocks to replace the 17 problem instructions.",
-      "memory": "Find and rewrite the 17 bad instructions before they run."
+      "memory": "Find and rewrite the 17 bad instructions before they run.",
+      "distractors": [
+        "Statically recompiling the guest OS's source code so it makes hypercalls instead.",
+        "Translating guest virtual addresses directly to machine addresses in hardware.",
+        "Converting the guest's binary to run on a different ISA, like a GameBoy emulator."
+      ]
     },
     {
       "id": "p3l6-v2-044",
       "question": "What is full virtualization?",
-      "answer": "Running an unmodified guest OS."
+      "answer": "Running an unmodified guest OS.",
+      "distractors": [
+        "Running a modified guest OS.",
+        "Running guests with hardware support.",
+        "Running one VM per physical core."
+      ]
     },
     {
       "id": "p3l6-v2-045",
       "question": "Why is binary translation done dynamically rather than statically?",
-      "answer": "The execution path depends on runtime input."
+      "answer": "The execution path depends on runtime input.",
+      "distractors": [
+        "Static translation needs the guest's source code.",
+        "Dynamic translation is faster than static.",
+        "Guest code changes every time it's loaded."
+      ]
     },
     {
       "id": "p3l6-v2-046",
       "question": "How does VMware reduce binary translation overhead?",
-      "answer": "Cache translated blocks, and analyze only kernel code."
+      "answer": "Cache translated blocks, and analyze only kernel code.",
+      "distractors": [
+        "Translate the whole kernel once at boot, and skip user code.",
+        "Run translated blocks on a separate core, in parallel.",
+        "Modify the guest OS so it skips the problem instructions."
+      ]
     },
     {
       "id": "p3l6-v2-047",
       "question": "What is paravirtualization?",
       "answer": "The guest OS is modified to know it's virtualized and calls the hypervisor directly.",
-      "memory": "Full virt = the guest doesn't know. Paravirt = the guest knows and cooperates (hypercalls)."
+      "memory": "Full virt = the guest doesn't know. Paravirt = the guest knows and cooperates (hypercalls).",
+      "distractors": [
+        "The guest OS runs unmodified while the hypervisor rewrites its privileged instructions on the fly.",
+        "The hardware adds a root mode so the unmodified guest OS can run in ring 0.",
+        "The guest OS is split in two, with the drivers in a service VM and the rest in the guest."
+      ]
     },
     {
       "id": "p3l6-v2-048",
       "question": "In paravirtualization, what is a hypercall?",
-      "answer": "A paravirtualized guest's explicit call to the hypervisor (like a syscall to the OS)."
+      "answer": "A paravirtualized guest's explicit call to the hypervisor (like a syscall to the OS).",
+      "distractors": [
+        "A guest app's system call that the hypervisor intercepts and forwards to the guest kernel.",
+        "A trap caused by a privileged instruction that the hypervisor emulates for an unmodified guest.",
+        "A hypervisor's call into the guest OS to deliver a virtual interrupt or timer event."
+      ]
     },
     {
       "id": "p3l6-v2-050",
       "question": "Lecture quiz: which event traps to the hypervisor under both binary translation and paravirtualization: a guest access to a swapped-out page, or a guest update to a page table entry?",
-      "answer": "The access to a swapped-out page: the hardware MMU faults either way. A page-table update traps only if the guest lacks write permission to its page tables."
+      "answer": "The access to a swapped-out page: the hardware MMU faults either way. A page-table update traps only if the guest lacks write permission to its page tables.",
+      "distractors": [
+        "The page-table update: the guest's page tables are write-protected either way. The swapped-out access traps only if the guest made the page swappable itself.",
+        "Both: every memory event in a guest traps to the hypervisor under both techniques, which is why memory virtualization is costly.",
+        "Neither: binary translation rewrites both events into direct calls, and paravirtualization replaces both with explicit hypercalls."
+      ]
     },
     {
       "id": "p3l6-v2-051",
       "question": "Full memory virtualization: what must the guest OS see?",
-      "answer": "Contiguous physical memory starting at address 0."
+      "answer": "Contiguous physical memory starting at address 0.",
+      "distractors": [
+        "Scattered physical pages, mapped wherever the host had room.",
+        "The same machine addresses the hypervisor itself uses.",
+        "A memory size equal to the host's total physical memory."
+      ]
     },
     {
       "id": "p3l6-v2-052",
       "question": "What are the 3 kinds of addresses in memory virtualization?",
-      "answer": "Virtual (guest apps) → physical (guest's view) → machine (real hardware)."
+      "answer": "Virtual (guest apps) → physical (guest's view) → machine (real hardware).",
+      "distractors": [
+        "Virtual (guest apps) → machine (real hardware) → physical (guest's view).",
+        "Logical (segments) → linear (pages) → physical (real hardware).",
+        "Guest (VM) → host (hypervisor) → swap (disk)."
+      ]
     },
     {
       "id": "p3l6-v2-053",
       "question": "Memory virtualization: why not translate guest virtual → guest physical → machine with two separate page tables on every access?",
-      "answer": "Every memory access would pay a software translation, which is too slow."
+      "answer": "Every memory access would pay a software translation, which is too slow.",
+      "distractors": [
+        "The guest's tables would be too large to fit in memory alongside the host's.",
+        "The MMU can't read page tables at all once a hypervisor is running.",
+        "Two tables can't be kept consistent, since the guest can't see the second."
+      ]
     },
     {
       "id": "p3l6-v2-054",
       "question": "In memory virtualization, what is a shadow page table?",
       "answer": "A hypervisor-maintained table mapping guest virtual → machine addresses directly, used by the MMU.",
-      "memory": "Skip the middleman: guest VA → machine address directly."
+      "memory": "Skip the middleman: guest VA → machine address directly.",
+      "distractors": [
+        "A copy of the guest's page table kept on disk so the guest can recover after a crash.",
+        "A guest-maintained table mapping guest physical → machine addresses, used by the hypervisor.",
+        "A hardware table tagged with VM IDs that maps guest virtual → guest physical addresses."
+      ]
     },
     {
       "id": "p3l6-v2-055",
       "question": "How does the hypervisor keep a shadow page table consistent with the guest's page tables?",
-      "answer": "It write-protects the guest's page tables, so guest updates trap."
+      "answer": "It write-protects the guest's page tables, so guest updates trap.",
+      "distractors": [
+        "It re-copies the guest's page tables on each context switch.",
+        "It reads the guest's page tables on every memory access.",
+        "The guest sends a hypercall after each page-table update."
+      ]
     },
     {
       "id": "p3l6-v2-056",
       "question": "Paravirtualized memory: how are the guest's page tables handled?",
-      "answer": "The guest registers its page tables with the hypervisor (no shadow table needed)."
+      "answer": "The guest registers its page tables with the hypervisor (no shadow table needed).",
+      "distractors": [
+        "The hypervisor builds a shadow table for each guest, kept in sync by write-protecting the guest's tables.",
+        "The guest has no page tables; the hypervisor maps its virtual addresses directly to machine memory.",
+        "The guest's page tables are copied into hardware extended page tables once, at boot time."
+      ]
     },
     {
       "id": "p3l6-v2-057",
       "question": "Paravirtualized memory: how is the cost of page-table updates reduced?",
-      "answer": "Batch many updates into a single hypercall."
+      "answer": "Batch many updates into a single hypercall.",
+      "distractors": [
+        "Skip the updates and let the MMU fix them later.",
+        "Let the guest write page tables without any checks.",
+        "Flush the TLB only once per guest timeslice."
+      ]
     },
     {
       "id": "p3l6-v2-058",
       "question": "Why is device virtualization harder than CPU virtualization?",
-      "answer": "Devices are very diverse and their interfaces aren't standardized (unlike the ISA)."
+      "answer": "Devices are very diverse and their interfaces aren't standardized (unlike the ISA).",
+      "distractors": [
+        "Devices need ring 0, and the hypervisor can't share ring 0 with a guest's drivers.",
+        "Device registers can't be memory-mapped, so every access must be emulated in software.",
+        "Devices run at different clock speeds than the CPU, so their timing can't be emulated."
+      ]
     },
     {
       "id": "p3l6-v2-059",
       "question": "What are the 3 device virtualization models?",
-      "answer": "Passthrough, hypervisor-direct, and split device driver."
+      "answer": "Passthrough, hypervisor-direct, and split device driver.",
+      "distractors": [
+        "Passthrough, binary translation, and paravirtualization.",
+        "Emulation, hypervisor-direct, and shadow drivers.",
+        "Block, character, and network device models."
+      ]
     },
     {
       "id": "p3l6-v2-060",
       "question": "How does the passthrough device virtualization model work?",
-      "answer": "The VMM grants a guest exclusive, direct access to a device (VMM bypass)."
+      "answer": "The VMM grants a guest exclusive, direct access to a device (VMM bypass).",
+      "distractors": [
+        "The hypervisor intercepts each device access, translates it to generic I/O, and runs the real driver.",
+        "The guest's front-end driver sends requests to a back-end driver in the service VM.",
+        "The hypervisor emulates a standard device in software, and every guest shares that emulated device."
+      ]
     },
     {
       "id": "p3l6-v2-061",
       "question": "Name 3 downsides of the passthrough device virtualization model.",
-      "answer": "No sharing, the exact device type must exist on the host, and migration is hard."
+      "answer": "No sharing, the exact device type must exist on the host, and migration is hard.",
+      "distractors": [
+        "High latency, the hypervisor must host every driver, and guests must be modified.",
+        "No isolation, guests must be paravirtualized, and the VMM sits in the data path.",
+        "No sharing, every access is emulated in software, and guests must run in root mode."
+      ]
     },
     {
       "id": "p3l6-v2-062",
       "question": "How does the hypervisor-direct device virtualization model work?",
-      "answer": "The hypervisor intercepts each device access, translates it to generic I/O, and runs the real driver."
+      "answer": "The hypervisor intercepts each device access, translates it to generic I/O, and runs the real driver.",
+      "distractors": [
+        "The VMM grants one guest exclusive, direct access to the device, and the guest's own driver runs it.",
+        "The guest's front-end driver sends messages to a back-end driver in a service VM that owns the device.",
+        "The guest OS is modified to make hypercalls for device access, which the hardware handles on its own."
+      ]
     },
     {
       "id": "p3l6-v2-064",
       "question": "Hypervisor-direct device virtualization: what are its benefits?",
-      "answer": "The VM is decoupled from the device, so sharing and migration are easier."
+      "answer": "The VM is decoupled from the device, so sharing and migration are easier.",
+      "distractors": [
+        "The guest's driver accesses the device directly, so there's no emulation latency.",
+        "The guest needs no driver at all, so closed-source OSes run unchanged.",
+        "Each guest gets the device exclusively, so there's no interference."
+      ]
     },
     {
       "id": "p3l6-v2-065",
       "question": "Hypervisor-direct device virtualization: what are its downsides?",
-      "answer": "Added latency from emulation, and the hypervisor must host all drivers (and their bugs)."
+      "answer": "Added latency from emulation, and the hypervisor must host all drivers (and their bugs).",
+      "distractors": [
+        "No sharing between guests, and the exact device type must exist on every host.",
+        "The guest's front-end driver must be modified, so it works only for paravirtualized guests.",
+        "Every guest needs its own copy of each driver, and migration requires identical hardware."
+      ]
     },
     {
       "id": "p3l6-v2-066",
       "question": "How does the split device driver model of device virtualization work?",
       "answer": "The guest's front-end driver sends messages to a back-end (real) driver in the service VM or host.",
       "diagram": "```mermaid\nflowchart LR\n  subgraph G[\"guest VM (paravirtualized)\"]\n    APP[\"app\"] --> FE[\"front-end driver\"]\n  end\n  subgraph SVC[\"service VM (Xen dom0) or host OS\"]\n    BE[\"back-end driver\"] --> REAL[\"real device driver\"]\n  end\n  FE -- \"requests in shared buffers\" --> BE\n  REAL --> DEV[(\"device\")]\n```",
-      "memory": "Front-end (guest) = the order form. Back-end (service VM) = the real kitchen."
+      "memory": "Front-end (guest) = the order form. Back-end (service VM) = the real kitchen.",
+      "distractors": [
+        "The hypervisor intercepts every device access, translates it to generic I/O, and runs the real driver itself.",
+        "The VMM grants one guest exclusive, direct access to a device, bypassing the service VM and the hypervisor.",
+        "The guest's driver is split between its kernel and user space, so apps talk to the device directly."
+      ]
     },
     {
       "id": "p3l6-v2-067",
       "question": "Split device driver model: which part must be modified, and what does that limit it to?",
-      "answer": "The front-end (so it only works for paravirtualized guests)."
+      "answer": "The front-end (so it only works for paravirtualized guests).",
+      "distractors": [
+        "The back-end (so it only works with hardware VT).",
+        "The hypervisor (so it only works on bare metal).",
+        "The device firmware (so it only works with new devices)."
+      ]
     },
     {
       "id": "p3l6-v2-068",
       "question": "Name 2 benefits of the split device driver model.",
-      "answer": "No device-emulation overhead, and centralized control of sharing (fairness, priorities)."
+      "answer": "No device-emulation overhead, and centralized control of sharing (fairness, priorities).",
+      "distractors": [
+        "Exclusive device access per guest, and no need to modify the guest operating system.",
+        "No need for a service VM at all, and faster VM migration between physical hosts.",
+        "Lower memory use for each guest, and direct guest access to the device registers."
+      ]
     },
     {
       "id": "p3l6-v2-069",
       "question": "Lecture quiz: now that hardware virtualization lets unmodified guests access devices, is the split device driver model still relevant?",
-      "answer": "Yes. Centralized policy control over device sharing."
+      "answer": "Yes. Centralized policy control over device sharing.",
+      "distractors": [
+        "No. Hardware support makes all software device models obsolete.",
+        "No. It's only needed for guests without a front-end driver.",
+        "Yes. It's the only model that supports unmodified guests."
+      ]
     },
     {
       "id": "p3l6-v2-071",
       "question": "What was the first problem the 2005 x86 hardware virtualization extensions fixed?",
-      "answer": "The 17 non-virtualizable instructions now trap."
+      "answer": "The 17 non-virtualizable instructions now trap.",
+      "distractors": [
+        "Page tables are now shadowed automatically.",
+        "Device interrupts are now routed per VM.",
+        "Guest OSes can now run in root ring 0."
+      ]
     },
     {
       "id": "p3l6-v2-074",
       "question": "In hardware virtualization, what are extended page tables?",
-      "answer": "Hardware-supported page tables tagged with VM IDs (no shadow tables needed)."
+      "answer": "Hardware-supported page tables tagged with VM IDs (no shadow tables needed).",
+      "distractors": [
+        "Page tables kept on disk for each VM, so the hypervisor can page guest memory in and out without the guest.",
+        "Page tables with larger entries, so each one maps a 1 GB page and the TLB covers a whole VM.",
+        "Software page tables that the hypervisor maintains for each guest, mapping guest virtual to machine."
+      ]
     },
     {
       "id": "p3l6-v2-075",
       "question": "In hardware virtualization, what is a tagged TLB?",
       "answer": "TLB entries tagged by VM ID, so a VM switch (world switch) needn't flush the TLB.",
-      "memory": "Each TLB entry wears a VM name tag, so no flush is needed on a VM switch."
+      "memory": "Each TLB entry wears a VM name tag, so no flush is needed on a VM switch.",
+      "distractors": [
+        "A TLB that is flushed only when a guest process exits, so entries survive normal context switches.",
+        "A TLB whose entries are tagged by page size, so large and small pages can share the same TLB.",
+        "A TLB kept by the hypervisor in software, mapping guest virtual addresses to machine addresses."
+      ]
     },
     {
       "id": "p3l6-v2-076",
       "question": "Name 2 hardware features for I/O virtualization.",
-      "answer": "Multi-queue devices (a logical interface per VM) and interrupt routing to the VM's core."
+      "answer": "Multi-queue devices (a logical interface per VM) and interrupt routing to the VM's core.",
+      "distractors": [
+        "Shadow page tables (one per VM) and tagged TLBs (no flush on a world switch).",
+        "Binary translation (rewrite I/O instructions) and hypercalls (batch requests).",
+        "Extended page tables (per-VM mappings) and a root mode for device drivers."
+      ]
     },
     {
       "id": "p3l6-v2-080",
       "question": "Why is paravirtualization useful?",
-      "answer": "The guest cooperates through explicit hypercalls instead of causing traps or needing binary translation, and can batch operations (e.g., page-table updates), so it runs faster; it also works on x86 that can't trap-and-emulate."
+      "answer": "The guest cooperates through explicit hypercalls instead of causing traps or needing binary translation, and can batch operations (e.g., page-table updates), so it runs faster; it also works on x86 that can't trap-and-emulate.",
+      "distractors": [
+        "The guest runs unmodified while the hypervisor rewrites its privileged instructions on the fly, so no OS source changes are needed and closed-source guests can run exactly as they are today.",
+        "The guest gets direct, exclusive access to every device, so it skips the hypervisor for all I/O and runs faster than any other virtualization approach, even on old x86 hardware without VT.",
+        "The guest runs in ring 0 alongside the hypervisor, so its privileged instructions execute natively without traps, and it can also batch page-table updates for speed on any x86 machine."
+      ]
     },
     {
       "id": "p3l6-v2-081",
       "question": "What is the main downside of paravirtualization?",
-      "answer": "The guest OS must be modified, so closed-source OSes can't run unless their vendor ports them."
+      "answer": "The guest OS must be modified, so closed-source OSes can't run unless their vendor ports them.",
+      "distractors": [
+        "The hypervisor must rewrite the guest's binary on the fly, which adds overhead to every block of kernel code.",
+        "It needs hardware virtualization support (Intel VT / AMD-V), so it can't run on pre-2005 x86 machines.",
+        "Guests must share one kernel with the host, so a crash in one guest can bring down all the others."
+      ]
     },
     {
       "id": "p3l6-v2-082",
       "question": "Name the 3 ways the x86 virtualization problem (17 instructions that don't trap) was solved.",
-      "answer": "Binary translation (VMware), paravirtualization (Xen), and hardware support (Intel VT / AMD-V, 2005)."
+      "answer": "Binary translation (VMware), paravirtualization (Xen), and hardware support (Intel VT / AMD-V, 2005).",
+      "distractors": [
+        "Shadow page tables (VMware), tagged TLBs (Xen), and extended page tables (Intel VT / AMD-V, 2005).",
+        "Full emulation (QEMU), containers (Linux), and hardware support (Intel VT / AMD-V, 2005).",
+        "Binary translation (VMware), microkernels (L4), and a fifth protection ring added to x86 in 2005."
+      ]
     },
     {
       "id": "p3l6-v2-083",
       "question": "Before hardware virtualization support, why couldn't an x86 guest OS run in ring 0?",
-      "answer": "The hypervisor needs ring 0 to stay in control and protect itself from the guests, so the guest OS was deprivileged to ring 1."
+      "answer": "The hypervisor needs ring 0 to stay in control and protect itself from the guests, so the guest OS was deprivileged to ring 1.",
+      "distractors": [
+        "Ring 0 can only run one program at a time, so a guest OS placed there would block all of the host's own applications from running.",
+        "Ring 0 has no access to device registers on x86, so a guest OS placed there couldn't run its own device drivers at all.",
+        "Ring 0 needs a separate page table per CPU, which x86 couldn't provide to more than one operating system at the same time."
+      ]
     },
     {
       "id": "p3l6-v2-084",
       "question": "What must be true of an instruction set for pure trap-and-emulate virtualization to work?",
-      "answer": "Every privileged instruction must trap when executed without privilege, rather than failing silently."
+      "answer": "Every privileged instruction must trap when executed without privilege, rather than failing silently.",
+      "distractors": [
+        "Every unprivileged instruction must trap to the hypervisor, so it can check each one before it runs.",
+        "Every privileged instruction must run directly in ring 1 without trapping, so guests run at full speed.",
+        "The instruction set must have a dedicated root mode for the hypervisor, like Intel VT or AMD-V."
+      ]
     },
     {
       "id": "p3l6-v2-085",
       "question": "Which device virtualization model gives a VM the best device performance, and why?",
-      "answer": "Passthrough: the guest's own driver accesses the device directly, with the VMM out of the data path."
+      "answer": "Passthrough: the guest's own driver accesses the device directly, with the VMM out of the data path.",
+      "distractors": [
+        "Split device driver: the back-end runs the real driver in the service VM, with direct access to the device.",
+        "Hypervisor-direct: the hypervisor runs the real driver itself, so the guest needs no driver at all.",
+        "Passthrough: the hypervisor caches device data for the guest, so most accesses skip the device."
+      ]
     },
     {
       "id": "p3l6-v2-086",
       "question": "Which device virtualization model does Xen use, and where do its two halves run?",
-      "answer": "The split device driver model: front-end drivers in the guests (domUs), back-end drivers with the real device drivers in dom0."
+      "answer": "The split device driver model: front-end drivers in the guests (domUs), back-end drivers with the real device drivers in dom0.",
+      "distractors": [
+        "The passthrough model: each guest (domU) gets its own device, and dom0 only grants access to the devices at boot.",
+        "The hypervisor-direct model: Xen's hypervisor runs the real device drivers, and the guests use emulated devices.",
+        "The split device driver model: back-end drivers in the guests (domUs), front-end drivers with the real drivers in dom0."
+      ]
     },
     {
       "id": "p3l6-v2-087",
       "question": "Binary translation is used for full virtualization. What does the guest OS know about the hypervisor?",
-      "answer": "Nothing. It runs unmodified; the hypervisor rewrites the problem instructions behind its back."
+      "answer": "Nothing. It runs unmodified; the hypervisor rewrites the problem instructions behind its back.",
+      "distractors": [
+        "Everything. It's modified to make hypercalls, so it knows exactly when it's calling the hypervisor.",
+        "Only its ring. It knows it runs in ring 1, so it avoids the 17 problem instructions on its own.",
+        "Its memory layout. It's told its machine addresses, so it can program DMA without the hypervisor."
+      ]
     }
   ]
 }

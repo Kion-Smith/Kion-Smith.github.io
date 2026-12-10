@@ -7,9 +7,9 @@
       "question": "Fedorova et al. (2004), \"Chip Multithreading Systems Need a New Operating System Scheduler\": what problem motivates the paper?",
       "answer": "Server workloads leave a processor's pipeline as little as 19% utilized, and a naive scheduler on a chip-multithreading (CMT) processor can waste up to half its performance.",
       "distractors": [
-        "Kernel locks limit scalability on multiprocessors.",
-        "User-level threads waste kernel resources.",
-        "Event-driven web servers block on disk I/O."
+        "Kernel locks limit scalability on multiprocessors: as cores are added, threads spend most of their time spinning, wasting up to half the machine's performance.",
+        "Memory-bound server workloads saturate the memory bus, and adding hardware threads to each core makes misses so frequent that throughput drops by half.",
+        "OS schedulers balance load by thread count only, so on multicore chips some cores idle while others are oversubscribed, losing up to 19% of throughput."
       ]
     },
     {
@@ -17,9 +17,9 @@
       "question": "Fedorova et al.: what is the goal of the operating system scheduler they argue chip-multithreading processors need?",
       "answer": "Maximize overall system throughput by reducing contention for each core's shared pipeline: co-schedule threads with different CPIs (CPU-bound with memory-bound) on the same core.",
       "distractors": [
-        "Minimize each thread's response time with strict priorities.",
-        "Balance only the number of threads per core.",
-        "Keep each thread on the same core to preserve cache affinity."
+        "Minimize each thread's response time with strict priorities: run the highest-priority threads on their own cores so they don't share a pipeline with low-priority ones.",
+        "Maximize overall system throughput by reducing contention for each core's shared cache: co-schedule threads with similar CPIs (CPU-bound with CPU-bound) on the same core.",
+        "Preserve cache affinity by keeping each thread on the core where it last ran, and balance only the number of threads per core so every pipeline gets equal work."
       ]
     },
     {
@@ -27,9 +27,9 @@
       "question": "Fedorova et al.: why can't the OS scheduler just try every way of placing threads on hardware contexts and keep the best?",
       "answer": "The number of combinations explodes (e.g., 100 threads on 16 contexts), so trying them all doesn't scale.",
       "distractors": [
-        "The hardware doesn't allow threads to move between contexts.",
-        "CPI can't be measured at all.",
-        "There are only a few combinations, so there's nothing to search."
+        "The hardware doesn't let threads move between contexts once started, so only the first placement can ever be tried.",
+        "CPI can't be read from hardware counters while threads run, so there's no way to tell which placement was best.",
+        "Each trial needs a reboot to reconfigure the hardware contexts, so testing every placement takes far too long."
       ]
     },
     {
@@ -37,9 +37,9 @@
       "question": "Processor design (Fedorova et al.): what is CMP, chip multiprocessing?",
       "answer": "Multiple cores on one chip.",
       "distractors": [
-        "One core with several hardware contexts.",
-        "Multiple multithreaded cores on one chip.",
-        "One core issuing instructions from several threads in the same cycle."
+        "One core, several hardware contexts.",
+        "Multithreaded cores on one chip.",
+        "One core, several threads per cycle."
       ]
     },
     {
@@ -47,9 +47,9 @@
       "question": "Processor design (Fedorova et al.): what is hardware multithreading (MT) on a single core?",
       "answer": "One core with several hardware contexts (register sets) whose threads share the core's pipeline.",
       "distractors": [
-        "Multiple cores on one chip.",
-        "Multiple multithreaded cores on one chip.",
-        "A user-level threads library."
+        "Multiple cores on one chip, each with its own pipeline, running one hardware thread at a time.",
+        "A user-level threads library that multiplexes many threads onto one kernel thread per core.",
+        "One core with one register set that the OS switches between threads on each timer interrupt."
       ]
     },
     {
@@ -57,9 +57,9 @@
       "question": "Processor design (Fedorova et al.): what is CMT, chip multithreading?",
       "answer": "CMP plus MT: one chip with multiple cores, each running several hardware threads.",
       "distractors": [
-        "One core with several hardware contexts.",
-        "Multiple single-threaded cores on one chip.",
-        "One core issuing instructions from several threads in the same cycle."
+        "MT without CMP: one core on a chip, running several hardware threads at once.",
+        "CMP without MT: one chip with multiple cores, each running one hardware thread.",
+        "SMT plus NUMA: one core per chip, with several chips sharing remote memory."
       ]
     },
     {
@@ -67,9 +67,9 @@
       "question": "Processor design (Fedorova et al.): what is SMT, simultaneous multithreading?",
       "answer": "A core whose multiple functional units execute instructions from several threads in the same cycle.",
       "distractors": [
-        "A core that switches hardware context every cycle.",
-        "Multiple cores on one chip.",
-        "The OS switching threads every timeslice."
+        "A core that switches to a different hardware context every cycle, issuing one thread's instruction each time.",
+        "A chip whose multiple cores each execute one thread, all starting their instructions in the same cycle.",
+        "An OS scheduler that switches threads every timeslice so that several appear to run simultaneously."
       ]
     },
     {
@@ -77,9 +77,9 @@
       "question": "Processor design (Fedorova et al.): what is fine-grained multithreading?",
       "answer": "The core switches to a different hardware context every cycle, skipping stalled threads, which hides memory latency.",
       "distractors": [
-        "The OS switches threads every timeslice.",
-        "Several threads issue instructions in the same cycle.",
-        "Each thread gets its own core."
+        "The OS switches threads on every timer tick, using short timeslices, which keeps interactive threads responsive.",
+        "Several threads issue instructions in the same cycle on separate functional units, which raises peak throughput.",
+        "Each thread runs on its own small core, and the cores share one cache, which avoids switching between threads."
       ]
     },
     {
@@ -87,9 +87,9 @@
       "question": "On a multithreaded processor, how does the OS see each hardware context?",
       "answer": "As a separate logical CPU that it can schedule a thread onto.",
       "distractors": [
-        "As a separate process.",
-        "As an LWP.",
-        "It can't see hardware contexts at all."
+        "As a separate process that it must create and schedule itself.",
+        "As a lightweight process (LWP) bound to one user-level thread.",
+        "As part of one CPU; the OS can't see the hardware contexts."
       ]
     },
     {
@@ -97,9 +97,9 @@
       "question": "Fedorova et al.'s processor model: what is an instruction's delay latency?",
       "answer": "The number of cycles the issuing thread must wait before it can issue its next instruction.",
       "distractors": [
-        "The time for the instruction to reach main memory.",
-        "The number of instructions issued per cycle.",
-        "The cost of switching between hardware threads."
+        "The number of cycles an instruction takes to travel from the pipeline out to main memory.",
+        "The number of instructions the core can issue per cycle across all of its hardware threads.",
+        "The number of cycles the core spends switching from one hardware thread to the next one."
       ]
     },
     {
@@ -107,9 +107,9 @@
       "question": "What is CPI, and where does Fedorova et al.'s scheduler get it?",
       "answer": "Cycles per instruction, read from the processor's hardware performance counters.",
       "distractors": [
-        "Context switches per interrupt, from the kernel.",
-        "Cache misses per instruction, from a simulator only.",
-        "Calls per invocation, from the compiler."
+        "Cache misses per instruction, measured by the OS through periodic sampling of stacks.",
+        "Cycles per instruction, estimated by the compiler from the program's instruction mix.",
+        "Context switches per interval, counted by the kernel's scheduler for each thread."
       ]
     },
     {
@@ -117,9 +117,9 @@
       "question": "Fedorova et al.: does a low CPI or a high CPI mark a thread as CPU-bound?",
       "answer": "Low CPI = CPU-bound (it issues an instruction almost every cycle). High CPI = memory-bound (often stalled on memory).",
       "distractors": [
-        "High CPI = CPU-bound; low CPI = memory-bound.",
-        "Both mean CPU-bound.",
-        "CPI doesn't tell you either way."
+        "High CPI = CPU-bound (it keeps the pipeline busy for many cycles). Low CPI = memory-bound (each instruction finishes fast).",
+        "Low CPI = memory-bound (its instructions finish fast while it waits on memory). High CPI = CPU-bound (long arithmetic chains).",
+        "Neither: CPI only measures cache behavior, so whether a thread is CPU- or memory-bound must come from its sleep time."
       ]
     },
     {
@@ -127,9 +127,9 @@
       "question": "Fedorova et al.: why does a low-CPI thread need more of the shared pipeline than a high-CPI thread?",
       "answer": "It's ready to issue an instruction nearly every cycle, so it competes hard for the pipeline. A high-CPI thread is mostly stalled on memory and leaves the pipeline idle.",
       "distractors": [
-        "A low-CPI thread misses the cache more often.",
-        "A low-CPI thread is waiting on I/O.",
-        "A low-CPI thread needs more memory bandwidth."
+        "It misses the cache more often, so each miss holds the pipeline while it waits. A high-CPI thread hits the cache and finishes its instructions in one cycle.",
+        "It's waiting on I/O most of the time, so when it runs it needs a burst of pipeline slots. A high-CPI thread runs steadily and needs fewer slots overall.",
+        "It needs more memory bandwidth per instruction, so it ties up the pipeline's load units. A high-CPI thread computes in registers and leaves those units idle."
       ]
     },
     {
@@ -150,7 +150,7 @@
       "memory": "Memory-bound threads stall a lot, so B's other contexts fill the idle pipeline cycles.",
       "distractors": [
         "A ≈ B; C is about 4× faster.",
-        "A is the fastest.",
+        "A ≈ C; B is about 4× faster.",
         "All three perform about the same."
       ]
     },
@@ -159,9 +159,9 @@
       "question": "Fedorova et al.'s main simulation: what processor and threads did it use?",
       "answer": "4 cores × 4 hardware contexts, running 16 threads with CPIs of 1, 6, 11, and 16 (four of each).",
       "distractors": [
-        "1 core × 16 contexts, running 4 threads with CPI 1.",
-        "16 single-threaded cores running 100 threads.",
-        "A 333 MHz Pentium II replaying real web server traces."
+        "1 core × 16 hardware contexts, running 16 threads with CPIs of 1, 6, 11, and 16 (four of each).",
+        "4 cores × 4 hardware contexts, running 16 threads with CPIs of 1, 2, 3, and 4 (four of each).",
+        "16 single-threaded cores, running 100 threads replayed from real web-server traces."
       ]
     },
     {
@@ -169,9 +169,9 @@
       "question": "Fedorova et al.'s main simulation: how did putting threads with different CPIs on every core compare with grouping threads of similar CPI on the same core?",
       "answer": "Mixing won: about 2× the throughput of fully grouped schedules, and 1.5× that of partly grouped ones.",
       "distractors": [
-        "Grouping won by about 2×.",
-        "They performed the same.",
-        "Mixing won by 1.5× over fully grouped and 2× over partly grouped."
+        "Grouping won: about 2× the throughput of fully mixed schedules, and 1.5× that of partly mixed ones.",
+        "Mixing won: about 1.5× the throughput of fully grouped schedules, and 2× that of partly grouped ones.",
+        "They tied: mixed and grouped schedules gave the same throughput, within about 5% of each other."
       ]
     },
     {
@@ -179,9 +179,9 @@
       "question": "What scheduling rule do Fedorova et al. recommend for chip-multithreading processors?",
       "answer": "Put a mix of CPU-bound and memory-bound threads on each core.",
       "distractors": [
-        "Put all CPU-bound threads together on the same core.",
-        "Give each thread its own core.",
-        "Schedule threads by fixed priority only."
+        "Put CPU-bound threads together on one core, memory-bound on another.",
+        "Give each thread its own core, leaving extra hardware contexts idle.",
+        "Put threads of the same process together on one core for sharing."
       ]
     },
     {
@@ -189,9 +189,9 @@
       "question": "Fedorova et al.: why did threads with larger working sets hurt performance on the multithreaded core?",
       "answer": "The core's hardware contexts share one L1 cache, so large working sets evict each other's data.",
       "distractors": [
-        "Each hardware context has only a tiny private cache.",
-        "The pipeline gets longer as the data grows.",
-        "The OS stops scheduling memory-bound threads."
+        "Each hardware context has its own tiny L1 cache, so a large working set can't fit in it at all.",
+        "The pipeline lengthens as working sets grow, so every instruction takes more cycles to finish.",
+        "The OS stops scheduling threads whose working sets exceed the cache, so some contexts sit idle."
       ]
     },
     {
@@ -199,9 +199,9 @@
       "question": "Fedorova et al.: why is it hard to measure a thread's single-threaded CPI on a busy system?",
       "answer": "It's chicken-and-egg: the CPI you measure is distorted by the threads sharing the core, but you need the clean CPI to decide which threads should share it.",
       "distractors": [
-        "Hardware counters can't count cycles.",
-        "CPI changes every cycle, so it can't be averaged.",
-        "Only the kernel's own CPI can be measured."
+        "Hardware counters can't count cycles while several threads share a core, so one thread's CPI is unavailable until it runs alone, which rarely happens.",
+        "CPI changes every cycle as the thread moves between phases, so no average is meaningful, and any value is stale before the scheduler can act on it.",
+        "Only the kernel's own CPI can be read from the counters, so user threads must be profiled offline on an idle machine before they're first scheduled."
       ]
     },
     {
@@ -209,9 +209,9 @@
       "question": "What are the main limitations of Fedorova et al.'s chip-multithreading scheduler paper?",
       "answer": "Synthetic workloads and simulation only (no scheduler was actually built), and CPI ignores cache and FPU contention.",
       "distractors": [
-        "No experiments at all; it's a tutorial.",
-        "No performance data; SIGWAITING fires too late.",
-        "Uniprocessor only, with simulated WAN conditions."
+        "Real hardware only (no simulation to vary the design), and CPI was measured but not compared with any other metric.",
+        "No experiments at all (it's a position paper), and the proposed scheduler assumes a single-threaded core.",
+        "Uniprocessor experiments only, and the workloads were I/O-bound web servers rather than CPU-bound jobs."
       ]
     },
     {
@@ -219,9 +219,9 @@
       "question": "Why does switching between hardware contexts on a multithreaded core cost nothing, while an OS thread context switch has a real cost?",
       "answer": "Each hardware context keeps its own copy of the PC, stack pointer, and registers; a software context switch must save and restore them.",
       "distractors": [
-        "Hardware contexts share a single set of registers.",
-        "The OS copies the registers ahead of time in the background.",
-        "Hardware switches only happen on cache hits."
+        "Hardware contexts share one set of registers, so no state needs saving; a software context switch must also flush the TLB and caches.",
+        "The OS copies each thread's registers in the background ahead of time, so a hardware switch finds them already loaded in place.",
+        "Hardware switches happen only when every thread hits in the cache, so the pipeline doesn't stall; software switches miss."
       ]
     },
     {
@@ -229,9 +229,9 @@
       "question": "Anderson (1990), \"The Performance of Spin Lock Alternatives for Shared-Memory Multiprocessors\": what question does the paper ask?",
       "answer": "Given only hardware atomic instructions, are there efficient software spin-waiting algorithms, or is more complex hardware support needed?",
       "distractors": [
-        "Should shared-memory multiprocessors replace locks with message passing?",
-        "Is blocking always cheaper than spinning on a multiprocessor?",
-        "How should an OS schedule threads on a chip-multithreaded processor?"
+        "Should shared-memory multiprocessors replace spin locks with message passing, since locks can't scale past a few processors?",
+        "Is blocking cheaper than spinning on a multiprocessor in general, once the cost of context switches is measured carefully?",
+        "Given only blocking locks, can a chip-multithreaded processor be scheduled so threads rarely contend for the same lock?"
       ]
     },
     {
@@ -239,19 +239,19 @@
       "question": "Anderson's spin-lock paper: when is spin-waiting better than blocking?",
       "answer": "When the critical section is small, so the expected wait is less than the cost of blocking and resuming the process, or when there is no other work to do.",
       "distractors": [
-        "Whenever the machine has more than one processor.",
-        "When the critical section is long and contention is high.",
-        "Only when the lock holder has been preempted."
+        "Whenever the machine has more than one processor, since spinning avoids a system call and the lock will likely be freed by another processor soon.",
+        "When the critical section is long and contention is high, so that blocking would require too many context switches while waiting for the lock.",
+        "Only when the lock holder has been preempted, since spinning then gives the holder's processor time to be rescheduled and release the lock."
       ]
     },
     {
       "id": "fpapers-026",
       "question": "Anderson's spin-lock paper: a well-tuned parallel program shouldn't have a heavily contended lock. Why does spin-lock performance under contention still matter?",
-      "answer": "Locks near saturation still have several spinners; processors can arrive in bursts; an OS can't control how often users make system calls; and one user's bad lock can ruin a multiprogrammed machine for everyone.",
+      "answer": "Locks near saturation still have several spinners, processors can arrive in bursts, the OS can't control how often users make system calls, and one bad lock can slow everyone.",
       "distractors": [
-        "Because every lock in a real program is a bottleneck.",
-        "Because adding processors always makes contention disappear.",
-        "Because spinning processors never consume bus bandwidth."
+        "Every lock in a real program becomes a bottleneck once enough processors are added, so contention is the normal case, and well-tuned programs are rare in practice anyway.",
+        "Spinning processors consume no bus bandwidth, so contention only matters for latency; the paper measures it to show that latency dominates performance on multiprocessors.",
+        "Adding processors makes contention disappear in well-tuned programs, so the paper studies contention only to show that the OS kernel's own locks are what really matter."
       ]
     },
     {
@@ -260,9 +260,9 @@
       "answer": "Low communication bandwidth used by spinners (so they don't slow busy processors), short delay between release and reacquisition, and low latency to get a free lock with no contention.",
       "memory": "The tension: trying more often gets the lock sooner but disturbs other processors more.",
       "distractors": [
-        "Fairness, priority inheritance, and deadlock freedom.",
-        "Throughput, average completion time, and wait time.",
-        "Portability, recursion, and reader/writer support."
+        "Fairness among waiting processors (first come, first served), priority inheritance for preempted holders, and freedom from deadlock when processors take several locks.",
+        "Throughput of the critical section, average completion time of each waiter, and total wait time, measured from the moment each processor starts to spin.",
+        "Portability to machines without atomics, support for recursive acquisition by the same processor, and reader/writer sharing for read-mostly critical sections."
       ]
     },
     {
@@ -271,9 +271,9 @@
       "answer": "The lock holder must contend with the spinners' test-and-sets just to release the lock, and every test-and-set uses the bus or network (at least one bus transaction each), slowing everyone else's memory accesses.",
       "memory": "On multistage networks it creates a \"hot spot\" at the lock's memory module.",
       "distractors": [
-        "Test-and-set can't be cached, and it's not supported on most hardware.",
-        "Spinners hit only in their caches, so they never notice the release.",
-        "The lock holder gets priority, so spinners starve."
+        "Test-and-set results can't be cached, so the holder's own accesses miss; and most hardware lacks test-and-set, so it must be emulated with a slower sequence of instructions instead.",
+        "Spinners hit only in their own caches and don't notice the release, so the lock sits idle; and the holder must broadcast the release to each spinner in turn, one bus transaction per spinner.",
+        "The lock holder is given bus priority, so spinners starve; and each spinner's test-and-set must wait for the holder's critical section to finish before it can be issued on the bus."
       ]
     },
     {
@@ -282,30 +282,31 @@
       "answer": "Transient behavior after each release: until the spinners quiesce (resume spinning in their caches), most have pending memory requests that slow the lock holder and other busy processors.",
       "memory": "Worst with invalidation-based coherence, but it also happens with distributed-write (update).",
       "distractors": [
-        "Spinning in the cache uses the bus on every iteration.",
-        "The lock value is never cached, so every read goes to memory.",
-        "Spinners can't see the release until their timeslice ends."
+        "Spinning in the cache still uses the bus on every iteration, because each read must check memory for a newer value, so the bus stays saturated for the whole wait.",
+        "The lock value isn't cached on a write-invalidate machine, so every read goes to memory and slows the holder down for as long as anyone is spinning on it.",
+        "Spinners can't see the release until their timeslice ends and they're rescheduled, so the lock sits idle for most of a timeslice after each release."
       ]
     },
     {
       "id": "fpapers-031",
       "question": "Anderson's spin-lock paper, write-invalidate caches: describe what happens after the lock is released while many processors spin on read.",
-      "answer": "All cached copies are invalidated; the read misses are served one at a time. Processors that saw \"free\" try test-and-set; the first wins, but each failed test-and-set invalidates every copy again, forcing re-misses, until the last spinner's test-and-set lets everyone quiesce.",
+      "answer": "All cached copies are invalidated and the read misses are served one at a time; processors that saw \"free\" try test-and-set, and each failure invalidates every copy again until all quiesce.",
+      "memory": "The first test-and-set wins; the failed ones keep forcing re-misses until the last spinner's attempt lets everyone quiesce.",
       "distractors": [
-        "Only one processor notices the release, so there's a single bus transaction.",
-        "Every processor's cache is updated with the new value in one broadcast, and no test-and-sets fail.",
-        "Spinners keep reading their stale cached copy and never notice the release."
+        "Only the processor whose cache holds the line notices the release, so there's a single bus transaction; it does test-and-set and wins, and the other spinners keep reading their stale copies undisturbed.",
+        "Every processor's cache is updated with the new value in one broadcast, so all spinners see \"free\" at once; they all try test-and-set, but the hardware serializes them so only the first one is issued.",
+        "Spinners keep reading their stale cached copies and don't notice the release; the lock stays idle until a timer interrupt forces each cache to refetch the line from memory, and then one of them wins."
       ]
     },
     {
       "id": "fpapers-032",
       "question": "Anderson's spin-lock paper: what 3 factors make spin-on-read perform worse than expected?",
-      "answer": "The gap between seeing the release and doing test-and-set lets many processors commit to trying; test-and-set invalidates cached copies even when it doesn't change the value; and invalidation coherence needs O(P) bus cycles to give P waiters the same data.",
+      "answer": "Many processors see the release and commit to test-and-set before it lands; test-and-set invalidates copies even when it changes nothing; and invalidation needs O(P) bus cycles for P waiters.",
       "memory": "Fixing any one alone still leaves bus activity growing linearly with the number of processors.",
       "distractors": [
-        "Caches are too small, locks are too large, and the bus is too slow.",
-        "Test-and-set is not atomic, reads aren't cached, and the lock holder is preempted.",
-        "The OS scheduler, interrupt handling, and page faults."
+        "Caches are too small to hold the lock, so it's evicted between reads; locks are padded to a full page, wasting memory; and the bus runs at a fraction of processor speed, so every miss is slow.",
+        "Test-and-set isn't atomic on the Symmetry, so two processors can both win; reads aren't cached, so spinning goes to memory; and the lock holder is often preempted inside its critical section.",
+        "The OS scheduler preempts spinners in mid-loop; interrupt handling delays the release; and page faults on the lock's page force every spinner to wait for the disk before it can retry."
       ]
     },
     {
@@ -313,9 +314,9 @@
       "question": "Anderson's spin-lock paper: why doesn't distributed-write (update) cache coherence fix spinning on read?",
       "answer": "Reads become local, but every processor receives the release at the same moment and all try test-and-set, so P test-and-sets happen before quiescence.",
       "distractors": [
-        "Distributed-write coherence can't cache lock variables.",
-        "It makes each read miss cost O(P²) bus cycles.",
-        "It does fix it completely; quiescence is instant."
+        "Reads stay remote, since distributed-write coherence can't cache lock variables, so every spinner still polls memory on each iteration of its loop.",
+        "Reads become local, but each read miss now costs O(P²) bus cycles, so the release takes longer to reach the spinners than with invalidation.",
+        "It does fix it: reads become local and the release reaches one spinner at a time, so quiescence is instant and only one test-and-set is tried."
       ]
     },
     {
@@ -323,9 +324,9 @@
       "question": "Anderson's spin-lock paper: how does the time for spin-on-read spinners to quiesce grow with the number of spinners?",
       "answer": "Steeply, but linearly (Fig. 2), so even a few spinning processors can slow a moderate-sized critical section.",
       "distractors": [
-        "It stays constant regardless of the number of spinners.",
-        "It shrinks as spinners are added, because they share the bus.",
-        "Exponentially, doubling with each added spinner."
+        "It stays constant (Fig. 2), since spinners wait in their caches, so the number of spinners doesn't affect it.",
+        "It shrinks (Fig. 2), since spinners share the bus, so more spinners quiesce faster after each release.",
+        "Exponentially (Fig. 2), doubling with each spinner, so more than four spinners make the lock unusable."
       ]
     },
     {
@@ -334,9 +335,9 @@
       "answer": "Test-and-set degrades badly; spin-on-read is better but disappointing. As the lock becomes a bottleneck, spinners slow the lock holder, so peak ideal performance is never reached.",
       "memory": "Degenerative: a slowed lock holder makes the lock more of a bottleneck, which adds more spinners.",
       "distractors": [
-        "Both matched the ideal curve up to 20 processors.",
-        "Spin on test-and-set beat spin on read at every processor count.",
-        "Performance kept improving linearly with more processors."
+        "Both matched the ideal curve up to 20 processors: caching made spin-on-read as good as test-and-set, and neither slowed the lock holder until the bus was fully saturated.",
+        "Spin on test-and-set beat spin on read at every processor count, since reading first adds a delay; both stayed well below ideal because the critical section was too short.",
+        "Performance kept improving linearly with more processors for both, matching ideal, because spinners stayed in their caches and didn't slow the lock holder down."
       ]
     },
     {
@@ -345,9 +346,9 @@
       "answer": "Where the delay goes (after noticing the lock was released, or after every lock reference) and whether its length is static or dynamic (backoff).",
       "memory": "Processors try to acquire before delaying, so uncontended latency is unaffected.",
       "distractors": [
-        "Read vs write locks, and fair vs unfair handoff.",
-        "Bus vs multistage network, and cached vs uncached.",
-        "Before vs after the critical section, and per-lock vs per-processor."
+        "Whether the lock is read or write (shared or exclusive access) and whether handoff is fair or unfair (FIFO order or a free-for-all race).",
+        "Whether the machine uses a bus or a multistage network, and whether the lock variable is cached or kept uncached in main memory.",
+        "Where the delay goes (before or after the critical section) and whether one delay is kept per lock or one per processor."
       ]
     },
     {
@@ -356,9 +357,9 @@
       "answer": "Well with many spinners: some processor has a short delay, and at most one times out at any instant. Badly with one spinner, which likely has a long delay and leaves the lock idle.",
       "memory": "Static slots can also give priority by assigning shorter delays to higher-priority processes.",
       "distractors": [
-        "Well with one spinner; badly with many.",
-        "Well only on machines without caches.",
-        "It performs the same regardless of the number of spinners."
+        "Well with one spinner, which gets the shortest slot and acquires at once; badly with many, since all of their slots expire together and they collide on test-and-set.",
+        "Well only on machines without caches, since slots spread out memory reads; badly on cached machines, where spinners already read locally without any slots.",
+        "Well with many spinners, since all of them time out at the same instant and one wins quickly; badly with one, since it must wait for every other slot to pass."
       ]
     },
     {
@@ -366,19 +367,20 @@
       "question": "Anderson's spin-lock paper: how does the dynamic (backoff) delay estimate contention?",
       "answer": "Like Ethernet: a processor starts assuming no other waiters, and each time it sees the lock free, tries test-and-set, and fails (a \"collision\"), it doubles its mean delay, up to a bound.",
       "distractors": [
-        "It reads a shared counter of waiting processors.",
-        "It uses its CPU ID times the critical-section length.",
-        "It halves its delay after every failed attempt."
+        "Like a ticket counter: each processor reads a shared counter of waiting processors and multiplies it by the critical-section length to pick its delay before retrying.",
+        "Like a static slot: each processor uses its CPU ID times the critical-section length, so the delay is fixed for that processor and doesn't depend on contention.",
+        "Like Ethernet in reverse: a processor starts assuming heavy contention, and each time its test-and-set fails it halves its mean delay, down to a floor of zero."
       ]
     },
     {
       "id": "fpapers-041",
       "question": "Anderson's spin-lock paper: why doesn't Ethernet-style backoff behave the same for spin locks as for networks?",
-      "answer": "A network collision aborts everyone, at a cost independent of how many collided. A test-and-set collision lets one processor proceed, and its cost grows with the number that collide (longer quiescence).",
+      "answer": "A network collision aborts every sender, at a fixed cost. A test-and-set collision lets one processor proceed, and its cost grows with the number that collided.",
+      "memory": "The extra cost comes from the longer quiescence after many failed test-and-sets.",
       "distractors": [
-        "Spin locks have no notion of a collision.",
-        "Networks allow only one sender, so they never collide.",
-        "Backoff only works with write-update caches."
+        "A network collision lets one sender proceed, at a cost that grows with the number that collided. A test-and-set collision aborts every processor, at a fixed cost.",
+        "Spin locks have no notion of a collision: a failed test-and-set doesn't affect the others, so backoff has no contention to estimate and only adds delay.",
+        "Networks allow only one sender at a time, so they don't collide; Ethernet backoff was designed for disks, which share a bus the way spinners do."
       ]
     },
     {
@@ -387,9 +389,9 @@
       "answer": "Don't change the delay when another processor acquires the lock; cap the mean delay at the number of processors; and start an arriving processor at half its previous delay.",
       "memory": "\"Our first implementation got most of these wrong.\"",
       "distractors": [
-        "Double the delay on every read, never cap it, and start at zero.",
-        "Use a random delay, reset it after every acquire, and share one delay across processors.",
-        "Delay only before the first test-and-set, and use static slots after that."
+        "Double the delay on every read of the lock, leave the mean delay uncapped, and start an arriving processor at zero so it can grab a free lock immediately.",
+        "Use a random delay chosen fresh on each attempt, reset it to zero after every acquire, and share a single delay value across all of the processors.",
+        "Delay only before the first test-and-set, then switch to static slots; cap the delay at the critical-section length; and start arrivals at slot 0."
       ]
     },
     {
@@ -398,9 +400,9 @@
       "answer": "With one spinner and a moderate critical section, it keeps backing off while the lock is held, so when the lock is released it's stuck in a long delay before it notices.",
       "memory": "Benefit: works without coherent caches, since it limits polling bandwidth.",
       "distractors": [
-        "It needs a read-and-increment instruction.",
-        "It increases uncontended lock latency.",
-        "It can't be used on machines with caches."
+        "It needs a read-and-increment instruction on every reference, which the Symmetry lacks, so the lock had to be emulated with a slower sequence of test-and-sets.",
+        "It raises uncontended lock latency, since a lone processor must still wait one delay period before its first attempt, even when the lock is free on arrival.",
+        "It can't be used on machines with caches, since delaying after each reference keeps the line out of the cache, so every reference goes to memory."
       ]
     },
     {
@@ -408,9 +410,9 @@
       "question": "Anderson's spin-lock paper: why are a shared counter of waiters, or a queue protected by its own lock, poor ways to coordinate spinners?",
       "answer": "Reading the counter to compute a delay uses as much bandwidth as polling the lock (without distributed-write coherence), and locked enqueue/dequeue operations are too expensive for small critical sections.",
       "distractors": [
-        "They can't be made correct with atomic instructions.",
-        "They need one cache block per processor.",
-        "They only work on multistage networks."
+        "They can't be made correct with atomic instructions alone: reading a counter and then delaying is a check-then-act race, and the queue's own lock would need a queue to be fair.",
+        "They need one cache block per processor (P blocks in all), which was too much memory on the Symmetry, and the counter wraps around when more than P processors are waiting.",
+        "They only work on multistage networks, where each processor has its own path to memory; on a bus, the counter and the queue serialize every access to the lock instead."
       ]
     },
     {
@@ -419,9 +421,9 @@
       "answer": "Each arriving processor does one atomic read-and-increment to get a unique sequence number and spins on its own flag; on release, the holder sets the next processor's flag to has-lock. Only one atomic per critical section.",
       "memory": "With invalidation coherence, each flag sits in its own cache block, so handing off takes just an invalidation + one read miss. Sequent independently devised a similar algorithm.",
       "distractors": [
-        "Each processor doubles its delay after each failed test-and-set.",
-        "All processors spin on one shared flag and race with test-and-set on release.",
-        "The OS keeps a FIFO of blocked threads and wakes one on release."
+        "Each arriving processor does test-and-set on one shared flag; on release, the holder clears the flag and every spinner races for it, with exponential backoff to cut collisions. One atomic per waiter.",
+        "Each arriving processor joins an OS-managed FIFO of blocked threads and sleeps; on release, the holder makes a system call that wakes the first one. The processors need no atomics at all.",
+        "Each arriving processor does one atomic read-and-increment to get a sequence number, then spins on one shared counter until it matches; on release, the holder increments that shared counter."
       ]
     },
     {
@@ -429,19 +431,19 @@
       "question": "Anderson's spin-lock paper: why does queueing's throughput actually rise as the critical section becomes a bottleneck?",
       "answer": "It parallelizes the handoff: waiters do the expensive atomic operation before the lock is released, so passing control needs only setting the next flag.",
       "distractors": [
-        "Because it lowers lock latency when there's no contention.",
-        "Because waiting processors stop using the bus entirely.",
-        "Because it lets several processors hold the lock at once."
+        "It lowers lock latency when there's no contention, so as the section becomes a bottleneck, each acquire costs less than it did with spin-on-read.",
+        "Waiting processors stop using the bus once they're queued, so the holder's critical section runs faster as more processors wait for the lock.",
+        "It lets several processors hold the lock at once when the critical section is a bottleneck, so throughput rises with the number of waiters."
       ]
     },
     {
       "id": "fpapers-048",
       "question": "Anderson's spin-lock paper: what are the drawbacks of the queueing lock?",
-      "answer": "Higher latency (increment a counter, check, clear, and set flags), worse preemption effects (a preempted waiter blocks everyone behind it once it reaches the front), and no easy way to wait on several locks at once.",
+      "answer": "Higher latency (counter, check, clear, and set flags), worse preemption effects (a preempted waiter blocks everyone behind it), and no easy way to wait on several locks at once.",
       "distractors": [
-        "It floods the bus with failed test-and-sets on every release.",
-        "It can't guarantee mutual exclusion.",
-        "It needs no extra memory, so it can't scale."
+        "It floods the bus with failed test-and-sets on every release (all waiters race for one flag), it can starve a waiter indefinitely, and it can't be used without cache coherence.",
+        "It uses more memory than any other lock (one page per processor), it requires a system call to enqueue each waiter, and it can't support more than 32 processors.",
+        "It has the lowest latency but the worst throughput under contention (handoff is serialized), and a preempted holder releases the lock automatically after a timeout."
       ]
     },
     {
@@ -450,30 +452,30 @@
       "answer": "1 processor (latency): everything but queueing. Near saturation: backoff (static delays suffer). High contention: queueing best, static delays slightly beat backoff.",
       "memory": "Throughout, on the invalidation-based Symmetry, delaying after each reference slightly beat delaying after release.",
       "distractors": [
-        "Queueing was best everywhere, including at 1 processor.",
-        "Static delays were best everywhere.",
-        "Spin on read was best at high contention."
+        "1 processor (latency): queueing, since it has the fewest steps. Near saturation: static delays. High contention: backoff best, with queueing slightly behind.",
+        "1 processor (latency): everything but backoff. Near saturation: queueing. High contention: static delays best, with queueing slightly behind them.",
+        "1 processor (latency): spin on read. Near saturation: spin on read. High contention: spin on read too, since it stays in the cache at every load."
       ]
     },
     {
       "id": "fpapers-054",
       "question": "Anderson's spin-lock paper: what does the paper conclude?",
-      "answer": "Simple spin-waiting degrades as spinners grow. With just atomic instructions, software queueing and an Ethernet-style backoff both perform well: backoff is better with no contention (simpler), queueing is best when processors are waiting.",
-      "memory": "Open question: whether real workloads spin enough to justify extra hardware.",
+      "answer": "Simple spin-waiting degrades as spinners grow, but with just atomic instructions, software queueing and Ethernet-style backoff both do well: backoff with no contention, queueing under load.",
+      "memory": "Backoff is simpler; queueing is best when processors are waiting. Open question: whether real workloads spin enough to justify extra hardware.",
       "distractors": [
-        "Spin on read is good enough on all architectures.",
-        "Only new hardware can make spin locks scale.",
-        "Blocking should always replace spinning."
+        "Spin-on-read is good enough on every architecture once caches are coherent; queueing and backoff add latency without measurable benefit, so simple spin-waiting should be kept as it is.",
+        "Software alone can't make spin-waiting scale: with only atomic instructions, queueing and backoff both degrade as spinners grow, so new hardware support is required for good performance.",
+        "Blocking should replace spinning on multiprocessors: once spinners pass a handful, every software spin lock degrades, and a context switch costs less than the bus traffic it saves."
       ]
     },
     {
       "id": "fpapers-055",
       "question": "What are the main limitations of Anderson's spin-lock paper?",
-      "answer": "One platform (a 20-processor, bus-based, write-invalidate Symmetry), a synthetic critical-section benchmark, a queueing lock measured without native read-and-increment, and hardware proposals that weren't built or measured.",
+      "answer": "One platform (a 20-CPU, bus-based, write-invalidate Symmetry), a synthetic benchmark, a queueing lock without native read-and-increment, and hardware proposals that weren't built.",
       "distractors": [
-        "No measurements at all; it's purely theoretical.",
-        "Simulation only, on a chip-multithreading processor.",
-        "It only studied distributed-write cache coherence."
+        "No measurements at all (a purely analytical model of bus traffic), a single uncontended lock, and software-only proposals, with no discussion of hardware support for spin-waiting.",
+        "Simulation only (a chip-multithreading processor model), real application traces instead of synthetic benchmarks, and a queueing lock that relied on native hardware support.",
+        "Several platforms (bus-based and multistage networks), but distributed-write coherence only, and a benchmark with critical sections too long to show spin-lock overhead."
       ]
     },
     {
@@ -482,9 +484,9 @@
       "answer": "Build a formal model of a third-generation-like computer and derive a precise sufficient condition for testing whether an architecture can support virtual machines.",
       "memory": "Motivation: CP-67 ran VMs on the IBM 360/67, but the DEC PDP-10 couldn't support a VM system.",
       "distractors": [
-        "Measure the performance overhead of VMware's binary translation.",
-        "Propose new hardware modes (root and non-root) for x86.",
-        "Show that every third-generation machine can be virtualized with paravirtualization."
+        "Measure the performance overhead of trap-and-emulate on IBM mainframes and show it's small enough for third-generation machines to run virtual machines in production.",
+        "Propose new hardware modes (supervisor and virtual supervisor) that third-generation machines need to add before they can support virtual machines at all.",
+        "Show that every third-generation machine can be virtualized by interpreting its sensitive instructions, so no formal condition on the instruction set is needed."
       ]
     },
     {
@@ -492,20 +494,20 @@
       "question": "Popek & Goldberg: how do they define a virtual machine?",
       "answer": "\"An efficient, isolated duplicate of the real machine.\"",
       "distractors": [
-        "A program that emulates a different instruction set in software.",
-        "A process with its own virtual address space.",
-        "A time-sharing operating system that runs many users."
+        "\"A software emulator of a different instruction set.\"",
+        "\"A process with its own private virtual address space.\"",
+        "\"A time-sharing system that runs many users at once.\""
       ]
     },
     {
       "id": "fpapers-058",
       "question": "Popek & Goldberg: what are the 3 essential characteristics (properties) of a virtual machine monitor?",
-      "answer": "Equivalence (programs behave essentially identically to the real machine), efficiency (a statistically dominant subset of instructions runs directly on the hardware), and resource control (the VMM is in complete control of system resources).",
+      "answer": "Equivalence (programs behave essentially as on the real machine), efficiency (most instructions run directly on the hardware), and resource control (the VMM fully controls resources).",
       "memory": "Lecture shorthand: fidelity, performance, safety/isolation.",
       "distractors": [
-        "Portability, security, and scalability.",
-        "Fairness, throughput, and low latency.",
-        "Equivalence, efficiency, and recursion."
+        "Portability (programs run on any hardware the VMM supports), security (VMs can't observe each other), and scalability (the VMM supports any number of VMs without slowing the others).",
+        "Equivalence (programs behave essentially identically to the real machine), efficiency (every instruction is interpreted by the VMM), and recursion (a VMM can run under itself).",
+        "Fairness (each VM gets an equal share of the processor), throughput (VMs run faster than one large OS), and low latency (interrupts reach each VM with no added delay)."
       ]
     },
     {
@@ -513,9 +515,9 @@
       "question": "Popek & Goldberg: the equivalence property allows 2 exceptions. What are they?",
       "answer": "Differences caused by timing (the VMM's interventions take time, as do other VMs) and by resource availability (e.g., less memory than the real machine).",
       "distractors": [
-        "Differences in the instruction set and in the processor mode.",
-        "Differences in privileged instructions and in I/O devices.",
-        "None: behavior must be identical, timing included."
+        "Differences in the instruction set (the VMM may add instructions) and in the processor mode (guests may run in supervisor mode on the real machine).",
+        "Differences in privileged instructions (the VMM may skip some) and in I/O devices (guests may see different device types than the real machine).",
+        "None: behavior must be identical, timing included, so a VMM must run each guest instruction in exactly the cycles the real machine would take."
       ]
     },
     {
@@ -524,9 +526,9 @@
       "answer": "Traditional emulators and complete software interpreters (simulators), because they don't run most instructions directly on the real processor.",
       "memory": "The equivalence requirement rules out ordinary time-sharing operating systems.",
       "distractors": [
-        "Time-sharing operating systems.",
-        "Hypervisors that use trap-and-emulate.",
-        "Any VMM that runs in supervisor mode."
+        "Time-sharing operating systems, because they give each user a process rather than a full duplicate of the machine's privileged state and devices.",
+        "Hypervisors that use trap-and-emulate, because every privileged instruction traps to the VMM, which costs too much time on the real processor.",
+        "Any VMM that runs in supervisor mode, because efficiency needs the VMM to run with user privileges so that guests can run in supervisor mode."
       ]
     },
     {
@@ -534,9 +536,9 @@
       "question": "Popek & Goldberg: what does it mean for the VMM to have complete control of resources?",
       "answer": "A program in the VM can't access any resource not explicitly allocated to it, and the VMM can regain control of resources it has already allocated.",
       "distractors": [
-        "The VMM inspects every instruction a guest executes.",
-        "Guests can reallocate memory among themselves without the VMM.",
-        "The VMM owns the processor and runs no guest code directly."
+        "The VMM inspects every instruction a VM executes before it runs, so no program in the VM can touch any resource without the VMM's explicit approval.",
+        "Programs in different VMs can reallocate memory among themselves as needed, but the VMM can take back any resource from a VM that misbehaves.",
+        "The VMM owns the processor and runs no guest code directly; it interprets each VM's instructions, so it doesn't have to regain control of a resource."
       ]
     },
     {
@@ -545,9 +547,9 @@
       "answer": "One that traps when executed in user mode but not in supervisor mode. Merely doing nothing in user mode (a \"user-mode NOP\") doesn't count: it must trap.",
       "memory": "Examples: IBM 360 LPSW, Honeywell 6000 LBAR, PDP-10 DATAO APR.",
       "distractors": [
-        "Any instruction that changes memory.",
-        "One that silently does nothing in user mode.",
-        "One whose behavior depends on its location in memory."
+        "One that changes memory or the processor mode when executed in either mode. Whether it traps doesn't matter: what matters is that it touches system state.",
+        "One that silently does nothing when executed in user mode but works in supervisor mode. Such a \"user-mode NOP\" counts, since it can't harm the system.",
+        "One whose behavior depends on where it sits in real memory. It need not trap: it's privileged because its result reveals the machine's memory layout."
       ]
     },
     {
@@ -556,19 +558,20 @@
       "answer": "One that tries to change the resources available (the relocation-bounds register) or the processor mode without going through the trap sequence.",
       "memory": "Example: PDP-10 JRST 1, a return to user mode.",
       "distractors": [
-        "One whose result depends on the processor mode or its location in memory.",
-        "One that traps in user mode.",
-        "One that never touches system state."
+        "One whose result depends on the relocation-bounds register or the processor mode, such as reading where it sits in real memory or which mode is active.",
+        "One that traps when executed in user mode but not in supervisor mode, so the VMM can emulate its effect on the virtual machine's state.",
+        "One that doesn't touch system state, so it can run directly on the hardware with no VMM intervention, whatever mode the processor is in."
       ]
     },
     {
       "id": "fpapers-066",
       "question": "Popek & Goldberg: what is a behavior-sensitive instruction, and what are its 2 kinds?",
-      "answer": "One whose effect depends on the relocation-bounds register or the processor mode. Location-sensitive: depends on where it is in real memory (IBM 360/67 load real address). Mode-sensitive: depends on the mode (PDP-11/45 move-from-previous-instruction-space).",
+      "answer": "One whose effect depends on the relocation-bounds register or the mode. Location-sensitive: depends on where it sits in memory. Mode-sensitive: depends on the processor mode.",
+      "memory": "Examples: IBM 360/67 load real address (location); PDP-11/45 move-from-previous-instruction-space (mode).",
       "distractors": [
-        "One that changes the mode; its kinds are privileged and innocuous.",
-        "One that traps; its kinds are memory traps and privileged-instruction traps.",
-        "One that runs differently in each VM; its kinds are user and supervisor."
+        "One that changes the relocation-bounds register or the processor mode without trapping. Privileged: it traps in user mode (e.g., IBM 360 SSM). Innocuous: it doesn't (e.g., PDP-11/45 add).",
+        "One that traps whenever it runs in a VM. Memory traps: it touches memory outside the bounds register (IBM 360/67 load real address). Mode traps: it runs in user mode (PDP-11/45 halt).",
+        "One that runs differently in each VM. User-sensitive: it depends on the VM's user programs (IBM 360/67 load real address). Supervisor-sensitive: it depends on the guest OS (PDP-11/45 RTI)."
       ]
     },
     {
@@ -576,9 +579,9 @@
       "question": "Popek & Goldberg: what is a sensitive instruction, and what is an innocuous one?",
       "answer": "Sensitive = control-sensitive or behavior-sensitive. Innocuous = not sensitive, so it can run directly on the hardware.",
       "distractors": [
-        "Sensitive = privileged; innocuous = unprivileged.",
-        "Sensitive = traps; innocuous = never traps.",
-        "Sensitive = touches I/O; innocuous = touches only memory."
+        "Sensitive = privileged (it traps in user mode). Innocuous = unprivileged, so it can run directly on the hardware.",
+        "Sensitive = it traps to the VMM in any mode. Innocuous = it doesn't trap, so the VMM must interpret it instead.",
+        "Sensitive = it touches I/O devices. Innocuous = it touches only memory, so it can run directly on the hardware."
       ]
     },
     {
@@ -587,9 +590,9 @@
       "answer": "For any conventional third-generation computer, a virtual machine monitor may be constructed if the set of sensitive instructions is a subset of the set of privileged instructions.",
       "memory": "Then every sensitive instruction traps to the VMM; innocuous ones run directly. Pre-2005 x86 broke this: 17 sensitive instructions didn't trap.",
       "distractors": [
-        "A VMM may be constructed if every privileged instruction is innocuous.",
-        "A VMM may be constructed if the set of privileged instructions is a subset of the sensitive instructions.",
-        "A VMM may be constructed only if the machine has no user mode."
+        "For any conventional third-generation computer, a virtual machine monitor may be constructed if the set of privileged instructions is a subset of the set of sensitive instructions.",
+        "For any conventional third-generation computer, a virtual machine monitor may be constructed if every sensitive instruction is innocuous when executed in supervisor mode.",
+        "For any conventional third-generation computer, a virtual machine monitor may be constructed only if the machine has no user mode and every instruction traps to the monitor."
       ]
     },
     {
@@ -597,9 +600,9 @@
       "question": "Popek & Goldberg: what 3 modules make up the VMM (control program)?",
       "answer": "A dispatcher (entry point on every trap; decides what to call), an allocator (decides and tracks which resources each VM gets), and interpreters (one routine per privileged instruction, simulating its effect).",
       "distractors": [
-        "A scheduler, a pager, and a device driver.",
-        "A loader, a linker, and a debugger.",
-        "A binary translator, a shadow page table, and a balloon driver."
+        "A scheduler (decides which VM runs next on the processor), a pager (moves each VM's memory to and from disk), and device drivers (one per physical device, shared by the VMs).",
+        "A dispatcher (entry point on every trap), an allocator (tracks which resources each VM gets), and a binary translator (rewrites each VM's sensitive instructions before they run).",
+        "A loader (brings each VM's image into memory), a linker (connects each VM to the monitor's services), and a debugger (lets the operator inspect and modify a VM's state)."
       ]
     },
     {
@@ -608,9 +611,9 @@
       "answer": "A conventional third-generation computer is recursively virtualizable if it is virtualizable and a VMM without any timing dependencies can be built for it.",
       "memory": "Recursion depth is limited only by resources (memory), since each VMM takes space.",
       "distractors": [
-        "A machine is recursively virtualizable if it has at least two privilege rings.",
-        "Any virtualizable machine can run unlimited nested VMMs at full speed.",
-        "A machine is recursively virtualizable only if it has no sensitive instructions."
+        "A conventional third-generation computer is recursively virtualizable if it has at least two privilege rings, so each nested monitor can run one ring below its parent.",
+        "A conventional third-generation computer is recursively virtualizable if it is virtualizable, and nested VMMs then run at full speed at every level of recursion.",
+        "A conventional third-generation computer is recursively virtualizable only if it has no sensitive instructions, so no monitor needs to intercept a guest."
       ]
     },
     {
@@ -619,9 +622,9 @@
       "answer": "A VMM that interprets every instruction run in virtual supervisor mode (less efficient). Theorem 3: it can be built if the user-sensitive instructions are a subset of the privileged instructions.",
       "memory": "Example: the PDP-10 can't host a VMM (JRST 1 is supervisor control-sensitive but not privileged), but all its user-sensitive instructions are privileged, so it can host an HVM.",
       "distractors": [
-        "A VMM that runs some guests on bare metal and others hosted; buildable on any machine.",
-        "A VMM that uses paravirtualized guests; buildable if the guest source is available.",
-        "A VMM with hardware-assisted page tables; buildable only with Intel VT."
+        "A VMM that runs some guests on bare metal and others on a host OS (more flexible). Theorem 3: it can be built on any third-generation machine, whatever its instruction set.",
+        "A VMM that interprets every instruction run in virtual user mode (less efficient). Theorem 3: it can be built if the supervisor-sensitive instructions are a subset of the privileged ones.",
+        "A VMM whose guests are modified to call it directly (more efficient). Theorem 3: it can be built if the guest's source is available and no instruction is location-sensitive."
       ]
     },
     {
@@ -630,9 +633,9 @@
       "answer": "It assumes no I/O instructions or interrupts, a simple relocation-bounds memory model, and doesn't treat the processor (time) as a resource; it gives sufficient, not necessary, conditions.",
       "memory": "The authors argue I/O and more complex memory mapping can be added as straightforward extensions. The results were used at UCLA to evaluate and modify the PDP-11/45.",
       "distractors": [
-        "It was only tested by simulation on x86.",
-        "It assumes every instruction traps.",
-        "It applies only to paravirtualized guests."
+        "It was only tested by simulation on x86, it assumes every instruction traps to the VMM, and it gives necessary but not sufficient conditions for virtualization.",
+        "It assumes paravirtualized guests, a paged memory model with multi-level page tables, and full I/O emulation; it gives necessary and sufficient conditions.",
+        "It covers only I/O instructions and interrupts, ignores memory, and treats processor time as the only resource; it gives necessary, not sufficient, conditions."
       ]
     },
     {
@@ -640,40 +643,41 @@
       "question": "Rosenblum & Garfinkel (2005), \"Virtual Machine Monitors: Current Technology and Future Trends\": why were VMMs popular in the late 1960s–70s?",
       "answer": "General-purpose computing ran on large, expensive mainframes, and VMMs were a compelling way to multiplex that scarce hardware among many applications.",
       "distractors": [
-        "They were needed to run Windows on Unix machines.",
-        "They improved security on cheap PCs.",
-        "They were required to use multicore processors."
+        "Cheap PCs were common, and VMMs were the only way to run several operating systems such as Windows and Unix side by side on one desktop machine.",
+        "Multicore processors had just appeared, and VMMs were needed to split each chip's cores among different operating systems for better utilization.",
+        "Security was the main concern, and VMMs were the only way to isolate untrusted users from each other on time-sharing machines with no protection."
       ]
     },
     {
       "id": "fpapers-075",
       "question": "Rosenblum & Garfinkel: why did VMMs fade in the 1980s and 1990s?",
-      "answer": "Modern multitasking operating systems plus falling hardware cost removed their value, and as mainframes gave way to minicomputers and PCs, architectures stopped providing the hardware support to run VMMs efficiently.",
+      "answer": "Multitasking OSes and cheap hardware removed their value, and as mainframes gave way to minicomputers and PCs, architectures dropped the hardware support VMMs needed to run well.",
       "distractors": [
-        "They were proven insecure.",
-        "Popek and Goldberg proved them impossible.",
-        "They needed too much network bandwidth."
+        "Popek and Goldberg proved that VMMs couldn't be efficient on third-generation machines, and as mainframes gave way to PCs, vendors dropped them rather than work around the proof.",
+        "VMMs were found to be insecure, since guests could escape by using sensitive instructions, and as hardware got cheaper, buying separate machines became the safer option.",
+        "Network bandwidth couldn't keep up with VMs migrating between hosts, and as mainframes gave way to minicomputers, moving VM state cost more than sharing hardware saved."
       ]
     },
     {
       "id": "fpapers-077",
       "question": "Rosenblum & Garfinkel: why did VMMs come back around 2005?",
-      "answer": "Cheap hardware led to many underused machines with high space and management overhead, and complex, fragile OSes pushed admins to run one application per machine. Consolidating those onto a few hosts as VMs raised utilization and cut costs.",
+      "answer": "Cheap hardware led to many underused machines with high space and admin costs, as fragile OSes pushed one app per machine; consolidating them as VMs raised utilization and cut costs.",
       "memory": "They predict VMMs will matter less for multitasking and more for security and reliability.",
       "distractors": [
-        "Mainframes became cheap again.",
-        "Operating systems stopped supporting multitasking.",
-        "Hardware virtualization support had existed since the 1990s."
+        "Mainframes became cheap again, and multitasking OSes grew so reliable that admins ran many applications per machine; VMMs then let them add more OSes to those big machines for testing.",
+        "Hardware virtualization support had existed in x86 since the 1990s, so VMMs were efficient at last; with cheap multicore chips, vendors sold VMs as a faster alternative to processes.",
+        "Operating systems stopped supporting multitasking for security reasons, so each application needed its own OS; VMMs let that OS run on shared hardware without the space and power costs."
       ]
     },
     {
       "id": "fpapers-078",
       "question": "Rosenblum & Garfinkel: what benefits come from the VMM decoupling software from hardware?",
-      "answer": "A uniform view of hardware (VMs run on any machine), encapsulation of a VM's whole state (remap, migrate, replicate, suspend/resume, checkpoint and roll back), and total mediation for strong isolation, consolidation, and containing crashes and attacks.",
+      "answer": "A uniform hardware view (VMs run anywhere), encapsulation of VM state (migrate, replicate, suspend, checkpoint, roll back), and total mediation for isolation and consolidation.",
+      "memory": "Total mediation also contains crashes and attacks inside one VM.",
       "distractors": [
-        "Faster native performance than running on bare hardware.",
-        "No need for device drivers anywhere in the system.",
-        "Automatic parallelization of single-threaded programs."
+        "Faster than native performance (VMs skip the OS's own overhead), automatic parallelization (a VM spreads one program over many cores), and no need for device drivers in the guest or host.",
+        "A uniform view of hardware (VMs run on any machine), encapsulation of a VM's state (but VMs can't be migrated or checkpointed once started), and isolation that relies on each guest OS's protection.",
+        "Lower memory use (VMs share one kernel), simpler guest operating systems (no drivers or schedulers needed), and total mediation that lets the VMM speed up I/O by caching device data."
       ]
     },
     {
@@ -681,9 +685,9 @@
       "question": "Rosenblum & Garfinkel: what are the 3 central design goals for a VMM?",
       "answer": "Compatibility (run legacy software), performance (low virtualization overhead), and simplicity (a VMM bug can take down every VM, and secure isolation needs a bug-free VMM).",
       "distractors": [
-        "Portability, scalability, and fairness.",
-        "Equivalence, efficiency, and recursion.",
-        "Throughput, latency, and availability."
+        "Portability (run on any hardware), scalability (support many VMs per host), and fairness (each VM gets an equal share, since a VMM that favors one VM breaks isolation).",
+        "Equivalence (identical behavior), efficiency (direct execution), and recursion (a VMM can run under itself, since nested VMs are needed to test new VMMs).",
+        "Throughput (maximize total work), latency (minimize response time), and availability (VMs survive host crashes, since one host failure shouldn't stop every VM)."
       ]
     },
     {
@@ -692,9 +696,9 @@
       "answer": "When it supports direct execution: guest kernel and user code run in the CPU's unprivileged mode, and every privileged operation traps to the VMM, which emulates it on the VM's state.",
       "memory": "Example: a guest disabling interrupts traps; the VMM records it and delays interrupts to that VM until it re-enables them.",
       "distractors": [
-        "When it has at least four protection rings.",
-        "When all instructions trap to the VMM.",
-        "When the guest OS can run in privileged mode."
+        "When it has at least four protection rings: guest kernel code runs in ring 1 and user code in ring 3, so the VMM in ring 0 sees every privileged operation without any traps.",
+        "When every instruction traps to the VMM: guest kernel and user code both run under the VMM's control, which emulates each instruction on the VM's state.",
+        "When the guest OS can run in privileged mode: guest kernel code runs in the CPU's privileged mode, and the VMM steps in only when the guest touches a device."
       ]
     },
     {
@@ -702,9 +706,9 @@
       "question": "Rosenblum & Garfinkel: what 2 x86 problems do they give as examples of non-virtualizable behavior?",
       "answer": "POPF in unprivileged mode silently ignores changes to the interrupt-disable flag instead of trapping; and unprivileged code can read the code segment register and see the real (wrong) privilege level.",
       "distractors": [
-        "x86 has no page tables, and no interrupts.",
-        "x86 traps on every memory access, and has no user mode.",
-        "POPF always traps, and segment registers can't be read."
+        "POPF in unprivileged mode traps even when it doesn't change the interrupt flag, which makes guests too slow; and segment registers can't be read, so guests can't find their own privilege level.",
+        "x86 has no page tables, so the VMM can't isolate guest memory; and it has no user mode, so guest applications and the guest kernel must share the same privilege level.",
+        "x86 traps on every memory access in unprivileged mode, which makes guests too slow; and interrupts are delivered straight to unprivileged code, bypassing the VMM."
       ]
     },
     {
@@ -713,9 +717,9 @@
       "answer": "Incompatibility: every guest OS must be ported, so vendors must cooperate, legacy OSes can't run, and existing machines can't easily move into VMs.",
       "memory": "Academic projects favored it anyway, because full compatibility with high performance is a big engineering challenge.",
       "distractors": [
-        "It is always slower than binary translation.",
-        "It needs hardware support that x86 lacks.",
-        "Applications must be recompiled."
+        "Performance: hypercalls cost more than binary translation's trace cache on modern CPUs, so paravirtualized guests run noticeably slower on deeply pipelined x86 chips.",
+        "Hardware: it needs root and non-root execution modes that x86 lacked, so it couldn't run on existing machines until Intel and AMD shipped their extensions.",
+        "Applications: every program in the guest must be recompiled against the VMM's API, so legacy binaries can't run, and closed-source software is excluded."
       ]
     },
     {
@@ -724,9 +728,9 @@
       "answer": "User-mode code runs by direct execution; kernel-mode code runs through an on-the-fly binary translator that replaces problem instructions (like POPF), with translated blocks cached in a trace cache.",
       "memory": "Simpler than cross-ISA translation, because source and target instruction sets are nearly the same.",
       "distractors": [
-        "It translates all guest code, user and kernel, to a different instruction set.",
-        "It rewrites the guest OS source code before compiling it.",
-        "It emulates every instruction in an interpreter loop."
+        "All guest code, user and kernel, runs through a binary translator that converts x86 to a different internal instruction set, with every translated block cached in a trace cache.",
+        "Kernel-mode code runs by direct execution; user-mode code runs through an on-the-fly translator that replaces system calls with hypercalls, with blocks cached in a trace cache.",
+        "The guest OS source is rewritten before compilation to replace problem instructions (like POPF) with calls to the VMM, so no translation is needed while it runs."
       ]
     },
     {
@@ -734,9 +738,9 @@
       "question": "Rosenblum & Garfinkel: how expensive is VMware's binary translation, and how can it even beat plain direct execution?",
       "answer": "Overhead is negligible on most workloads once the trace cache warms up. It can eliminate frequent traps from privileged code, which are costly on deeply pipelined x86 CPUs.",
       "distractors": [
-        "It roughly doubles execution time on all workloads.",
-        "It is free because no code is ever translated.",
-        "It only beats direct execution on I/O-bound workloads."
+        "It roughly doubles execution time on all workloads, since every block of guest code is translated before it runs. It can beat direct execution only on I/O-bound workloads.",
+        "It's free, because code isn't translated once the guest has booted; blocks are discarded after startup. It beats direct execution by skipping the guest's scheduler.",
+        "Overhead is negligible once the trace cache warms up. It beats direct execution by running kernel code on a separate core, so user code doesn't wait for privileged operations."
       ]
     },
     {
@@ -744,9 +748,9 @@
       "question": "Rosenblum & Garfinkel: what x86 hardware support was announced, and how does it work?",
       "answer": "Intel Vanderpool and AMD Pacifica. Rather than making existing modes virtualizable, they add a new execution mode that lets a VMM safely use direct execution, reducing the number and cost of traps.",
       "distractors": [
-        "A fifth protection ring for the guest OS.",
-        "Hardware binary translators on the chip.",
-        "Removal of the POPF instruction."
+        "Intel Vanderpool and AMD Pacifica. They make the existing modes virtualizable by making POPF and the other problem instructions trap, so classic trap-and-emulate works unchanged.",
+        "Intel Itanium and AMD Opteron. They add a fifth protection ring for the guest OS below ring 0, so the VMM runs in ring 0 and the guest kernel runs in the new ring.",
+        "Intel Vanderpool and AMD Pacifica. They add on-chip binary translators that rewrite problem instructions automatically, so the VMM no longer needs a software trace cache."
       ]
     },
     {
@@ -755,19 +759,20 @@
       "answer": "Shadow page tables: when the guest OS sets up a mapping, the VMM detects it and creates a shadow entry pointing at the real machine page; the hardware translates using the shadow table.",
       "memory": "The VMM can also page VMs to disk, overcommitting memory.",
       "distractors": [
-        "Each guest gets direct access to the real page tables.",
-        "The VMM disables paging for all guests.",
-        "Guests share one global page table."
+        "Direct mapping: each guest gets direct access to the real page tables, and the VMM checks the mappings only when the guest switches processes, so the hardware sees guest entries.",
+        "A single global table: all guests share one page table owned by the VMM, which assigns each guest a fixed range of machine pages, so no per-guest translation is needed.",
+        "Disabled paging: the VMM turns off paging for all guests and gives each a contiguous region of machine memory, translating addresses with a base-and-bounds register."
       ]
     },
     {
       "id": "fpapers-088",
       "question": "Rosenblum & Garfinkel: what problem does VMware ESX's ballooning solve, and how does it work?",
-      "answer": "The guest OS knows better than the VMM which pages to give up. To reclaim memory, the VMM asks a balloon process in the guest to allocate more; the guest picks pages (paging out to its own virtual disk), and the balloon hands them to the VMM.",
+      "answer": "The guest knows better than the VMM which pages to give up. To reclaim memory, the VMM inflates a balloon process in the guest; the guest picks pages to free, and the balloon hands them over.",
+      "memory": "The guest may page out to its own virtual disk to satisfy the balloon.",
       "distractors": [
-        "It compresses guest memory to save space.",
-        "It merges identical pages across VMs.",
-        "It lets the guest grab more physical memory without the VMM's permission."
+        "Guests use more memory than the host has. To reclaim memory, the VMM compresses each guest's least-used pages in place; the guest isn't involved, and pages are decompressed on access.",
+        "Identical pages waste memory across VMs. To reclaim memory, a balloon process in each guest scans for duplicate pages and hands one copy to the VMM, which shares it copy-on-write.",
+        "The VMM knows better than the guest which pages to give up. To reclaim memory, the VMM pages guest memory out to its own swap file directly, and the balloon process restores it later."
       ]
     },
     {
@@ -776,30 +781,30 @@
       "answer": "The VMM finds physical pages with identical contents across VMs, points their shadow page tables at one copy, frees the duplicates, and copies on write if they diverge.",
       "memory": "Example: 30 VMs running Windows 2000 with just one copy of the Windows kernel in memory.",
       "distractors": [
-        "Sharing pages only between processes of one guest.",
-        "Moving pages between VMs based on how often they're used.",
-        "Encrypting pages so VMs can't read each other's memory."
+        "The VMM shares pages only between processes of one guest, finding identical libraries by name, and maps them read-only into each process so they can't diverge.",
+        "The VMM moves pages between VMs based on how often they're used, giving hot pages to the busiest VM and reclaiming cold pages from idle VMs to rebalance memory.",
+        "The guests agree on which pages to share through a hypercall, and the VMM maps each shared page into every guest that asked for it, writable by all of them."
       ]
     },
     {
       "id": "fpapers-090",
       "question": "Rosenblum & Garfinkel: why are I/O devices harder to virtualize today than on IBM mainframes?",
-      "answer": "Mainframes used channel processors, so the VMM could safely let VMs talk to devices directly. x86 has a huge variety of devices with different interfaces, some (graphics, network) with very high performance needs.",
+      "answer": "Mainframes used channel processors, so VMs could safely talk to devices directly. x86 has a huge variety of devices, some (graphics, network) with very high performance needs.",
       "distractors": [
-        "Mainframes had no I/O devices.",
-        "x86 devices can't use interrupts.",
-        "Modern devices are all identical, so there's nothing to emulate."
+        "Mainframes had no I/O devices of their own, so VMMs had no devices to virtualize. x86 machines have many devices, each requiring the VMM to run a full driver in its own kernel.",
+        "Mainframe devices used interrupts, which the VMM could intercept. x86 devices can't use interrupts at all, so every device must be polled by the VMM on each guest access.",
+        "Mainframes used one standard device per type, so the VMM emulated it once. x86 devices are all identical, but too fast for the VMM's emulation to keep up with them."
       ]
     },
     {
       "id": "fpapers-091",
       "question": "Rosenblum & Garfinkel: what are the advantages and the problems of VMware Workstation's hosted architecture?",
-      "answer": "Advantages: installs like an application, supports any device the host OS has a driver for, and reuses host scheduling and resource management. Problems: every I/O goes through the host OS's layers (too slow for servers), and the host OS can't give VMs performance isolation.",
+      "answer": "Pros: installs like an app, supports any device the host has a driver for, and reuses host scheduling. Cons: all I/O goes through the host OS's layers (slow), and no performance isolation.",
       "memory": "Virtual disk reads/writes become reads/writes of a file in the host's file system.",
       "distractors": [
-        "Advantage: lowest I/O overhead. Problem: it supports only a few devices.",
-        "Advantage: no host OS needed. Problem: hard to install.",
-        "Advantage: strong performance isolation. Problem: can't run Windows guests."
+        "Advantages: lowest I/O overhead (devices go straight to VMs) and strong performance isolation between VMs. Problems: it supports only a few certified devices, and it's hard to install on a desktop machine.",
+        "Advantages: installs like an application and reuses host scheduling. Problems: it supports only devices with native VMware drivers, and every VM must run the same guest OS as the host to share its drivers.",
+        "Advantages: strong performance isolation, since the host OS schedules VMs like any process, and fast I/O through the host's drivers. Problems: it can't run Windows guests, and it needs a dedicated server."
       ]
     },
     {
@@ -808,9 +813,9 @@
       "answer": "It runs directly on the hardware with its own scheduling and resource management, using Linux-derived drivers for a limited set of certified server network and storage devices, which gives much lower I/O overhead.",
       "memory": "VMware also exports special paravirtualized virtual devices that need a special guest driver.",
       "distractors": [
-        "It runs on top of Windows and uses Windows drivers.",
-        "It emulates every device in software, including graphics.",
-        "It gives each VM exclusive ownership of all devices."
+        "It runs on top of a Windows host with its own scheduler, using Windows drivers for every device the host supports, which gives broader device support but higher overhead than Workstation.",
+        "It runs directly on the hardware and emulates every device in software, including graphics, so it needs no drivers at all; this gives the best compatibility, at higher I/O overhead.",
+        "It runs directly on the hardware and gives each VM exclusive ownership of its own devices, using the guests' native drivers, which gives the lowest overhead but no device sharing."
       ]
     },
     {
@@ -818,9 +823,9 @@
       "question": "Rosenblum & Garfinkel: what hardware I/O support do they predict will cut I/O virtualization overhead?",
       "answer": "Channel-like devices (USB, SCSI) that support multiple virtual interfaces so VMs can use them directly, DMA address remapping for isolation, and routing device interrupts to the right VM.",
       "distractors": [
-        "Removing DMA from all devices.",
-        "Larger device buffers in the VMM.",
-        "Running all drivers inside the VMM."
+        "Removing DMA from all devices so the VMM handles every transfer, larger device buffers inside the VMM to batch requests, and running every device driver inside the VMM itself.",
+        "Channel-like devices that support multiple virtual interfaces, but no DMA remapping (the VMM copies every buffer), and interrupts delivered only to the VMM, which forwards them.",
+        "Faster CPUs to emulate devices in software, shared device memory mapped into every VM, and a single global interrupt that the VMM broadcasts to all VMs on each event."
       ]
     },
     {
@@ -829,9 +834,9 @@
       "answer": "To make distributed computation easy: building communicating programs had been a job for a few communication experts, and RPC should be almost as easy as a local procedure call.",
       "memory": "Secondary aims: efficiency (within about 5× of network transmission time), powerful but simple semantics, and secure communication.",
       "distractors": [
-        "To replace Ethernet with a faster network.",
-        "To provide a shared address space across machines.",
-        "To make bulk file transfer as fast as possible."
+        "To make bulk data transfer as fast as possible: file servers were the main bottleneck, and RPC should move large files between machines at close to the network's raw bandwidth.",
+        "To provide a shared address space across machines: message passing was too hard for programmers, and RPC should let processes read each other's memory as if it were local.",
+        "To replace Ethernet with a faster network: communication was a job for hardware experts, and RPC should define a new link protocol optimized for short request/response packets."
       ]
     },
     {
@@ -839,9 +844,9 @@
       "question": "Birrell & Nelson's RPC paper: why did they choose procedure calls (not message passing or remote fork) as the paradigm?",
       "answer": "Procedure calls were the main control and data transfer mechanism in their language, Mesa; they believed the alternatives wouldn't change the core design problems much.",
       "distractors": [
-        "Message passing can't be made reliable.",
-        "Remote fork was faster in their measurements.",
-        "Procedure calls need no binding."
+        "Message passing couldn't be made reliable on Ethernet, and remote fork was too slow in their measurements; they believed procedure calls alone avoided both core problems.",
+        "Remote fork was faster in their measurements, but procedure calls were easier to bind; they believed message passing would make the core design problems much harder.",
+        "Procedure calls need no binding or naming, unlike messages; they believed the alternatives would require a shared address space, which their hardware couldn't support."
       ]
     },
     {
@@ -850,9 +855,9 @@
       "answer": "Integrating remote addresses into the language (and maybe the hardware) seemed disruptive, and acceptable efficiency was doubtful; they judged its cost would exceed its benefits on their hardware.",
       "memory": "Consequence: RPC arguments can't rely on shared addresses (Lupine checks this).",
       "distractors": [
-        "Their language had no pointers.",
-        "Shared memory was impossible to build on Ethernet.",
-        "They did build it, as part of Grapevine."
+        "Their language, Mesa, had no pointers, so a shared address space would have no pointers to share; they judged it unnecessary, since arguments could carry all the data by value.",
+        "Shared memory couldn't be built on Ethernet, since packets can't carry memory addresses; they judged it infeasible without new network hardware for remote memory access.",
+        "They did build it, as part of Grapevine, but found it too slow; they judged its cost exceeded its benefits after measuring it on the Dorado and moved to procedure calls instead."
       ]
     },
     {
@@ -861,9 +866,9 @@
       "answer": "Make RPC semantics as close as possible to local procedure call semantics.",
       "memory": "So there is no timeout on a remote call (local calls have none); languages already have ways to abort a process.",
       "distractors": [
-        "Optimize for bulk data transfer.",
-        "Make every failure visible with a precise cause.",
-        "Use the most general transport protocol available."
+        "Optimize every RPC for bulk data transfer, even at some cost to latency.",
+        "Make every failure visible to the caller with its precise cause and location.",
+        "Use the most general transport protocol available, with full connections."
       ]
     },
     {
@@ -872,9 +877,9 @@
       "answer": "The user, the user-stub, RPCRuntime (on both machines), the server-stub, and the server.",
       "memory": "The user makes a normal local call into the user-stub; the server-stub makes a normal local call into the server.",
       "distractors": [
-        "The client, the registry, the portmapper, the daemon, and the server.",
-        "The caller, the kernel, the NIC, the router, and the callee.",
-        "The user, Grapevine, Lupine, Mesa, and the server."
+        "The client, the registry, the portmapper (on both machines), the daemon, and the server.",
+        "The user, Grapevine, Lupine (on both machines), Mesa, and the server-stub.",
+        "The caller, the kernel, the NIC (on both machines), the router, and the callee."
       ]
     },
     {
@@ -882,30 +887,30 @@
       "question": "Birrell & Nelson's RPC paper: what are the 2 parts of an interface name used for binding?",
       "answer": "A type (which abstract interface, e.g., \"mail server\") and an instance (which particular implementor of it).",
       "distractors": [
-        "A host name and a port number.",
-        "A program number and a version number.",
-        "A procedure ID and a process ID."
+        "A host name (which machine runs the server) and a port number (which process on it handles calls).",
+        "A program number (which interface, e.g., \"mail server\") and a version number (which revision of it).",
+        "A procedure ID (which call in the interface) and a process ID (which server process will execute it)."
       ]
     },
     {
       "id": "fpapers-103",
       "question": "Birrell & Nelson's RPC paper: what does the Grapevine distributed database store for RPC binding?",
-      "answer": "For each instance, a Grapevine individual whose connect-site is the network address of the machine that last exported it; for each type, a Grapevine group whose members are its exported instances.",
+      "answer": "Each instance is a Grapevine individual whose connect-site is the address of the machine that last exported it; each type is a group whose members are its instances.",
       "memory": "Grapevine was chosen because it is widely and reliably available (at least three copies of each entry).",
       "distractors": [
-        "Each server's dispatcher procedure and unique identifier.",
-        "The full source code of every exported interface.",
-        "Each client's open connections and sequence numbers."
+        "For each server, its dispatcher procedure and permanently unique identifier, plus a table index; for each client, the list of interfaces it has imported so far.",
+        "For each interface, its full Mesa source and the Lupine-generated stubs, so a client can fetch and compile the stubs it needs when it imports the interface.",
+        "For each client, its open connections and the sequence number of its last call, so a restarted server can resume each conversation where it left off."
       ]
     },
     {
       "id": "fpapers-104",
       "question": "Birrell & Nelson's RPC paper: what happens when a server exports an interface?",
-      "answer": "ExportInterface makes sure Grapevine lists the instance under its type with this machine's address, then records the export in a local table: interface name, the server-stub's dispatcher, and a permanently unique 32-bit identifier.",
+      "answer": "ExportInterface makes sure Grapevine lists the instance under its type with this machine's address, then records the export locally: name, dispatcher, and a unique 32-bit ID.",
       "distractors": [
-        "The server broadcasts its interface to every machine on the network.",
-        "The server contacts every client that might import it.",
-        "Lupine recompiles the server with the client's address."
+        "ExportInterface broadcasts the interface name and this machine's address to every machine on the network; each one records it in a local table, so later imports need no lookup.",
+        "ExportInterface contacts every client that might import the interface and gives each one a dispatcher pointer and identifier, so calls skip Grapevine and the server's table.",
+        "ExportInterface asks Lupine to recompile the server-stub with each known client's address, then records the interface name in Grapevine under the server's own machine name."
       ]
     },
     {
@@ -914,9 +919,9 @@
       "answer": "ImportInterface asks Grapevine for the instance's network address, then calls the RPCRuntime on that machine, which returns the export's unique identifier and table index; the user-stub remembers these for later calls.",
       "memory": "If only a type is given, the runtime tries the instances in turn and tends to bind to the closest running one.",
       "distractors": [
-        "It registers itself in the server's table of clients.",
-        "It broadcasts a request and takes the first reply.",
-        "It downloads the server's code and runs it locally."
+        "ImportInterface broadcasts a request for the interface type and takes the first server that replies; the server then registers the client in its table of importers, so it can track every caller.",
+        "ImportInterface asks Grapevine for the instance's network address, then downloads the server's code and runs it locally, so later calls need no network traffic at all.",
+        "ImportInterface asks Grapevine for the instance's address and registers the client there, so the server can look up its importers when it needs to notify them of a restart."
       ]
     },
     {
@@ -924,9 +929,9 @@
       "question": "Birrell & Nelson's RPC paper: why does importing an interface change nothing on the exporting machine?",
       "answer": "So a server with hundreds of clients keeps no per-importer state, and doesn't have to deal with importers that later crash.",
       "distractors": [
-        "Because the exporter is never contacted during import.",
-        "Because Grapevine stores all client state instead.",
-        "Because imports are only allowed on the same machine."
+        "Because the exporter isn't contacted during import, so it has no chance to record the importer, though it would like to.",
+        "Because Grapevine stores each importer's state instead, so the server can look up its clients whenever it needs to reach them.",
+        "Because imports are only allowed between processes on the same machine, which share the exporter's tables without copying."
       ]
     },
     {
@@ -934,9 +939,9 @@
       "question": "Birrell & Nelson's RPC paper: a server crashes and restarts. What happens to existing bindings, and why?",
       "answer": "They're implicitly broken: each call carries the export's unique identifier, which no longer matches after restart, so the caller learns of the crash.",
       "distractors": [
-        "They keep working transparently.",
-        "Grapevine automatically rebinds every client to a new server.",
-        "Clients hang forever waiting for a reply."
+        "They keep working transparently: each call carries the interface name, which still matches after restart, so the caller doesn't learn of the crash.",
+        "Grapevine rebinds every client to a new server automatically: the restarted server re-exports, and Grapevine pushes its new address to each importer.",
+        "Clients hang until the user aborts: calls carry no identifier, so the restarted server accepts them, but its replies don't match any pending call."
       ]
     },
     {
@@ -944,9 +949,9 @@
       "question": "Birrell & Nelson's RPC paper: how does binding provide access control and security?",
       "answer": "Only explicitly exported procedures can be called, and Grapevine's access controls restrict who may export a given interface name, so a random user can't pose as, say, a mail server.",
       "distractors": [
-        "Every call is checked against a list of allowed client IP addresses.",
-        "Clients receive the server's internal dispatcher pointer.",
-        "There is no access control in the binding mechanism."
+        "Every call is checked against a list of allowed client network addresses kept by Grapevine, so only registered machines can reach a server's procedures.",
+        "Clients receive the server's internal dispatcher pointer at import, which can't be guessed, so only clients who imported properly can make calls.",
+        "Every packet is encrypted with a key from Grapevine, so a random user can't read calls; but anyone can export any interface name they like."
       ]
     },
     {
@@ -954,9 +959,9 @@
       "question": "Birrell & Nelson's RPC paper: why did they design a special transport protocol instead of using an existing byte-stream protocol?",
       "answer": "RPC is short request/response exchanges: they wanted minimal call latency and minimal server load (little state, no expensive connection setup/teardown). Experiments suggested a possible 10× gain.",
       "distractors": [
-        "Byte streams couldn't run on Ethernet.",
-        "They needed multicast, which byte streams lack.",
-        "Byte-stream protocols were too slow for bulk data."
+        "RPC needed multicast and broadcast to reach many servers at once, which byte streams lack, and experiments suggested a 10× gain in throughput for bulk transfers over the local network.",
+        "Byte-stream protocols couldn't run on their Ethernet, since they assumed long-haul links; and RPC calls were too large to fit in the stream's small packets, which needed fragmentation.",
+        "RPC is mostly bulk transfer: they wanted maximal throughput with large windows and long-lived connections. Experiments suggested byte streams were 10× too slow for big files."
       ]
     },
     {
@@ -965,9 +970,9 @@
       "answer": "If the call returns, the server procedure ran exactly once. If an exception is reported, it ran once or not at all, and the caller isn't told which (or whether the server or network failed).",
       "memory": "No upper bound on waiting while the server's RPCRuntime still responds: a deadlocked server isn't detected, just like a local call.",
       "distractors": [
-        "Exactly-once in all cases, including failures.",
-        "At-least-once: every call may run several times.",
-        "Best-effort: calls may be silently dropped."
+        "Exactly once in all cases: if the call returns, the server ran it once; if an exception is reported, the runtime retried until the server ran it once, so failures stay invisible.",
+        "At least once: if the call returns, the server ran it one or more times; if an exception is reported, it may have run several times, and the caller must make it idempotent.",
+        "If the call returns, the server ran it exactly once. If an exception is reported, it did not run at all, and the caller is told whether the server or the network failed."
       ]
     },
     {
@@ -976,9 +981,9 @@
       "answer": "The result packet acknowledges the call packet, and the caller's next call packet acknowledges the previous result. With quick, frequent calls, exactly 2 packets per call.",
       "memory": "Longer calls or gaps may add up to 2 more: a retransmission and an explicit acknowledgment.",
       "distractors": [
-        "Every packet gets its own explicit acknowledgment, so 4 per call.",
-        "It uses a three-way handshake before each call.",
-        "It sends no acknowledgments at all."
+        "Every packet gets its own explicit acknowledgment, so the call and result are each acknowledged separately. With quick, frequent calls, exactly 4 packets per call.",
+        "A three-way handshake sets up each call before its packet is sent, and the result is acknowledged explicitly. With quick, frequent calls, 5 packets per call.",
+        "No acknowledgments or retransmission at all: a lost call or result packet makes the call fail with an exception. With quick, frequent calls, 2 packets per call."
       ]
     },
     {
@@ -987,29 +992,29 @@
       "answer": "The calling machine's ID + the calling process (together an \"activity\") + a sequence number. It lets the caller match a result to its current call, and lets the callee discard duplicate call packets.",
       "memory": "Each activity has at most one outstanding call; sequence numbers need only be monotonic.",
       "distractors": [
-        "A random number used only for encryption.",
-        "The server's unique export ID, used to route the call.",
-        "A timestamp used to time out slow calls."
+        "A random number chosen by the caller, used only to encrypt the call. It lets the callee check that the packet came from an authorized client and decrypt its arguments.",
+        "The server's unique export identifier plus a table index. It lets the callee route the call to the right dispatcher and detects a server that restarted.",
+        "The calling machine's ID + a timestamp. It lets the caller time out slow calls and lets the callee order calls from different machines by when they were sent."
       ]
     },
     {
       "id": "fpapers-113",
       "question": "Birrell & Nelson's RPC paper: how much connection state does the RPC protocol keep?",
-      "answer": "No setup handshake (a call from an unknown activity creates the connection implicitly) and no teardown. When idle, the server keeps only the activity's last sequence number and may discard even that after a while; the caller needs only a counter.",
+      "answer": "No setup handshake (an unknown activity's call creates the connection) and no teardown. When idle, the server keeps only the last sequence number and may drop that; the caller keeps a counter.",
       "distractors": [
-        "A full TCP-style connection per client, kept open until closed.",
-        "One connection per call, opened and closed each time.",
-        "A periodic \"ping\" exchange to keep each idle connection alive."
+        "A full connection per client: a setup handshake before the first call and an explicit teardown when the client is done. While idle, the server keeps the connection open with buffers reserved.",
+        "One connection per call: each call opens a connection with a handshake and closes it after the result is acknowledged, so neither side keeps any state between calls at all.",
+        "No setup handshake, but a periodic \"ping\" exchange keeps each idle connection alive; the server keeps every activity's full state until the caller explicitly closes it."
       ]
     },
     {
       "id": "fpapers-114",
       "question": "Birrell & Nelson's RPC paper: while a long call is running, how does the caller detect a crashed server?",
-      "answer": "It periodically sends probe packets that the callee must acknowledge, at gradually growing intervals (about every 5 minutes after 10 minutes). Probes detect communication failures and crashes, not a deadlocked server.",
+      "answer": "It sends probe packets the callee must acknowledge, at growing intervals (about every 5 minutes after 10). Probes catch crashes and network failures, not a deadlocked server.",
       "distractors": [
-        "It times out after a fixed 30 seconds.",
-        "The server sends heartbeats to every client.",
-        "It never detects crashes until the user aborts."
+        "It times out after a fixed 30 seconds and raises call-failed, since a long call can't be told apart from a crash. Timeouts detect both crashes and deadlocked servers.",
+        "The server sends heartbeats to every client with a call in progress, every 5 minutes after 10 minutes. Heartbeats detect crashes and deadlocks, but not network failures.",
+        "It sends probe packets to the server's Grapevine entry, which reports whether the server re-exported. Probes detect crashes and deadlocked servers, but not network failures."
       ]
     },
     {
@@ -1018,9 +1023,9 @@
       "answer": "In multiple packets, each but the last requesting an explicit acknowledgment, so caller and callee alternate data and ack packets, needing only one packet buffer at each end.",
       "memory": "Up to 2× the packets of a good bulk-transfer protocol, an accepted cost.",
       "distractors": [
-        "In one large packet that the network fragments.",
-        "Over a separate byte-stream connection.",
-        "They're not allowed; arguments must fit in one packet."
+        "In one large packet that the network fragments and reassembles, with a single acknowledgment for the whole packet, needing a buffer as big as the arguments at each end.",
+        "Over a separate byte-stream connection opened just for the large arguments, so the RPC protocol stays simple and both ends use the stream's own buffers.",
+        "In multiple packets sent back to back without acknowledgments, then one acknowledgment at the end, needing buffers for every packet at both ends."
       ]
     },
     {
@@ -1029,9 +1034,9 @@
       "answer": "Each machine keeps a pool of idle server processes, and packets carry source and destination process IDs so the interrupt handler can hand an incoming packet directly to the waiting process.",
       "memory": "Result: no process creation and typically only 4 process swaps per simple call.",
       "distractors": [
-        "They fork a new process for every incoming call.",
-        "They handle all calls in a single process with busy-waiting.",
-        "They run calls inside the interrupt handler."
+        "Each call forks a new server process, and packets carry the server's port number, so the kernel can create and start the process as soon as the packet arrives at the machine.",
+        "Each machine handles all calls in one server process that busy-waits on the network, so no process switch is needed, and calls are serviced one at a time in order.",
+        "Each call runs inside the network interrupt handler itself, so no process is created or switched, and the handler sends the result before returning from the interrupt."
       ]
     },
     {
@@ -1040,30 +1045,30 @@
       "answer": "They bypass the normal software protocol layers, treating RPC packets as a special case in the network driver.",
       "memory": "Skipped options, which might give another 2×: special packet formats, network microcode, busy-waiting.",
       "distractors": [
-        "They compress every packet.",
-        "They send all packets by broadcast.",
-        "They cache results on the client."
+        "They compress every RPC packet, since local network bandwidth is the bottleneck for most small calls.",
+        "They send every RPC packet by broadcast, since every machine on the same network receives it anyway.",
+        "They cache each call's result on the client, so a repeated call with the same arguments skips the network."
       ]
     },
     {
       "id": "fpapers-120",
       "question": "Birrell & Nelson's RPC paper: how are exceptions handled across a remote call?",
-      "answer": "The server can send an exception packet in place of a result, raising the exception in the calling process (catch phrases can resume or unwind, as in Mesa). The runtime can also raise a call-failed exception for communication trouble.",
+      "answer": "The server can send an exception packet instead of a result, raising the exception in the caller (which can resume or unwind, as in Mesa); the runtime adds a call-failed exception.",
       "memory": "Only exceptions declared in the exported interface may cross the network.",
       "distractors": [
-        "Exceptions can't cross machines; they're logged on the server.",
-        "Any server exception kills the calling process.",
-        "Exceptions are converted to integer error codes."
+        "Exceptions can't cross machines: the server logs each exception and returns a default result instead. The runtime raises call-failed only when the server is unreachable.",
+        "Any exception raised by the server kills the calling process, since Mesa can't resume across machines. The runtime also kills the caller for communication trouble.",
+        "Exceptions are converted to integer error codes returned in the result packet, which the user-stub must check; the runtime returns a special code for communication trouble."
       ]
     },
     {
       "id": "fpapers-121",
       "question": "What are the main limitations of Birrell & Nelson's RPC paper?",
-      "answer": "Few real deployments yet (early experience); the protocol favors short calls on a local network over bulk transfer and long-haul links; no multicast/broadcast; security details deferred to a later paper; no shared address space.",
+      "answer": "Little real deployment yet; the protocol favors short local calls over bulk transfer and long-haul links; no multicast; security deferred to a later paper; no shared address space.",
       "distractors": [
-        "No implementation: it's a paper design only.",
-        "It assumes a shared address space across machines.",
-        "It only works for calls on the same machine."
+        "No implementation (a paper design only); the protocol favors bulk transfer over long-haul links rather than short local calls; and it assumes a shared address space across machines.",
+        "It works only for calls between processes on the same machine; the protocol uses broadcast for every call; and security is handled by encrypting every packet with a single key.",
+        "Wide deployment but no measurements; the protocol favors long-haul links over local networks; multicast is required for binding; and exceptions can't cross machine boundaries."
       ]
     },
     {
@@ -1071,19 +1076,19 @@
       "question": "Nelson, Welch & Ousterhout (1988), \"Caching in the Sprite Network File System\": what is the paper's headline result?",
       "answer": "Large main-memory caches on clients and servers let diskless workstations run within 0–12% of workstations with local disks, while client caching cut server load by about 50% and network traffic by about 90%.",
       "distractors": [
-        "Write-through caching made diskless clients 10× faster than local disks.",
-        "Client caching doubled server load but halved network traffic.",
-        "Caching on client disks beat main-memory caches by 2×."
+        "Write-through caching on clients made diskless workstations up to 10× faster than workstations with local disks, while server load doubled because every write reached the server.",
+        "Large caches on client disks let diskless workstations run within 0–12% of local-disk machines, while client caching cut network traffic by 50% but doubled server load.",
+        "Large main-memory caches let diskless workstations run within 0–12% of workstations with local disks, but client caching raised server load by 50% because of consistency traffic."
       ]
     },
     {
       "id": "fpapers-123",
       "question": "Sprite caching paper (Nelson et al.): what 2 features of Sprite's caching do the authors call unusual?",
-      "answer": "It guarantees a fully consistent view of file data even when several workstations share a file at once, and the cache sizes vary dynamically, trading memory with the virtual memory system.",
+      "answer": "A fully consistent view of file data even under concurrent sharing, and cache sizes that vary dynamically, trading memory with the virtual memory system.",
       "distractors": [
-        "It caches only on servers, and only directories.",
-        "It uses write-through caching and fixed 64 KB blocks.",
-        "It never contacts the server on open, and caches file names on clients."
+        "It caches only on servers, not on clients, so consistency is automatic; and the cache size is fixed at boot time, so it doesn't compete with virtual memory.",
+        "It uses write-through caching, so data reaches the server at once; and it caches whole files in fixed 64 KB blocks to cut the number of server requests.",
+        "It skips the server on open, so clients can cache file names; and it keeps a second cache on each client's local disk as well as in main memory."
       ]
     },
     {
@@ -1092,20 +1097,20 @@
       "answer": "A trace-driven analysis of 4.2 BSD UNIX time-sharing systems (the \"BSD study\"): even small caches help, and large caches (4–16 MB) cut disk traffic by up to 90%.",
       "memory": "Also motivating: Lazowska et al. found the server CPU is the main scalability bottleneck.",
       "distractors": [
-        "Traces from Sun's NFS servers, showing caches don't help.",
-        "Traces from the Andrew file system, showing 1 MB caches are enough.",
-        "Simulations of SPUR multiprocessors only."
+        "Traces from Sun's NFS servers (the \"NFS study\"): client caches barely help, since most data is read once, so caches beyond 1 MB cut disk traffic by under 10%.",
+        "Traces from the Andrew file system (the \"Andrew study\"): 1 MB caches are enough, and larger caches (4–16 MB) give no further cut in disk traffic.",
+        "Simulations of SPUR multiprocessors (the \"SPUR study\"): only large caches help, and small caches (under 4 MB) increase disk traffic due to thrashing."
       ]
     },
     {
       "id": "fpapers-125",
       "question": "Sprite caching paper (Nelson et al.): why cache on the client's main memory rather than its local disk?",
-      "answer": "It lets workstations be diskless (cheaper, quieter), memory is faster than disk, client memories were big enough for high hit rates (1 MB gave over 80% read hits), and one mechanism serves both clients and servers.",
+      "answer": "Workstations can be diskless (cheaper, quieter), memory is faster than disk, 1 MB already gave over 80% read hits, and one mechanism serves both clients and servers.",
       "memory": "Andrew and Cedar cached on client disks.",
       "distractors": [
-        "Client disks were too small to hold any cache.",
-        "Main memory survives crashes, unlike disk.",
-        "Disk caches can't be kept consistent."
+        "Client disks were too small to hold a useful cache, main memory survives crashes unlike disk, and disk caches can't be kept consistent with the server's copy of the file.",
+        "It lets clients cache whole files instead of blocks, memory is cheaper per byte than disk, and main-memory caches need no write-back to the server at all.",
+        "It avoids the need for a server cache, memory is persistent across reboots, and client memories were too small for disk caching to pay off (under 20% hits)."
       ]
     },
     {
@@ -1114,9 +1119,9 @@
       "answer": "Fixed 4 KB blocks, addressed virtually by the server's unique file identifier + block number within the file (not by disk address).",
       "memory": "So clients can create new blocks without asking the server where they'll live on disk. Servers also cache file maps, addressed physically.",
       "distractors": [
-        "Variable-size blocks addressed by physical disk address.",
-        "1 KB blocks addressed by inode number only.",
-        "Whole files, addressed by path name."
+        "Variable-size blocks matching each file's extents, addressed physically by the disk address where the block lives on the server.",
+        "Fixed 1 KB blocks, addressed by the client's local inode number + block offset, so each client numbers blocks independently.",
+        "Whole files rather than blocks, addressed by full path name, so a cached file can be found without contacting the server."
       ]
     },
     {
@@ -1124,20 +1129,20 @@
       "question": "Sprite caching paper (Nelson et al.): why not write-through caching?",
       "answer": "Every write would wait for the disk, and since about one-third of file accesses are writes, write-through can't cut disk or server traffic by more than two-thirds.",
       "distractors": [
-        "Write-through loses data on a crash.",
-        "Write-through can't be used with main-memory caches.",
-        "Writes are so rare that write-through gives no benefit."
+        "Write-through loses data on a crash, since writes wait in the client's memory, and since about one-third of accesses are writes, too much data would be at risk.",
+        "Write-through can't be used with main-memory caches, since memory can't be written through to disk, so Sprite would need a disk cache on every client.",
+        "Writes are so rare (under 5% of accesses) that write-through gives no benefit over write-back, so the simpler write-back policy was chosen instead."
       ]
     },
     {
       "id": "fpapers-128",
       "question": "Sprite caching paper (Nelson et al.): what is Sprite's write-back policy, and what does it mean for where new data is?",
-      "answer": "Every 30 s, write back dirty blocks that haven't been modified in the last 30 s. A client's block reaches the server's cache in 30–60 s and the server's disk 30–60 s after that.",
+      "answer": "Every 30 s, write back dirty blocks unmodified for 30 s. A block reaches the server's cache in 30–60 s, and the server's disk 30–60 s after that.",
       "memory": "Justified by the BSD study: 20–30% of new data is deleted within 30 s, 50% within 5 minutes.",
       "distractors": [
-        "Write every block to the server immediately.",
-        "Write blocks back only when the file is closed.",
-        "Write back once an hour to save bandwidth."
+        "Every write goes to the server immediately (write-through). A client's block reaches the server's cache at once and the server's disk within 30 s.",
+        "Write back dirty blocks when the file is closed (write-on-close). A client's block reaches the server's cache on close and its disk 30–60 s later.",
+        "Every hour, write back all dirty blocks to save bandwidth. A client's block reaches the server's cache within an hour and its disk soon after that."
       ]
     },
     {
@@ -1145,9 +1150,9 @@
       "question": "Sprite caching paper (Nelson et al.): why not write data back when a file is closed (as Andrew and NFS do)?",
       "answer": "In the BSD study, 75% of files were open less than 0.5 s and 90% less than 10 s, so write-on-close barely reduces traffic, and the closing process must wait for the write.",
       "distractors": [
-        "Files are open for hours, so close happens too rarely.",
-        "Close can't be intercepted by the kernel.",
-        "Write-on-close breaks UNIX semantics."
+        "In the BSD study, files were open for hours at a time, so close happened too rarely: dirty data would sit on clients for hours and be lost in a crash.",
+        "Close can't be intercepted by the Sprite kernel, since it's handled by a user-level library, so the server can't learn when a file is closed.",
+        "Write-on-close makes the server's disk the bottleneck: every close forces a synchronous server disk write, which the BSD study showed was the main cost."
       ]
     },
     {
@@ -1156,9 +1161,9 @@
       "answer": "Whenever a process reads a file, it gets the most recently written data, no matter where or when it was written: the same semantics as one time-sharing machine, even with concurrent write sharing.",
       "memory": "NFS and Andrew guarantee this only for sequential write sharing.",
       "distractors": [
-        "Reads may be up to 30 s stale.",
-        "Consistency only after both processes call sync.",
-        "Consistency only for files that are never shared."
+        "Reads may return data up to 30 s stale, matching the write-back delay: the same semantics as NFS, except that concurrent write sharing disables caching to bound the staleness.",
+        "A process sees the most recently written data only after both the writer and the reader call sync: the same semantics as weak consistency, chosen to keep server traffic low.",
+        "Consistency is guaranteed only for files that aren't shared: shared files may show stale data, since the server can't detect sharing without seeing every read and write."
       ]
     },
     {
@@ -1166,9 +1171,9 @@
       "question": "Sprite caching paper (Nelson et al.): does Sprite's consistency make concurrent applications correct?",
       "answer": "No. It guarantees each read sees the latest data, but applications that care about the order of reads and writes must still synchronize (e.g., with file locks).",
       "distractors": [
-        "Yes: Sprite serializes all reads and writes in program order.",
-        "Yes: Sprite locks files automatically on open.",
-        "No: Sprite provides no consistency at all."
+        "Yes. Sprite serializes all reads and writes to a file in program order, so concurrent applications see a single consistent order without any extra locking.",
+        "Yes. Sprite locks a file automatically on open for writing, so only one process can write at a time and concurrent applications don't need their own locks.",
+        "No. Sprite gives no consistency guarantee for shared files, so applications must flush and reread files themselves to see each other's writes."
       ]
     },
     {
@@ -1176,20 +1181,20 @@
       "question": "Sprite caching paper (Nelson et al.): what must the server see for its consistency scheme to work, and what does that rule out?",
       "answer": "Every open and close of its files, so it can detect sharing. That rules out client-side name caching (opening files without contacting the server).",
       "distractors": [
-        "Every read and write; rules out client caching.",
-        "Nothing; clients coordinate directly with each other.",
-        "Only closes; rules out write-back caching."
+        "Every read and write of its files, so it can detect sharing at block level. That rules out client caching (every access must go to the server).",
+        "Only every close of its files, so it can collect dirty blocks. That rules out write-back caching (clients must write when they close).",
+        "Only its own disk writes; clients coordinate with each other directly. That rules out a stateless server (it must track clients)."
       ]
     },
     {
       "id": "fpapers-133",
       "question": "Sprite caching paper (Nelson et al.): what does the server do when an open would create concurrent write sharing?",
-      "answer": "Tells the writing client (at most one) to write back its dirty blocks, then tells every client with the file open that it is no longer cacheable, so they drop its blocks and send all accesses to the server.",
+      "answer": "Tells the current writer to write back its dirty blocks, then tells every client with the file open that it's no longer cacheable, so all accesses go to the server.",
       "memory": "Caching is disabled file by file, only during concurrent write sharing.",
       "distractors": [
-        "Refuses the new open until the writer closes.",
-        "Gives each client a token that must be passed around.",
-        "Lets each client keep caching and merges the changes on close."
+        "Refuses the new open until the current writer closes the file, so only one client at a time can have it open for writing, and every client keeps caching the file normally.",
+        "Gives each client a token for the file that must be passed around; only the token holder can cache or write the file, and the others wait for the token to arrive.",
+        "Lets each client keep caching the file and writing locally, then merges their dirty blocks on close, with the last writer's version winning wherever two writes conflict."
       ]
     },
     {
@@ -1198,19 +1203,19 @@
       "answer": "It becomes cacheable again, but for simplicity Sprite doesn't re-enable caching for opens that are already in progress, only for later ones.",
       "memory": "The P4L2 lecture simplifies this to \"caching resumes when a writer closes.\"",
       "distractors": [
-        "Never: the file stays uncacheable until the server reboots.",
-        "Immediately for every client, including those with it open.",
-        "Only after the administrator resets a flag."
+        "It stays uncacheable until the server reboots: for simplicity, Sprite doesn't re-enable caching for a file once it has been concurrently write-shared.",
+        "It becomes cacheable again immediately for every client, including opens already in progress, which are told to resume caching the file's blocks.",
+        "It becomes cacheable again only after an administrator resets the file's cacheable flag, since the server can't tell when sharing has ended."
       ]
     },
     {
       "id": "fpapers-135",
       "question": "Sprite caching paper (Nelson et al.): how does Sprite handle the 2 problems of sequential write sharing?",
-      "answer": "Stale cached blocks: the server keeps a version number per file (incremented on each open for writing), and a client whose cached version differs flushes the file. Dirty data at the last writer: the server tracks the last writer and makes it write back before another client reads.",
+      "answer": "Stale blocks: a per-file version number (bumped on each open for writing); a client whose cached version differs flushes. Dirty data: the server makes the last writer write back first.",
       "distractors": [
-        "It disables caching for every shared file.",
-        "Clients poll the server every 3 seconds for changes.",
-        "The server pushes every write to every client."
+        "Stale cached blocks: the server disables caching for every file that has been written by more than one client. Dirty data at the last writer: clients write back every dirty block as soon as the file is closed.",
+        "Stale cached blocks: clients poll the server every 3 seconds to check for changes, like NFS. Dirty data at the last writer: the server pushes each write it receives to every client that has the file cached.",
+        "Stale cached blocks: the server keeps a version number per file, incremented on each open for reading, and clients flush on mismatch. Dirty data at the last writer: the writer waits 30 s before others can read."
       ]
     },
     {
@@ -1219,9 +1224,9 @@
       "answer": "Client caching cut server traffic by over 70% with read-hit ratios above 80%; about one-fourth of the remaining server traffic was due to the consistency mechanism.",
       "memory": "Write sharing was rare in the traces.",
       "distractors": [
-        "Server traffic fell by only 10%, and consistency was free.",
-        "Server traffic fell by 99%, with no consistency cost.",
-        "Caching increased server traffic because of consistency."
+        "Client caching cut server traffic by only about 10%, with read-hit ratios near 30%; the consistency mechanism added no measurable server traffic in the simulation.",
+        "Client caching cut server traffic by over 99%, with read-hit ratios above 95%; the consistency mechanism added no measurable server traffic at all.",
+        "Client caching increased server traffic by about 25%, with read-hit ratios above 80%, because consistency traffic outweighed the savings from cached reads."
       ]
     },
     {
@@ -1230,31 +1235,31 @@
       "answer": "Each keeps its own pool and the age of each page; when one needs a page, it compares its oldest page with the other's oldest, and whichever is older is given up. The file cache grows and shrinks dynamically.",
       "memory": "Early experience suggested giving VM pages preference under memory contention.",
       "distractors": [
-        "The file cache has a fixed size, as in UNIX.",
-        "A central manager decides all replacements with one global clock.",
-        "Virtual memory always wins, and the file cache gets what's left."
+        "The file cache has a fixed size set at boot, as in UNIX, and the rest of memory goes to virtual memory; neither pool can grow at the other's expense while the system runs.",
+        "A central memory manager decides every replacement with one global clock over all pages, so file pages and VM pages compete directly in a single pool without separate ages.",
+        "Virtual memory has priority: the file cache gets only the pages VM isn't using, and it must give a page back whenever VM asks, regardless of how recently that page was used."
       ]
     },
     {
       "id": "fpapers-138",
       "question": "Sprite caching paper (Nelson et al.): what is the double-caching problem, and how does Sprite avoid it?",
-      "answer": "Backing (swap) files and executables go through the file system, so pages could sit in both the VM pool and the file cache. VM bypasses the local file cache for backing files, and a code page copied from the file cache gets an \"infinite\" age so it's evicted first.",
-      "memory": "Backing files are still cached on servers, making server memory an extended memory for clients.",
+      "answer": "Swap files and executables go through the file system, so pages could be cached twice. VM bypasses the local file cache for swap, and copied code pages get an \"infinite\" age.",
+      "memory": "Double caching = the same page in both the VM pool and the file cache. Backing files are still cached on servers, making server memory an extended memory for clients.",
       "distractors": [
-        "Two clients caching the same block; Sprite disables caching for both.",
-        "Caching on both client disk and memory; Sprite uses only memory.",
-        "Caching the same block twice in one cache; Sprite uses hashing."
+        "Two clients caching the same block of a shared file, so the block sits in two client caches at once. Sprite disables caching for both clients until one of them closes the file.",
+        "A block cached on both a client's local disk and its main memory. Sprite avoids it by caching only in main memory, with no disk cache on any client.",
+        "The same block cached twice in one file cache under two names (path and inode). Sprite avoids it by hashing each block on the server's unique file identifier."
       ]
     },
     {
       "id": "fpapers-145",
       "question": "Sprite caching paper (Nelson et al.): what unresolved problems do the authors list?",
-      "answer": "Crash recovery (servers hold lots of state in memory, so a server crash usually kills client processes, unlike stateless NFS) and disk-full conditions (a delayed write may find no disk space up to 30 s after the write call succeeded).",
+      "answer": "Crash recovery (servers hold so much state in memory that a crash usually kills client processes) and disk-full errors (a delayed write may find no space 30 s after write() succeeded).",
       "memory": "Proposed fixes: write-through server caches and client block quotas.",
       "distractors": [
-        "No support for concurrent sharing, and no support for directories.",
-        "Too much network traffic, and caches that are too small.",
-        "No UNIX compatibility, and no RPC."
+        "Concurrent sharing (files with several writers must be locked, since Sprite can't handle them) and directories (they can't be cached, so lookups are slow); both are left for future work.",
+        "Network traffic (the 30 s write-back floods the network under load) and cache size (client memories are too small for good hit rates); the authors propose disk caches to fix both.",
+        "UNIX compatibility (Sprite's semantics differ from a single time-sharing machine) and RPC performance (kernel-to-kernel calls are too slow); both are deferred to later papers."
       ]
     },
     {
@@ -1262,50 +1267,50 @@
       "question": "Sprite caching paper (Nelson et al.): what purchasing advice do the authors give?",
       "answer": "Instead of buying a local disk for a workstation, spend the money on more memory: a larger cache helps file performance and virtual memory more than a disk would.",
       "distractors": [
-        "Buy a local disk for every workstation.",
-        "Buy a faster network before anything else.",
-        "Buy more file servers instead of client memory."
+        "Buy a local disk for every workstation rather than more memory: a disk cache is larger and survives crashes, so it helps file performance more than a memory cache would.",
+        "Buy a faster network before anything else: client caching only cuts traffic by about half, so network speed limits diskless workstations more than memory size does.",
+        "Buy more file servers rather than client memory: server caches serve every client at once, so a dollar spent there helps file performance more than one on a workstation."
       ]
     },
     {
       "id": "fpapers-147",
       "question": "Protić, Tomašević & Milutinović (1996), \"Distributed Shared Memory: Concepts and Systems\": how does DSM combine the strengths of shared-memory and distributed-memory systems?",
-      "answer": "It logically implements the shared-memory model on physically distributed memory: programmers keep the easy, portable shared-memory programming model, while the system inherits the scalability and cost-effectiveness of distributed-memory machines.",
+      "answer": "It implements the shared-memory model on physically distributed memory: programmers keep the simple, portable shared-memory model, and the system gains distributed memory's scalability and low cost.",
       "distractors": [
-        "It replaces shared memory with explicit send/receive messages.",
-        "It puts all memory on one central server so every node sees it.",
-        "It removes caches so all nodes access memory uniformly."
+        "It replaces the shared-memory model with explicit send/receive messages on physically distributed memory: programmers get message passing's scalability, and the system hides the data distribution.",
+        "It places all memory on one central server that every node reaches over the network: programmers keep the shared-memory model, and the server's large memory gives cost-effectiveness.",
+        "It implements the distributed-memory model on physically shared memory: programmers use message passing, while the system gets the low latency and simple design of shared-memory machines."
       ]
     },
     {
       "id": "fpapers-148",
       "question": "Protić et al.'s DSM survey: what are the trade-offs of shared-memory multiprocessors and of distributed-memory multicomputers?",
-      "answer": "Shared memory: simple programming and cheaper parallel software, but contention, longer latencies, limited scalability, and complex memory design. Distributed memory: scalable, but programmers must use explicit message passing and manage data distribution, and process migration is hard.",
+      "answer": "Shared memory: simple programming, but contention, long latency, limited scale, and complex memory. Distributed memory: scalable, but explicit message passing, manual data placement, hard migration.",
       "memory": "Hardware problems are easier and software problems harder in distributed-memory systems.",
       "distractors": [
-        "Shared memory scales best; distributed memory is easiest to program.",
-        "Both are equally easy to program and scale equally well.",
-        "Distributed memory needs no network; shared memory needs one."
+        "Shared memory: scalable and cheap to build, but programmers must use explicit message passing. Distributed memory: simple programming and cheaper parallel software, but contention and limited scalability.",
+        "Shared memory: simple programming, scalable to thousands of processors, and a simple memory design. Distributed memory: equally easy to program, but process migration is hard and latency is higher.",
+        "Shared memory: needs a high-speed network between processors, and programmers must manage data distribution. Distributed memory: needs no network, so it's simpler to build, but it's harder to program."
       ]
     },
     {
       "id": "fpapers-149",
       "question": "Protić et al.'s DSM survey: what 3 key issues define how a DSM system accesses data while keeping it consistent?",
-      "answer": "The DSM algorithm (how the access executes), the implementation level (where it is implemented: hardware, software, or hybrid), and the memory consistency model (what \"consistent\" precisely means).",
+      "answer": "The DSM algorithm (how an access executes), the implementation level (hardware, software, or hybrid), and the memory consistency model (what \"consistent\" means).",
       "distractors": [
-        "Cache size, block size, and network speed.",
-        "Naming, binding, and failure handling.",
-        "Paging, segmentation, and swapping."
+        "The cache size (how much data each node can hold locally), the block size (how much moves per transfer), and the network speed (how fast blocks move between nodes).",
+        "Naming (how shared data is identified), binding (how a node finds the data's location), and failure handling (what happens when a node holding data crashes).",
+        "The DSM algorithm (how the access executes), the programming language (which one the system supports), and the page size (how large each shared unit is)."
       ]
     },
     {
       "id": "fpapers-150",
       "question": "Protić et al.'s DSM survey: what are the 2 basic strategies for distributing shared data, and when is each preferred?",
-      "answer": "Replication (several copies in different local memories), preferred when read sharing prevails; and migration (one copy that moves to the requester for exclusive use), preferred when sequential patterns of write sharing prevail.",
+      "answer": "Replication (several copies in different local memories), preferred when read sharing prevails; migration (one copy that moves to the requester), preferred for sequential write sharing.",
       "distractors": [
-        "Partitioning for reads and broadcasting for writes.",
-        "Caching for writes and paging for reads.",
-        "Replication for writes and migration for reads."
+        "Partitioning (each block stored on exactly one node), preferred when read sharing prevails; and broadcasting (every write sent to all nodes), preferred when write sharing prevails.",
+        "Replication (several copies in different local memories), preferred when sequential write sharing prevails; and migration (one copy that moves), preferred when read sharing prevails.",
+        "Caching (copies kept in each node's cache), preferred when writes dominate; and paging (blocks moved to disk and back), preferred when reads dominate across the nodes."
       ]
     },
     {
@@ -1314,9 +1319,9 @@
       "answer": "No replication; migration is allowed but not required. The simplest is a central server that handles all accesses (a bottleneck); the \"hot potato\" variant migrates the single copy on demand.",
       "memory": "Rarely used: it can't exploit multiple read-only copies when read sharing prevails.",
       "distractors": [
-        "Many read-only copies with one writer at a time.",
-        "Full replication with updates broadcast to every copy.",
-        "Every node holds a private copy that is never synchronized."
+        "Many read-only copies plus one writer at a time; the simplest uses invalidation on each write, and the \"hot potato\" variant broadcasts each write to every copy holder.",
+        "Full replication with every update broadcast to all copies; the simplest uses a sequencer to order writes, and the \"hot potato\" variant passes the sequencer around.",
+        "No replication and no migration; every block stays on its home node, the simplest is a central server, and the \"hot potato\" variant moves the server on demand."
       ]
     },
     {
@@ -1324,9 +1329,9 @@
       "question": "Protić et al.'s DSM survey: what do multiple reader/single writer (MRSW, read-replication) algorithms optimize, and what do they usually rely on?",
       "answer": "They reduce the cost of reads (reads run locally at many hosts, since read sharing is common); only one host at a time may write, so they are usually invalidation-based.",
       "distractors": [
-        "They optimize writes and rely on broadcasting updates.",
-        "They forbid replication and rely on migration.",
-        "They optimize synchronization and rely on hardware locks."
+        "They reduce the cost of writes (writes run locally at many hosts, since write sharing is common); many hosts may write at once, so they usually rely on broadcasting updates.",
+        "They reduce the cost of migration (blocks move without copying, since migration is common); no replication is allowed, so they usually rely on a central server.",
+        "They reduce the cost of synchronization (locks run locally, since lock sharing is common); only one host may lock at a time, so they usually rely on hardware locks."
       ]
     },
     {
@@ -1335,9 +1340,9 @@
       "answer": "Manager: the site that organizes write access to the block. Owner: the site holding the only writable copy. Copy set: all sites that hold a copy (the ones to invalidate on a write).",
       "memory": "These map onto the lecture's home node (manager) and owner.",
       "distractors": [
-        "Manager = the block's disk; owner = its creator; copy set = its backups.",
-        "Manager = the OS kernel; owner = the user; copy set = the page table.",
-        "Manager = whichever node last read it; owner = the first writer; copy set = all nodes."
+        "Manager: the site holding the only writable copy. Owner: the site that organizes write access to the block. Copy set: all sites that hold a copy (the ones to invalidate on a write).",
+        "Manager: the site that organizes write access to the block. Owner: the site that created the block. Copy set: all sites that hold a backup of the block on their disks.",
+        "Manager: the site that last read the block. Owner: the first site to write the block. Copy set: all sites in the system (each must be told about every write)."
       ]
     },
     {
@@ -1346,49 +1351,49 @@
       "answer": "Centralized: one manager handles every request, tracks owners, and invalidates copy sets (the improved version moves the copy set to the owner). Fixed distributed: each site manages a predetermined subset of blocks via a mapping function, which outperforms centralized management under high request rates.",
       "memory": "A broadcast variant has no manager at all: requesters broadcast to find the owner.",
       "distractors": [
-        "Centralized uses broadcast; fixed distributed uses a single server.",
-        "Both have exactly one manager; they differ only in block size.",
-        "Fixed distributed never invalidates copies."
+        "Centralized: one manager handles every request by broadcasting it to all sites, and each site checks its own copy set. Fixed distributed: one server holds every block, and a mapping function picks which site caches each one; it performs worse under high request rates.",
+        "Centralized: one manager per block, chosen dynamically as the block's last writer. Fixed distributed: each site manages a predetermined subset of blocks via a mapping function, which performs worse than centralized management under high request rates.",
+        "Centralized: one manager handles every request, tracks owners, and invalidates copy sets. Fixed distributed: each site manages a subset of blocks, but copies aren't invalidated, so writes become visible only after the next synchronization."
       ]
     },
     {
       "id": "fpapers-155",
       "question": "Protić et al.'s DSM survey: what is thrashing in DSM, and how does Mirage reduce it?",
-      "answer": "Thrashing: sites alternately accessing the same page make its migration the dominant activity. Mirage guarantees a site keeps a page uninterrupted for a time window Δ after getting it, tunable statically or dynamically.",
+      "answer": "Thrashing: sites alternately accessing a page make its migration the dominant activity. Mirage lets a site keep a page for a window Δ after getting it, tuned statically or dynamically.",
       "distractors": [
-        "Thrashing is cache misses on one node; Mirage enlarges the cache.",
-        "Thrashing is network packet loss; Mirage retransmits faster.",
-        "Thrashing is false sharing; Mirage shrinks pages to bytes."
+        "Thrashing: one node's cache misses dominate its run time because its working set doesn't fit. Mirage enlarges each node's cache, with the size tuned statically by an administrator.",
+        "Thrashing: network packet loss makes page transfers repeat until they get through. Mirage retransmits faster, with a retransmission timeout tuned statically or dynamically.",
+        "Thrashing: false sharing on a page makes it move between sites. Mirage shrinks the sharing unit from pages to single bytes, so unrelated data no longer shares a unit."
       ]
     },
     {
       "id": "fpapers-156",
       "question": "Protić et al.'s DSM survey: what drives the choice of DSM implementation level (hardware, software, or hybrid)?",
-      "answer": "Price/performance: hardware is fastest but costly (high-end machines); networks of commodity PCs can't afford extra hardware, so they use software; mid-range clusters of workstations suit low-cost hybrid hardware.",
+      "answer": "Price/performance: hardware is fastest but costly (high-end machines), commodity PC networks can't afford extra hardware (software), and mid-range clusters suit cheap hybrids.",
       "distractors": [
-        "Only the programming language used.",
-        "The number of users on the system.",
-        "Software is always fastest, so hardware is only used for legacy reasons."
+        "The programming language: hardware DSM suits C and Fortran, software DSM suits object-oriented languages, and hybrid suits languages with both pointers and objects.",
+        "The number of users: hardware suits single-user supercomputers, software suits time-sharing clusters, and hybrid suits mid-range systems with a few dozen users each.",
+        "Performance alone: software is fastest, since it can tailor consistency to each application, so hardware DSM is kept only on high-end machines for legacy reasons."
       ]
     },
     {
       "id": "fpapers-157",
       "question": "Protić et al.'s DSM survey: what granularity do software DSM systems usually use, and what are its pros and cons?",
-      "answer": "Large units (about a kilobyte, i.e., pages), since they build on virtual memory and page faults. Good for high locality and less directory storage, but bad for fine-grain sharing because of false sharing and thrashing.",
+      "answer": "Large units (about 1 KB, i.e., pages), since they build on virtual memory and page faults. Good for locality and directory size, bad for fine-grain sharing (false sharing, thrashing).",
       "distractors": [
-        "Single bytes, which eliminates false sharing.",
-        "Cache lines, which hardware tracks automatically.",
-        "Whole files, which avoids all coherence traffic."
+        "Single bytes, since software can track any unit size. Good for fine-grain sharing and avoids false sharing, but bad for directory storage, since every byte needs its own entry.",
+        "Cache lines (about 64 bytes), since hardware tracks them automatically. Good for fine-grain sharing, but bad for locality, since each miss brings in little data at a time.",
+        "Whole files, since they build on the file system. Good for avoiding coherence traffic altogether, but bad for latency, since every miss moves a whole file."
       ]
     },
     {
       "id": "fpapers-158",
       "question": "Protić et al.'s DSM survey: what are the trade-offs of software DSM compared with hardware DSM?",
-      "answer": "Software is more flexible and can tailor consistency to the application, but usually can't match hardware's performance. Hardware DSM tracks small units (cache lines), handles fine-grain sharing and lookups fast, but is complex to design and verify, so it appears in high-end machines.",
+      "answer": "Software is more flexible and can tailor consistency to the application, but usually can't match hardware's speed. Hardware tracks small units and handles fine-grain sharing fast, but is complex, so it's in high-end machines.",
       "distractors": [
-        "Software is faster; hardware is more flexible.",
-        "Both perform identically; only cost differs.",
-        "Hardware DSM can only use page-sized units."
+        "Software is faster, since it tailors consistency to the application, but it's less flexible. Hardware DSM is more flexible (it can change units at run time) but can't match software's speed, so it appears in low-cost clusters.",
+        "Both perform identically on the same workload; only cost differs. Hardware DSM costs more to build and verify, so it appears in high-end machines, while software runs on commodity clusters at the same speed.",
+        "Software is more flexible and tailors consistency to the application, and it usually beats hardware on performance too. Hardware DSM can track only page-sized units, so fine-grain sharing suffers from false sharing."
       ]
     },
     {
@@ -1397,50 +1402,52 @@
       "answer": "A mix of hardware and software to balance cost and complexity, e.g., Plus places and replicates pages in software but keeps word-level coherence in hardware. Prefetching appears among the software-controlled tasks, since whether it helps depends on the application.",
       "memory": "The P4L3 lecture quiz: prefetching pages is the common software task.",
       "distractors": [
-        "Address translation, because it's application-specific.",
-        "Triggering invalidations, because hardware can't detect writes.",
-        "Nothing: hybrid systems do everything in hardware."
+        "A mix of hardware and software to balance cost and complexity, e.g., Plus does page placement in hardware but word-level coherence in software. Address translation is left to software, since it depends on the application.",
+        "A mix of hardware and software to balance cost and complexity, e.g., Plus keeps everything in hardware but lets software pick page sizes. Triggering invalidations is left to software, since hardware can't detect writes.",
+        "A DSM split across two networks (a bus and a multistage network), e.g., Plus uses the bus for reads and the network for writes. No task is left to software: hybrid systems do everything in hardware, on two interconnects."
       ]
     },
     {
       "id": "fpapers-167",
       "question": "Protić et al.'s DSM survey: how do strong and relaxed memory consistency models trade off?",
-      "answer": "Stronger models are easier to program but increase memory latency and bandwidth needs; relaxed models allow reordering and overlapping for better performance but make the programmer responsible for synchronizing shared accesses.",
+      "answer": "Stronger models are easier to program but raise memory latency and bandwidth needs; relaxed models allow reordering for speed but make programmers synchronize shared accesses.",
       "distractors": [
-        "Stronger models are always faster.",
-        "Relaxed models need no synchronization from programmers.",
-        "Both cost the same; only the hardware differs."
+        "Stronger models are faster, since hardware can predict the order of accesses; relaxed models need more memory bandwidth but free programmers from synchronizing shared accesses.",
+        "Relaxed models are easier to program, since programmers needn't synchronize; stronger models allow reordering and overlapping for better performance but need careful synchronization.",
+        "Both cost the same in latency and bandwidth; stronger models need more hardware to implement, while relaxed models need more compiler support, so only the implementation differs."
       ]
     },
     {
       "id": "fpapers-168",
       "question": "Protić et al.'s DSM survey: how does processor consistency differ from sequential consistency?",
-      "answer": "Sequential: all processors see the same interleaving of everyone's reads and writes. Processor: different processors may see different orders, but each processor's writes are seen by all in the order it issued them (reads may bypass writes).",
+      "answer": "Sequential: everyone sees one interleaving of all reads and writes. Processor: processors may see different orders, but each one's writes are seen by all in issue order.",
+      "memory": "Under processor consistency, reads may bypass writes.",
       "distractors": [
-        "Processor consistency is stronger than sequential.",
-        "Processor consistency lets one processor's writes appear in any order.",
-        "They are identical."
+        "Sequential: different processors may see different orders, but each processor's writes are seen in issue order. Processor: all processors see the same interleaving of all reads and writes.",
+        "Processor consistency is stronger: all processors see one interleaving, and in addition reads can't bypass writes, so the order matches real time, as with strict consistency.",
+        "Processor: different processors may see different orders, and even one processor's writes may appear in any order to others, as long as each processor sees its own writes in order."
       ]
     },
     {
       "id": "fpapers-169",
       "question": "Protić et al.'s DSM survey: how do weak and release consistency differ?",
-      "answer": "Weak: memory need only be consistent at synchronization accesses, which are themselves sequentially consistent. Release: splits synchronization into acquire and release, so ordinary accesses between an acquire/release pair need only wait for the acquire, and a release waits for prior ordinary accesses.",
+      "answer": "Weak: memory need be consistent only at synchronization accesses, which are sequentially consistent. Release: splits sync into acquire and release; ordinary accesses wait only for the acquire.",
+      "memory": "Under release consistency, a release waits for prior ordinary accesses to complete.",
       "distractors": [
-        "Weak ignores synchronization entirely; release requires none.",
-        "Release consistency is stronger than sequential consistency.",
-        "Weak consistency splits sync into acquire and release; release does not."
+        "Weak: splits synchronization into acquire and release, so ordinary accesses wait only for the acquire. Release: memory need only be consistent at synchronization accesses, which are sequentially consistent.",
+        "Weak: memory is consistent at every access, but synchronization accesses may be reordered. Release: ordinary accesses need no synchronization at all, and a release completes without waiting.",
+        "Weak: memory need only be consistent at synchronization accesses, which are themselves sequentially consistent. Release: stronger than sequential consistency, since every access acts as both an acquire and a release."
       ]
     },
     {
       "id": "fpapers-170",
       "question": "Protić et al.'s DSM survey: what does lazy release consistency add to release consistency?",
-      "answer": "Changes aren't pushed to everyone on each release (eager); they propagate at the next relevant acquire, and only those tied to that lock's chain of synchronization, cutting data and messages.",
+      "answer": "Changes aren't pushed to everyone at each release; they propagate at the next relevant acquire, and only those on that lock's chain, cutting data and messages.",
       "memory": "Implemented by TreadMarks.",
       "distractors": [
-        "It pushes all changes to every node on every write.",
-        "It removes acquire operations entirely.",
-        "It delays changes until the program exits."
+        "Changes are pushed to every node on each write (not each release), so all copies stay up to date and later acquires need no messages, cutting acquire latency.",
+        "Acquire operations are dropped: changes propagate at the next release, to every node, so programmers only mark the ends of critical sections.",
+        "Changes are delayed until the program exits or calls a global barrier, when all of them are pushed at once, cutting the number of messages to a minimum."
       ]
     },
     {
@@ -1449,61 +1456,61 @@
       "answer": "Every shared variable or object must be associated with a synchronization variable; at an acquire, only the data guarded by that variable becomes consistent, so traffic and latency drop at the cost of more programmer annotation.",
       "memory": "First implemented by Midway.",
       "distractors": [
-        "Nothing extra from the programmer; all data syncs at every acquire.",
-        "It requires hardware support and forbids locks.",
-        "It makes every write visible immediately everywhere."
+        "No annotations from the programmer: every shared variable is consistent after any acquire, since all data is synchronized at each acquire, so traffic and latency stay the same as release consistency.",
+        "Every shared variable must be stored in hardware-supported memory, and locks are forbidden; at each barrier, all data becomes consistent, so traffic drops at the cost of flexibility.",
+        "Every write must be visible immediately everywhere, as with strict consistency; at an acquire, no extra work happens, so latency drops at the cost of much more traffic."
       ]
     },
     {
       "id": "fpapers-172",
       "question": "Protić et al.'s DSM survey: which coherence policy suits fine-grain units, and which suits coarse-grain units?",
-      "answer": "Fine-grain (word-level) systems often use update, since an update message costs about as much as an invalidation; coarse-grain (page) systems mostly use invalidation. Invalidation works best when different processors' accesses aren't highly interleaved.",
-      "memory": "Best of all: a policy that adapts to the observed reference pattern.",
+      "answer": "Fine-grain (word) systems often use update, since an update costs about as much as an invalidation; coarse-grain (page) systems mostly use invalidation.",
+      "memory": "Invalidation works best when processors' accesses aren't highly interleaved. Best of all: a policy that adapts to the observed reference pattern.",
       "distractors": [
-        "Fine-grain uses invalidation; coarse-grain uses update.",
-        "Both always use update.",
-        "Granularity has no bearing on the coherence policy."
+        "Fine-grain (word-level) systems often use invalidation, since an invalidation is cheaper than an update; coarse-grain (page) systems mostly use update. Update works best when accesses are highly interleaved.",
+        "Both granularities use update, since an update message costs about as much as an invalidation at any unit size. Update works best when different processors' accesses aren't highly interleaved.",
+        "Granularity doesn't affect the choice: both use invalidation, since updates can't be applied to partial pages. Invalidation works best when every processor accesses every page."
       ]
     },
     {
       "id": "fpapers-173",
       "question": "Protić et al.'s DSM survey: besides the algorithm, implementation level, and consistency model, what other design choices strongly affect DSM performance?",
-      "answer": "Cluster configuration, interconnection network, structure of shared data, granularity of the coherence unit, responsibility for DSM management (centralized vs distributed), and coherence policy (update vs invalidate).",
+      "answer": "Cluster configuration, interconnection network, shared-data structure, coherence-unit granularity, who manages DSM (central or distributed), and coherence policy (update or invalidate).",
       "distractors": [
-        "Only the processor clock speed.",
-        "Disk size, file system, and scheduler.",
-        "Programming language and compiler only."
+        "Only the processor clock speed, since DSM performance is bound by how fast each node can handle page faults; the network and data structures matter little by comparison.",
+        "Disk size, file system type, and the CPU scheduler on each node, since DSM pages are swapped to disk; the interconnection network and coherence policy matter little by comparison.",
+        "The programming language, the compiler, and the debugger, since they determine how shared data is laid out; the cluster and network configuration matter little by comparison."
       ]
     },
     {
       "id": "fpapers-174",
       "question": "Protić et al.'s DSM survey: what do the authors conclude and see as future directions?",
-      "answer": "DSM is a viable path to large-scale, high-performance computing with cheaper parallel software, but commercial systems are in their infancy. Directions: better algorithms, combining hardware and software DSM, integrating shared memory with message passing, new memory architectures, and multiple consistency models.",
+      "answer": "DSM is a viable path to large-scale computing with cheaper software, but commercial systems are young. Directions: better algorithms, hardware/software hybrids, adding message passing, multiple models.",
       "distractors": [
-        "DSM is obsolete and message passing has won.",
-        "DSM is fully solved; commercial systems are mature.",
-        "Only hardware DSM is worth further research."
+        "DSM is obsolete: message passing has won, since commercial DSM systems failed to scale. Directions: better message-passing libraries, faster networks, and tools to port shared-memory programs to message passing.",
+        "DSM is a solved problem, and commercial systems are mature. Directions: lowering hardware cost, standardizing one consistency model across vendors, and replacing message passing in existing applications.",
+        "DSM is viable, but only in hardware, since software DSM can't match it. Directions: faster hardware coherence, larger cache lines, a single strict consistency model, and dropping message passing."
       ]
     },
     {
       "id": "fpapers-175",
       "question": "Connecting Popek & Goldberg with Rosenblum & Garfinkel: why does x86's POPF instruction break Popek & Goldberg's Theorem 1?",
-      "answer": "POPF is sensitive (it changes the interrupt-enable flag, part of the processor state) but not privileged: in user mode it silently ignores the change instead of trapping, so the sensitive instructions aren't a subset of the privileged ones.",
+      "answer": "POPF is sensitive (it changes the interrupt-enable flag) but not privileged: in user mode it silently ignores the change instead of trapping, so sensitive ⊄ privileged.",
       "memory": "Fixes: binary translation (VMware), paravirtualization (Disco/Xen), or hardware support (Intel VT / AMD Pacifica).",
       "distractors": [
-        "POPF is privileged but not sensitive, so it traps too often.",
-        "POPF is innocuous, so it must be interpreted by the VMM.",
-        "POPF only exists in 64-bit mode, which Theorem 1 doesn't cover."
+        "POPF is privileged but not sensitive: it traps in user mode even when the flag is unchanged, so the VMM is invoked too often, and the privileged instructions aren't a subset of the sensitive ones.",
+        "POPF is innocuous: it changes only ordinary flags, so it runs directly on the hardware, but the VMM can't see the guest's flag changes, so sensitive instructions are a superset of privileged ones.",
+        "POPF is sensitive and privileged: it traps in user mode, but the VMM can't emulate its effect on the interrupt flag, so the sensitive instructions can't be a subset of the privileged ones."
       ]
     },
     {
       "id": "fpapers-176",
       "question": "Connecting the Sprite caching paper with Birrell & Nelson: what did Sprite borrow, and how much did it matter?",
-      "answer": "Sprite's kernel-to-kernel RPC uses a protocol similar to Birrell & Nelson's, and the authors cite that fast RPC (with delayed writes and an in-kernel implementation) as a main reason Sprite beat NFS and Andrew on the Andrew benchmark.",
+      "answer": "Sprite's kernel-to-kernel RPC follows Birrell & Nelson's protocol, and the authors cite that fast RPC (with delayed writes, in the kernel) as a main reason Sprite beat NFS and Andrew.",
       "distractors": [
-        "Sprite borrowed Grapevine for file naming; it made Sprite slower.",
-        "Sprite borrowed Birrell & Nelson's write-through caching; it had no effect.",
-        "Nothing: Sprite uses byte-stream TCP for all file traffic."
+        "Sprite borrowed Grapevine for naming files across servers, and the authors cite its slow lookups as a main reason Sprite lost to NFS and Andrew on the Andrew benchmark.",
+        "Sprite borrowed Birrell & Nelson's write-through caching for its clients, and the authors found it had no measurable effect on the Andrew benchmark compared with NFS.",
+        "No borrowing: Sprite uses byte-stream TCP for all kernel-to-kernel file traffic, and the authors cite TCP's connection setup as a main reason Sprite lost to NFS on small files."
       ]
     },
     {
@@ -1511,9 +1518,9 @@
       "question": "Connecting the Protić DSM survey with the P4L3 lecture: what do Li and Hudak's \"manager\" and \"owner\" correspond to?",
       "answer": "The manager is the lecture's home node (it organizes access and knows the current owner); the owner holds the only writable copy and can change as the page migrates.",
       "distractors": [
-        "The manager is the node that last read the page; the owner is the page's disk.",
-        "They're the same node in every DSM system.",
-        "The manager is the OS kernel; the owner is the user process."
+        "The manager is the node that last read the page (it knows the freshest copy); the owner is the page's backing disk, which holds the only writable copy.",
+        "The owner is the lecture's home node (it organizes access and knows the manager); the manager holds the only writable copy and changes as the page migrates.",
+        "They're the same node: the lecture's home node both organizes access and holds the only writable copy, which stays put as the page is shared."
       ]
     }
   ]

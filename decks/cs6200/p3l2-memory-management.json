@@ -5,484 +5,944 @@
     {
       "id": "p3l2-v2-001",
       "question": "What are the OS's 2 main memory-management jobs?",
-      "answer": "Allocation (who gets which physical memory) and arbitration (translate and validate accesses)."
+      "answer": "Allocation (who gets which physical memory) and arbitration (translate and validate accesses).",
+      "distractors": [
+        "Scheduling (who gets which CPU) and caching (keep hot data near the processor).",
+        "Allocation (who gets which physical memory) and compression (shrink idle pages).",
+        "Translation (map virtual to physical addresses) and encryption (protect page contents)."
+      ]
     },
     {
       "id": "p3l2-v2-002",
       "question": "Why does the OS decouple a process's virtual memory from physical memory?",
-      "answer": "Address-space size and layout aren't limited by physical memory or by sharing with other processes."
+      "answer": "Address-space size and layout aren't limited by physical memory or by sharing with other processes.",
+      "distractors": [
+        "Virtual addresses are shorter than physical ones, so programs use less memory overall.",
+        "Physical memory is faster when accessed through virtual addresses than when accessed directly.",
+        "Each process can then use the full physical memory at once, with no other process sharing it."
+      ]
     },
     {
       "id": "p3l2-v2-003",
       "question": "What is the unit of memory allocation in paging, and in segmentation?",
-      "answer": "Paging uses fixed-size pages; segmentation uses variable-size segments."
+      "answer": "Paging uses fixed-size pages; segmentation uses variable-size segments.",
+      "distractors": [
+        "Paging uses variable-size pages; segmentation uses fixed-size segments.",
+        "Both use fixed-size units; segments are just larger than pages.",
+        "Paging uses variable-size frames; segmentation uses fixed-size blocks."
+      ]
     },
     {
       "id": "p3l2-v2-004",
       "question": "In paging, what do virtual pages map to?",
-      "answer": "Physical page frames of the same size."
+      "answer": "Physical page frames of the same size.",
+      "distractors": [
+        "Disk blocks of the same size in the swap area.",
+        "Physical page frames of variable size.",
+        "Segments sized to fit the program's code and data."
+      ]
     },
     {
       "id": "p3l2-v2-005",
       "question": "Which memory-management method dominates in modern OSes: paging or segmentation?",
-      "answer": "Paging"
+      "answer": "Paging",
+      "distractors": [
+        "Segmentation",
+        "Neither",
+        "Both"
+      ]
     },
     {
       "id": "p3l2-v2-006",
       "question": "What does the MMU (memory management unit) do?",
       "answer": "Translates the CPU's virtual addresses to physical addresses, or raises a fault.",
-      "memory": "MMU = the translator between the CPU (virtual) and DRAM (physical)."
+      "memory": "MMU = the translator between the CPU (virtual) and DRAM (physical).",
+      "distractors": [
+        "Caches recently used data so the CPU can skip slow memory accesses.",
+        "Decides which pages to evict when physical memory runs out.",
+        "Allocates physical frames to processes as they start up."
+      ]
     },
     {
       "id": "p3l2-v2-007",
       "question": "Name 3 reasons the MMU raises a fault on a memory access.",
-      "answer": "Illegal (unallocated) address, a permission violation (e.g., write-protected), or the page isn't in memory."
+      "answer": "Illegal (unallocated) address, a permission violation (e.g., write-protected), or the page isn't in memory.",
+      "distractors": [
+        "A cache miss on the data, a TLB miss on the translation, or the page being marked dirty.",
+        "Illegal (unallocated) address, a TLB miss on the translation, or the page being marked dirty.",
+        "A permission violation (e.g., write-protected), a cache miss on the data, or a full page table."
+      ]
     },
     {
       "id": "p3l2-v2-008",
       "question": "What is the TLB?",
       "answer": "Translation Lookaside Buffer: the MMU's cache of valid VA→PA translations.",
-      "memory": "TLB = a speed-dial list for address translations."
+      "memory": "TLB = a speed-dial list for address translations.",
+      "distractors": [
+        "Translation Lookaside Buffer: the OS's list of free physical frames.",
+        "Translation Lookaside Buffer: the MMU's cache of recently used data.",
+        "Table Lookup Buffer: a copy of the page table kept on disk."
+      ]
     },
     {
       "id": "p3l2-v2-009",
       "question": "Who performs virtual-to-physical address translation: the hardware or the OS?",
-      "answer": "Hardware. The OS just maintains the page tables."
+      "answer": "Hardware. The OS just maintains the page tables.",
+      "distractors": [
+        "The OS: the page-fault handler translates every address.",
+        "The OS, using a system call for each memory access.",
+        "The hardware, which also builds the page tables."
+      ]
     },
     {
       "id": "p3l2-v2-010",
       "question": "What does the hardware dictate about memory management?",
-      "answer": "The modes supported (paging and/or segmentation), page sizes, and VA/PA formats."
+      "answer": "The modes supported (paging and/or segmentation), page sizes, and VA/PA formats.",
+      "distractors": [
+        "The allocation and replacement policies, and which process gets how much physical memory.",
+        "The order pages are swapped to disk, and the size of each process's swap area.",
+        "The modes supported (paging and/or segmentation), and which pages each process may use."
+      ]
     },
     {
       "id": "p3l2-v2-011",
       "question": "Which parts of memory management are designed in OS software?",
-      "answer": "Allocation and replacement policies."
+      "answer": "Allocation and replacement policies.",
+      "distractors": [
+        "Page sizes and the virtual/physical address formats.",
+        "Address translation on every memory access.",
+        "Which modes are supported: paging and/or segmentation."
+      ]
     },
     {
       "id": "p3l2-v2-012",
       "question": "With paging, a virtual address splits into which 2 parts?",
-      "answer": "Virtual page number (VPN) + offset"
+      "answer": "Virtual page number (VPN) + offset",
+      "distractors": [
+        "Physical frame number (PFN) + offset",
+        "Segment selector + virtual page number (VPN)",
+        "Page-table index + frame offset"
+      ]
     },
     {
       "id": "p3l2-v2-013",
       "question": "With paging, what does indexing the page table with the virtual page number (VPN) produce?",
-      "answer": "The physical frame number (PFN)"
+      "answer": "The physical frame number (PFN)",
+      "distractors": [
+        "The virtual page number of the next page",
+        "The offset within the physical frame",
+        "The physical address of the page table"
+      ]
     },
     {
       "id": "p3l2-v2-014",
       "question": "With paging, how is the final physical address formed?",
       "answer": "PFN + the same offset.",
-      "memory": "VA = [VPN | offset] → page table → PA = [PFN | offset]"
+      "memory": "VA = [VPN | offset] → page table → PA = [PFN | offset]",
+      "distractors": [
+        "PFN + the VPN.",
+        "VPN + the same offset.",
+        "PFN × the offset."
+      ]
     },
     {
       "id": "p3l2-v2-015",
       "question": "Why must virtual pages and physical page frames be the same size?",
-      "answer": "So only the page start needs translating, and offsets carry over unchanged (fewer table entries)."
+      "answer": "So only the page start needs translating, and offsets carry over unchanged (fewer table entries).",
+      "distractors": [
+        "So pages can be swapped to disk in one write, and the disk block size matches.",
+        "So each page needs its own offset translation, keeping translation precise.",
+        "So the TLB can hold every page's translation at once, with no misses."
+      ]
     },
     {
       "id": "p3l2-v2-016",
       "question": "In memory management, what is \"allocation on first touch\"?",
-      "answer": "Physical memory is allocated only when a virtual page is first accessed."
+      "answer": "Physical memory is allocated only when a virtual page is first accessed.",
+      "distractors": [
+        "Physical memory is allocated for every virtual page when the process starts.",
+        "A page is copied only when it's first written after a fork.",
+        "The first page touched is pinned in memory for the process's lifetime."
+      ]
     },
     {
       "id": "p3l2-v2-017",
       "question": "Which page-table-entry (PTE) bit says whether a page is in physical memory?",
-      "answer": "The valid (present) bit"
+      "answer": "The valid (present) bit",
+      "distractors": [
+        "The dirty (modified) bit",
+        "The accessed (referenced) bit",
+        "The protection (read/write) bit"
+      ]
     },
     {
       "id": "p3l2-v2-018",
       "question": "A page is swapped out to disk and later brought back in. Does it get the same physical frame?",
-      "answer": "Probably not; the PTE is updated with the new frame."
+      "answer": "Probably not; the PTE is updated with the new frame.",
+      "distractors": [
+        "Yes; the frame is reserved for it while it's on disk.",
+        "Yes; the PTE can't change, so it needs the same frame.",
+        "Not necessarily; the VPN changes to match the new frame."
+      ]
     },
     {
       "id": "p3l2-v2-019",
       "question": "How many page tables does the OS keep?",
-      "answer": "One per process."
+      "answer": "One per process.",
+      "distractors": [
+        "One for the whole system.",
+        "One per thread.",
+        "One per CPU."
+      ]
     },
     {
       "id": "p3l2-v2-021",
       "question": "What does the page-table-entry dirty bit mean?",
       "answer": "The page has been written to.",
-      "memory": "Dirty = must be written back to disk before eviction."
+      "memory": "Dirty = must be written back to disk before eviction.",
+      "distractors": [
+        "The page has been read recently.",
+        "The page is read-only.",
+        "The page is in physical memory."
+      ]
     },
     {
       "id": "p3l2-v2-022",
       "question": "What does the page-table-entry accessed bit mean?",
-      "answer": "The page has been read or written."
+      "answer": "The page has been read or written.",
+      "distractors": [
+        "The page has been written to.",
+        "The page is in physical memory.",
+        "The page can be swapped out."
+      ]
     },
     {
       "id": "p3l2-v2-027",
       "question": "Flat (single-level) page table, 32-bit virtual addresses, 4 KB pages, 4-byte page table entries: how big is the page table?",
-      "answer": "4 MB per process: 2^32 ÷ 2^12 = 2^20 entries × 4 B."
+      "answer": "4 MB per process: 2^32 ÷ 2^12 = 2^20 entries × 4 B.",
+      "distractors": [
+        "4 GB per process: 2^32 entries × 1 B, one per byte.",
+        "1 MB per process: 2^32 ÷ 2^12 = 2^20 entries × 1 B.",
+        "16 MB per process: 2^32 ÷ 2^12 = 2^20 entries × 16 B."
+      ]
     },
     {
       "id": "p3l2-v2-028",
       "question": "Flat (single-level) page table, 64-bit virtual addresses, 4 KB pages, 8-byte page table entries: how big is the page table?",
-      "answer": "2^52 entries × 8 B = 2^55 B ≈ 32 PB per process (the lecture says \"3 PB\"). Far too big to store."
+      "answer": "2^52 entries × 8 B = 2^55 B ≈ 32 PB per process (the lecture says \"3 PB\"). Far too big to store.",
+      "distractors": [
+        "2^64 entries × 8 B = 2^67 B per process: one entry per byte of address space, far too big.",
+        "2^52 entries × 4 B = 2^54 B ≈ 16 PB per process: still too big, but half the size.",
+        "2^20 entries × 8 B = 8 MB per process: the same entry count as on 32-bit, just wider entries."
+      ]
     },
     {
       "id": "p3l2-v2-029",
       "question": "Why are flat (single-level) page tables wasteful?",
-      "answer": "They need an entry for every VPN, even unused ones."
+      "answer": "They need an entry for every VPN, even unused ones.",
+      "distractors": [
+        "They need a lookup per level, adding memory accesses to every translation.",
+        "They can only map as much memory as is physically installed.",
+        "They must be rebuilt on every context switch between processes."
+      ]
     },
     {
       "id": "p3l2-v2-030",
       "question": "What does the outer level of a 2-level page table hold?",
-      "answer": "A page table directory: pointers to inner page tables."
+      "answer": "A page table directory: pointers to inner page tables.",
+      "distractors": [
+        "The physical frames that hold the process's code and data.",
+        "A list of free physical frames, indexed by frame number.",
+        "The TLB's cached translations, saved on a context switch."
+      ]
     },
     {
       "id": "p3l2-v2-031",
       "question": "How do multi-level (hierarchical) page tables save memory?",
-      "answer": "Inner tables are allocated only for valid regions; gaps get none."
+      "answer": "Inner tables are allocated only for valid regions; gaps get none.",
+      "distractors": [
+        "Inner tables are shared between processes, so each one is stored only once.",
+        "Each level uses smaller entries, so the total table shrinks.",
+        "Inner tables are swapped out to disk whenever the TLB hits."
+      ]
     },
     {
       "id": "p3l2-v2-032",
       "question": "2-level page table whose address has a 10-bit inner-table index and a 10-bit page offset: how much virtual memory does one inner page table cover?",
-      "answer": "1 MB: 2^10 entries × 2^10-byte pages. Any 1 MB-aligned gap needs no inner table."
+      "answer": "1 MB: 2^10 entries × 2^10-byte pages. Any 1 MB-aligned gap needs no inner table.",
+      "distractors": [
+        "1 KB: 2^10 entries × 1 B each. Any 1 KB gap needs no inner table.",
+        "1 GB: 2^20 entries × 2^10-byte pages. Any 1 GB gap needs no inner table.",
+        "2 KB: 2^10 entries × 2 B each. Any 2 KB gap needs no inner table."
+      ]
     },
     {
       "id": "p3l2-v2-033",
       "question": "Why do multi-level page tables matter most on 64-bit systems?",
-      "answer": "Address spaces are sparse, with big gaps, so many inner tables are skipped."
+      "answer": "Address spaces are sparse, with big gaps, so many inner tables are skipped.",
+      "distractors": [
+        "Address spaces are dense, with few gaps, so inner tables fill up efficiently.",
+        "64-bit systems have more physical memory available to hold the tables.",
+        "64-bit systems use larger pages, so they need fewer table levels overall."
+      ]
     },
     {
       "id": "p3l2-v2-034",
       "question": "What is the trade-off of adding more levels to a hierarchical page table?",
-      "answer": "Smaller tables, but more memory accesses per translation (higher latency)."
+      "answer": "Smaller tables, but more memory accesses per translation (higher latency).",
+      "distractors": [
+        "Larger tables, but fewer memory accesses per translation (lower latency).",
+        "Smaller tables, and fewer memory accesses per translation (lower latency).",
+        "Smaller tables, but a smaller TLB is needed."
+      ]
     },
     {
       "id": "p3l2-v2-035",
       "question": "Lecture quiz: a process uses 12-bit addresses with a 6-bit page offset. How many entries does a single-level page table need?",
-      "answer": "64: the 6-bit VPN gives 2^6 pages."
+      "answer": "64: the 6-bit VPN gives 2^6 pages.",
+      "distractors": [
+        "4096: the full 12-bit address gives 2^12 pages.",
+        "32: the 6-bit offset gives 2^6 ÷ 2 pages.",
+        "6: one entry per bit of the VPN."
+      ]
     },
     {
       "id": "p3l2-v2-036",
       "question": "Lecture quiz: a process uses 12-bit addresses, and only the first 2 KB and the last 1 KB of its address space are allocated. With a 2-level page table (2-bit outer index, 4-bit inner index, 6-bit offset), how many inner page table entries are needed?",
       "answer": "48: each outer entry covers 2^(4+6) = 1 KB, so 3 of the 4 inner tables exist, × 16 entries each.",
       "diagram": "Address split (12 bits):\n\n| outer index | inner index | offset |\n| --- | --- | --- |\n| 2 bits | 4 bits | 6 bits |\n\nEach outer entry covers 2^(4+6) = 1 KB:\n\n| outer entry | addresses | allocated? | inner table? |\n| --- | --- | --- | --- |\n| 0 | 0-1 KB | yes | 16 entries |\n| 1 | 1-2 KB | yes | 16 entries |\n| 2 | 2-3 KB | no | none |\n| 3 | 3-4 KB | yes | 16 entries |",
-      "memory": "Single-level needs 64 entries, so the 2-level table saves 25%."
+      "memory": "Single-level needs 64 entries, so the 2-level table saves 25%.",
+      "distractors": [
+        "64: each outer entry covers 1 KB, so all 4 inner tables exist, × 16 entries each.",
+        "32: each outer entry covers 1 KB, so 2 of the 4 inner tables exist, × 16 entries each.",
+        "192: each outer entry covers 2^(4+6) = 1 KB, so 3 of the 4 inner tables exist, × 64 entries each."
+      ]
     },
     {
       "id": "p3l2-v2-037",
       "question": "Single-level page table, no TLB: how many memory accesses does one memory reference take?",
-      "answer": "2: one for the PTE, one for the data."
+      "answer": "2: one for the PTE, one for the data.",
+      "distractors": [
+        "1: the PTE and data come in one access.",
+        "3: one for the PTE, one for the TLB, one for the data.",
+        "4: one each for the PTE, accessed bit, dirty bit, and data."
+      ]
     },
     {
       "id": "p3l2-v2-038",
       "question": "4-level page table, no TLB: how many memory accesses does one memory reference take?",
-      "answer": "5: four for the PTEs, one for the data."
+      "answer": "5: four for the PTEs, one for the data.",
+      "distractors": [
+        "4: one per level, and the data comes with the last PTE.",
+        "2: one for the outer PTE, one for the data.",
+        "8: two per level for the PTEs and data."
+      ]
     },
     {
       "id": "p3l2-v2-039",
       "question": "What happens during address translation when the TLB hits?",
-      "answer": "The translation comes straight from the TLB, skipping page-table memory accesses."
+      "answer": "The translation comes straight from the TLB, skipping page-table memory accesses.",
+      "distractors": [
+        "The OS's page-fault handler supplies the translation from the page table.",
+        "The MMU walks every page-table level, then caches the result.",
+        "The translation comes from the TLB, but the PTE is still read to check permissions."
+      ]
     },
     {
       "id": "p3l2-v2-040",
       "question": "Why does a small TLB still get a high hit rate?",
-      "answer": "Memory references have high temporal and spatial locality."
+      "answer": "Memory references have high temporal and spatial locality.",
+      "distractors": [
+        "The TLB is flushed often, so it only ever holds a few recent entries.",
+        "The TLB holds the whole page table, compressed to fit in hardware.",
+        "Each process gets its own TLB, so they don't compete for entries."
+      ]
     },
     {
       "id": "p3l2-v2-042",
       "question": "What is an inverted page table?",
       "answer": "One entry per physical frame, holding (pid, VPN).",
-      "memory": "Normal: VPN → frame. Inverted: frame → (pid, VPN)."
+      "memory": "Normal: VPN → frame. Inverted: frame → (pid, VPN).",
+      "distractors": [
+        "One entry per virtual page, holding (PFN, flags).",
+        "One entry per process, holding its page-table base.",
+        "One entry per segment, holding (base, limit)."
+      ]
     },
     {
       "id": "p3l2-v2-043",
       "question": "Why would an OS use an inverted page table?",
-      "answer": "The table scales with physical memory (TBs), not virtual memory (PBs)."
+      "answer": "The table scales with physical memory (TBs), not virtual memory (PBs).",
+      "distractors": [
+        "Lookups are faster because entries are sorted by virtual address.",
+        "It lets processes share pages without copy-on-write.",
+        "It supports larger page sizes than other table types."
+      ]
     },
     {
       "id": "p3l2-v2-044",
       "question": "What is the downside of an inverted page table?",
-      "answer": "Lookup needs a linear search, since the entries aren't ordered."
+      "answer": "Lookup needs a linear search, since the entries aren't ordered.",
+      "distractors": [
+        "It needs one table per process, wasting memory on small processes.",
+        "It can't support shared pages between processes.",
+        "It uses much more memory than a flat page table."
+      ]
     },
     {
       "id": "p3l2-v2-045",
       "question": "What speeds up lookups in an inverted page table?",
-      "answer": "Hashing page tables: hash part of the address to a short linked list of candidates (plus the TLB)."
+      "answer": "Hashing page tables: hash part of the address to a short linked list of candidates (plus the TLB).",
+      "distractors": [
+        "Sorting the entries: binary search by (pid, VPN) over the whole table (plus the TLB).",
+        "Multi-level indexing: split the address into indices for an outer and inner table.",
+        "Caching the table on disk: read the matching block straight from swap (plus the TLB)."
+      ]
     },
     {
       "id": "p3l2-v2-046",
       "question": "With segmentation, what do segments correspond to?",
-      "answer": "Logical parts of the address space (code, heap, stack, …) with arbitrary sizes."
+      "answer": "Logical parts of the address space (code, heap, stack, …) with arbitrary sizes.",
+      "distractors": [
+        "Fixed-size blocks of physical memory, chosen without regard to what the program stores.",
+        "Groups of pages that share one TLB entry, sized to fit the hardware's TLB reach.",
+        "Physical memory nodes on a NUMA machine, each attached to its own set of CPUs."
+      ]
     },
     {
       "id": "p3l2-v2-047",
       "question": "With segmentation, what does a virtual address contain?",
-      "answer": "A segment selector (descriptor) + offset"
+      "answer": "A segment selector (descriptor) + offset",
+      "distractors": [
+        "A virtual page number (VPN) + offset",
+        "A segment base + limit",
+        "A physical frame number + offset"
+      ]
     },
     {
       "id": "p3l2-v2-048",
       "question": "In pure segmentation, what defines a segment in physical memory?",
-      "answer": "Base and limit registers (a contiguous region of memory)."
+      "answer": "Base and limit registers (a contiguous region of memory).",
+      "distractors": [
+        "A page table per segment (non-contiguous frames).",
+        "A VPN and an offset (a fixed-size page).",
+        "A single base register (with no size limit)."
+      ]
     },
     {
       "id": "p3l2-v2-049",
       "question": "How are segmentation and paging combined (e.g., on x86)?",
-      "answer": "Segmentation produces a linear address, which paging then translates to a physical address."
+      "answer": "Segmentation produces a linear address, which paging then translates to a physical address.",
+      "distractors": [
+        "Paging produces a linear address, which segmentation then translates to a physical address.",
+        "They aren't combined; the OS chooses one at boot.",
+        "Segmentation is used for the kernel and paging for user processes."
+      ]
     },
     {
       "id": "p3l2-v2-051",
       "question": "What is the default page size on Linux x86?",
-      "answer": "4 KB"
+      "answer": "4 KB",
+      "distractors": [
+        "8 KB",
+        "2 MB",
+        "64 KB"
+      ]
     },
     {
       "id": "p3l2-v2-052",
       "question": "What are the Linux x86 \"large\" and \"huge\" page sizes?",
-      "answer": "Large = 2 MB (21-bit offset); huge = 1 GB (30-bit offset)."
+      "answer": "Large = 2 MB (21-bit offset); huge = 1 GB (30-bit offset).",
+      "distractors": [
+        "Large = 1 GB (30-bit offset); huge = 2 MB (21-bit offset).",
+        "Large = 64 KB (16-bit offset); huge = 2 MB (21-bit offset).",
+        "Large = 2 MB (20-bit offset); huge = 1 GB (29-bit offset)."
+      ]
     },
     {
       "id": "p3l2-v2-053",
       "question": "Linux x86 page sizes go 4 KB → 2 MB → 1 GB. How much does each step shrink a flat page table?",
-      "answer": "512× each step."
+      "answer": "512× each step.",
+      "distractors": [
+        "2× each step.",
+        "1024× each step.",
+        "9× each step."
+      ]
     },
     {
       "id": "p3l2-v2-054",
       "question": "Name 2 benefits of larger pages.",
-      "answer": "Smaller page tables and more TLB hits (the TLB covers more memory)."
+      "answer": "Smaller page tables and more TLB hits (the TLB covers more memory).",
+      "distractors": [
+        "Less internal fragmentation and more TLB hits (the TLB covers more memory).",
+        "Smaller page tables and faster swapping (fewer pages to write).",
+        "Less memory used overall and fewer page faults on random access."
+      ]
     },
     {
       "id": "p3l2-v2-055",
       "question": "What is the downside of larger pages?",
       "answer": "Internal fragmentation: wasted space inside sparsely used pages.",
-      "memory": "A big box holding one small toy: wasted space inside the box."
+      "memory": "A big box holding one small toy: wasted space inside the box.",
+      "distractors": [
+        "External fragmentation: free memory gets split into small holes.",
+        "More TLB misses, because each entry covers less memory.",
+        "Larger page tables, because there are more entries."
+      ]
     },
     {
       "id": "p3l2-v2-056",
       "question": "Where do large or huge pages make the most sense?",
-      "answer": "Databases and in-memory data stores."
+      "answer": "Databases and in-memory data stores.",
+      "distractors": [
+        "Interactive desktop apps with many small processes.",
+        "Embedded devices with very little memory.",
+        "Short-lived shell commands and scripts."
+      ]
     },
     {
       "id": "p3l2-v2-058",
       "question": "Lecture quiz: 12-bit architecture, single-level page table, 32-byte pages. How many page table entries?",
-      "answer": "128 (5-bit offset → 7-bit VPN)"
+      "answer": "128 (5-bit offset → 7-bit VPN)",
+      "distractors": [
+        "32 (5-bit offset → 5-bit VPN)",
+        "64 (6-bit offset → 6-bit VPN)",
+        "256 (4-bit offset → 8-bit VPN)"
+      ]
     },
     {
       "id": "p3l2-v2-059",
       "question": "Lecture quiz: 12-bit architecture, single-level page table, 512-byte pages. How many page table entries?",
-      "answer": "8 (9-bit offset → 3-bit VPN)"
+      "answer": "8 (9-bit offset → 3-bit VPN)",
+      "distractors": [
+        "16 (8-bit offset → 4-bit VPN)",
+        "4 (10-bit offset → 2-bit VPN)",
+        "512 (3-bit offset → 9-bit VPN)"
+      ]
     },
     {
       "id": "p3l2-v2-060",
       "question": "What are kernel-level memory allocators used for?",
-      "answer": "Kernel state, static process state (code, stack, data), and tracking free memory."
+      "answer": "Kernel state, static process state (code, stack, data), and tracking free memory.",
+      "distractors": [
+        "The heap of every user process (dynamic data), handed out through malloc and free.",
+        "Only user processes' page tables, plus the swap area's map of pages on disk.",
+        "Caching file data for user reads, and buffering network packets for sockets."
+      ]
     },
     {
       "id": "p3l2-v2-061",
       "question": "What are user-level memory allocators used for?",
-      "answer": "Dynamic process state (the heap), via malloc/free."
+      "answer": "Dynamic process state (the heap), via malloc/free.",
+      "distractors": [
+        "Kernel state, and each process's code and stack.",
+        "Page tables and other per-process kernel state.",
+        "The process's code and static data at load time."
+      ]
     },
     {
       "id": "p3l2-v2-062",
       "question": "After the kernel hands a region of memory to malloc, who manages it?",
-      "answer": "The user-level allocator. The kernel is no longer involved."
+      "answer": "The user-level allocator. The kernel is no longer involved.",
+      "distractors": [
+        "The kernel, which tracks every malloc and free call.",
+        "The kernel and malloc jointly, through a system call per malloc.",
+        "The MMU, which tracks which bytes of the region are free."
+      ]
     },
     {
       "id": "p3l2-v2-063",
       "question": "In memory allocation, what is external fragmentation?",
       "answer": "Free memory is split into non-contiguous holes, so large contiguous requests fail.",
-      "memory": "Enough free seats in the theater, but none of them together."
+      "memory": "Enough free seats in the theater, but none of them together.",
+      "distractors": [
+        "Wasted space inside an allocated block, because the block is bigger than requested.",
+        "Memory a program allocates but doesn't free, so the heap keeps growing over time.",
+        "Pages swapped out to disk, so a process's working set is split between RAM and disk."
+      ]
     },
     {
       "id": "p3l2-v2-064",
       "question": "How can a memory allocator limit external fragmentation?",
-      "answer": "Place allocations so freed neighbors can be coalesced into larger free areas."
+      "answer": "Place allocations so freed neighbors can be coalesced into larger free areas.",
+      "distractors": [
+        "Round every request up to a power of 2 so blocks come in just a few standard sizes.",
+        "Place each allocation at a random address so holes are spread evenly over memory.",
+        "Keep freed memory on a separate list and don't reuse it until the process exits."
+      ]
     },
     {
       "id": "p3l2-v2-065",
       "question": "What 2 allocators does the Linux kernel use?",
-      "answer": "The buddy allocator and the slab allocator."
+      "answer": "The buddy allocator and the slab allocator.",
+      "distractors": [
+        "The slab allocator and malloc.",
+        "The buddy allocator and a free-list allocator.",
+        "The bitmap allocator and the slab allocator."
+      ]
     },
     {
       "id": "p3l2-v2-066",
       "question": "How does the Linux buddy allocator split memory?",
-      "answer": "It repeatedly halves power-of-2 regions until it finds the smallest chunk that fits."
+      "answer": "It repeatedly halves power-of-2 regions until it finds the smallest chunk that fits.",
+      "distractors": [
+        "It hands out fixed-size slabs, each holding many pre-built objects of a single type.",
+        "It repeatedly doubles a small region until it finds one that's big enough to fit.",
+        "It walks one free list in address order and returns the first chunk that fits."
+      ]
     },
     {
       "id": "p3l2-v2-067",
       "question": "What is the Linux buddy allocator's main strength?",
-      "answer": "Freed buddies are found and coalesced quickly."
+      "answer": "Freed buddies are found and coalesced quickly.",
+      "distractors": [
+        "Chunks match each request exactly.",
+        "Freed chunks are zeroed and reused instantly.",
+        "It needs no metadata to track chunks."
+      ]
     },
     {
       "id": "p3l2-v2-068",
       "question": "Why are buddy-allocator chunks always powers of 2?",
       "answer": "Buddies' addresses differ by just 1 bit, so they're easy to find.",
-      "memory": "8 + 8 → 16 + 16 → 32 …"
+      "memory": "8 + 8 → 16 + 16 → 32 …",
+      "distractors": [
+        "Disk blocks are powers of 2, so chunks can be swapped in one write.",
+        "Programs only ever request power-of-2 sizes.",
+        "Powers of 2 are cheaper to zero out before reuse."
+      ]
     },
     {
       "id": "p3l2-v2-069",
       "question": "What is the Linux buddy allocator's weakness?",
-      "answer": "Internal fragmentation, because objects aren't power-of-2 sized (e.g., task_struct ≈ 1.7 KB)."
+      "answer": "Internal fragmentation, because objects aren't power-of-2 sized (e.g., task_struct ≈ 1.7 KB).",
+      "distractors": [
+        "External fragmentation, because freed chunks can't be merged back into larger ones.",
+        "Slow allocation, because finding a free chunk takes a linear search of every region.",
+        "Too many tiny chunks, because it splits every region down to a single 4 KB page."
+      ]
     },
     {
       "id": "p3l2-v2-070",
       "question": "How does the Linux slab allocator work?",
       "answer": "Pre-created caches of fixed-size objects (e.g., task_struct) built on contiguous slabs.",
-      "memory": "Slab = egg carton: slots sized exactly for one object type."
+      "memory": "Slab = egg carton: slots sized exactly for one object type.",
+      "distractors": [
+        "It halves power-of-2 regions until it finds the smallest chunk that fits the object.",
+        "It keeps one free list sorted by size and returns the best-fitting chunk for each object.",
+        "It allocates each object on its own page, so that objects are protected from each other."
+      ]
     },
     {
       "id": "p3l2-v2-071",
       "question": "Why does the Linux slab allocator avoid both internal and external fragmentation?",
-      "answer": "Slots exactly match object size (no internal), and freed slots fit future same-size requests (no external)."
+      "answer": "Slots exactly match object size (no internal), and freed slots fit future same-size requests (no external).",
+      "distractors": [
+        "Slots are rounded up to powers of 2 (no external), and freed slots are coalesced (no internal).",
+        "Each object gets its own page (no internal), and pages are reused (no external).",
+        "Slabs are swapped out when unused, so neither kind of waste stays in memory."
+      ]
     },
     {
       "id": "p3l2-v2-072",
       "question": "In memory management, what is demand paging?",
-      "answer": "Pages are swapped between memory and a swap partition (disk) as needed."
+      "answer": "Pages are swapped between memory and a swap partition (disk) as needed.",
+      "distractors": [
+        "Pages are allocated only after a process asks for them with a system call.",
+        "Every page is loaded from disk when the process starts.",
+        "Pages are copied only when they're written after fork."
+      ]
     },
     {
       "id": "p3l2-v2-073",
       "question": "Besides disk, where can swap space live?",
-      "answer": "Flash, or even another node's memory."
+      "answer": "Flash, or even another node's memory.",
+      "distractors": [
+        "In the CPU's last-level cache.",
+        "Inside the page table itself.",
+        "In the TLB's spare entries."
+      ]
     },
     {
       "id": "p3l2-v2-074",
       "question": "Demand paging: a process touches a page that was swapped out (present bit = 0). What happens, step by step?",
-      "answer": "Page fault → OS reads the page from disk → finds a free frame → updates the PTE → restarts the instruction."
+      "answer": "Page fault → OS reads the page from disk → finds a free frame → updates the PTE → restarts the instruction.",
+      "distractors": [
+        "Page fault → OS sends the process SIGSEGV → the process restarts from main() with the page loaded.",
+        "Page fault → the MMU reads the page from disk itself → updates the PTE → retries without the OS.",
+        "Page fault → OS finds a free frame → zeroes it instead of reading disk → updates the PTE → restarts."
+      ]
     },
     {
       "id": "p3l2-v2-075",
       "question": "In memory management, what does pinning a page do?",
-      "answer": "Keeps it in memory at a fixed physical address (swapping disabled)."
+      "answer": "Keeps it in memory at a fixed physical address (swapping disabled).",
+      "distractors": [
+        "Marks it read-only so the next write triggers a copy (copy-on-write).",
+        "Moves it to swap so its physical frame can be reused (eviction).",
+        "Shares it between parent and child after a fork (page sharing)."
+      ]
     },
     {
       "id": "p3l2-v2-076",
       "question": "When must memory pages be pinned?",
-      "answer": "For DMA with devices."
+      "answer": "For DMA with devices.",
+      "distractors": [
+        "For copy-on-write pages.",
+        "For the kernel heap.",
+        "For shared-memory IPC."
+      ]
     },
     {
       "id": "p3l2-v2-077",
       "question": "When does the OS swap pages out to disk?",
-      "answer": "When memory use hits a high-water mark and CPU use is low enough (via a page-out daemon)."
+      "answer": "When memory use hits a high-water mark and CPU use is low enough (via a page-out daemon).",
+      "distractors": [
+        "Whenever a page fault occurs, regardless of how much memory is free (via the fault handler).",
+        "When memory use hits a low-water mark and CPU use is high (via the scheduler).",
+        "Only when a process exits and releases its memory (via the exit path in the kernel)."
+      ]
     },
     {
       "id": "p3l2-v2-078",
       "question": "What does the LRU page replacement policy do?",
       "answer": "Evicts the least recently used page.",
-      "memory": "Evict whatever you've touched least recently: the \"dustiest\" page."
+      "memory": "Evict whatever you've touched least recently: the \"dustiest\" page.",
+      "distractors": [
+        "Evicts the most recently used page.",
+        "Evicts the page that was loaded first.",
+        "Evicts the least frequently used page."
+      ]
     },
     {
       "id": "p3l2-v2-079",
       "question": "Which page-table-entry bit supports LRU page replacement?",
-      "answer": "The accessed bit"
+      "answer": "The accessed bit",
+      "distractors": [
+        "The dirty bit",
+        "The present bit",
+        "The protection bit"
+      ]
     },
     {
       "id": "p3l2-v2-080",
       "question": "When choosing a page to evict, why prefer clean (non-dirty) pages?",
-      "answer": "They don't need to be written to disk first."
+      "answer": "They don't need to be written to disk first.",
+      "distractors": [
+        "They are used less often than dirty pages.",
+        "They can be evicted without a page fault.",
+        "They're the most recently used pages."
+      ]
     },
     {
       "id": "p3l2-v2-081",
       "question": "What is Linux's default page replacement algorithm?",
-      "answer": "An LRU variant with a \"second chance\" (two scans before evicting)."
+      "answer": "An LRU variant with a \"second chance\" (two scans before evicting).",
+      "distractors": [
+        "Pure FIFO: evict the page that was loaded the longest time ago.",
+        "Random replacement, chosen among clean pages to skip write-back.",
+        "Least frequently used, tracked with a counter in every page."
+      ]
     },
     {
       "id": "p3l2-v2-082",
       "question": "Lecture quiz: an array of 11 page-sized entries is read in a loop, one entry after another, with 10 physical page frames and LRU replacement. What percentage of accesses must be demand paged?",
       "answer": "100%. Each evicted page is exactly the next one needed.",
-      "memory": "LRU's pathological case: a loop that is 1 page too big."
+      "memory": "LRU's pathological case: a loop that is 1 page too big.",
+      "distractors": [
+        "≈ 9%. Only the 11th entry misses, once per loop.",
+        "10%. One access in 10 misses, since 10 of 11 pages fit.",
+        "50%. Every other access finds its page evicted."
+      ]
     },
     {
       "id": "p3l2-v2-083",
       "question": "What is copy-on-write (COW)?",
       "answer": "On fork, the child shares the parent's pages (write-protected); a page is copied only when written.",
-      "memory": "Share until someone writes, then copy only that page."
+      "memory": "Share until someone writes, then copy only that page.",
+      "distractors": [
+        "On fork, the child gets its own full copy of every page right away, so writes can't conflict.",
+        "On write, the page is first copied to disk, so the old version can be restored after a crash.",
+        "On fork, parent and child share pages (writable); each sees the other's writes until exec."
+      ]
     },
     {
       "id": "p3l2-v2-084",
       "question": "Copy-on-write: how does the OS find out that a process wrote to a shared page?",
-      "answer": "The write-protected page triggers a page fault; the OS then copies the page and updates the page table."
+      "answer": "The write-protected page triggers a page fault; the OS then copies the page and updates the page table.",
+      "distractors": [
+        "The OS scans every shared page's dirty bit periodically and copies the ones that are set.",
+        "The process makes a system call before each write, and the OS copies the page in response.",
+        "The MMU copies the page itself on the write and notifies the OS later through an interrupt."
+      ]
     },
     {
       "id": "p3l2-v2-085",
       "question": "In failure management, what is checkpointing?",
-      "answer": "Periodically saving process state so recovery restarts from the last checkpoint."
+      "answer": "Periodically saving process state so recovery restarts from the last checkpoint.",
+      "distractors": [
+        "Copying a process's pages to swap when memory runs low, so it can be paused safely.",
+        "Logging every instruction a process runs, so a crash can be replayed exactly.",
+        "Saving the page table to disk, so the TLB can be refilled after a crash."
+      ]
     },
     {
       "id": "p3l2-v2-086",
       "question": "How does MMU hardware make checkpointing a running process cheaper?",
-      "answer": "Write-protect everything, then copy only dirtied pages (incremental diffs) while the process runs."
+      "answer": "Write-protect everything, then copy only dirtied pages (incremental diffs) while the process runs.",
+      "distractors": [
+        "Pause the process, then copy its entire address space in one go, so its state is frozen mid-copy.",
+        "Pin every page so the checkpoint can copy them to disk without any being swapped out.",
+        "Flush the TLB, so every page is reloaded and captured by the checkpoint as it's used."
+      ]
     },
     {
       "id": "p3l2-v2-087",
       "question": "What is the downside of incremental (dirty-page-only) checkpoints?",
-      "answer": "Recovery must rebuild state from multiple diffs."
+      "answer": "Recovery must rebuild state from multiple diffs.",
+      "distractors": [
+        "Each checkpoint takes longer to create than a full one.",
+        "It can't capture pages that change while it runs.",
+        "It needs the process to be paused for each diff."
+      ]
     },
     {
       "id": "p3l2-v2-088",
       "question": "What is rewind-replay debugging?",
-      "answer": "Debugging by restarting from earlier and earlier checkpoints to find the bug."
+      "answer": "Debugging by restarting from earlier and earlier checkpoints to find the bug.",
+      "distractors": [
+        "Debugging by stepping forward one instruction at a time from the start.",
+        "Debugging by recording every memory write to disk as it happens.",
+        "Debugging by rerunning the program with random inputs until it fails."
+      ]
     },
     {
       "id": "p3l2-v2-089",
       "question": "What is process migration?",
-      "answer": "Checkpoint a process to another machine and resume it there."
+      "answer": "Checkpoint a process to another machine and resume it there.",
+      "distractors": [
+        "Moving a process's pages from memory to a swap device.",
+        "Moving a process from one CPU to another on the same machine.",
+        "Moving a process to a different address space on the same machine."
+      ]
     },
     {
       "id": "p3l2-v2-090",
       "question": "How is a process migrated with only a short pause?",
-      "answer": "Repeated fast checkpoints until the remaining dirty state is small, then pause and copy."
+      "answer": "Repeated fast checkpoints until the remaining dirty state is small, then pause and copy.",
+      "distractors": [
+        "Pause it once, copy all of its memory, then resume it on the new machine.",
+        "Copy only its code; data is fetched from the old machine on demand.",
+        "Copy its memory in one pass while it runs, then resume it without pausing."
+      ]
     },
     {
       "id": "p3l2-v2-091",
       "question": "Lecture quiz: what happens when you checkpoint a process more frequently?",
       "answer": "More state is checkpointed, overhead is higher, and recovery is faster.",
-      "memory": "Rare checkpoints amortize repeated writes to the same page into one dirty page."
+      "memory": "Rare checkpoints amortize repeated writes to the same page into one dirty page.",
+      "distractors": [
+        "Less state is checkpointed, overhead is lower, and recovery is faster.",
+        "More state is checkpointed, overhead is higher, and recovery is slower.",
+        "Less state is checkpointed, overhead is higher, and recovery is slower."
+      ]
     },
     {
       "id": "p3l2-v2-092",
       "question": "A process accesses a virtual address that was never allocated to it. What happens?",
       "answer": "The MMU faults and traps to the kernel; the page-fault handler finds the access illegal and typically sends the process SIGSEGV (segmentation fault).",
-      "memory": "Not-present = fixable (bring the page in). Never allocated = illegal (kill/signal)."
+      "memory": "Not-present = fixable (bring the page in). Never allocated = illegal (kill/signal).",
+      "distractors": [
+        "The MMU faults and traps to the kernel; the handler maps a fresh zeroed page there and restarts (allocation on first touch).",
+        "The MMU faults and traps to the kernel; the handler reads the page in from swap and restarts the instruction.",
+        "The MMU translates it through a default mapping, so the access silently reads whatever is in that frame."
+      ]
     },
     {
       "id": "p3l2-v2-093",
       "question": "A process writes to a page whose page table entry marks it read-only. What happens?",
       "answer": "The MMU raises a protection fault; the handler checks why. If the page is copy-on-write, the OS copies it; otherwise it's a violation (SIGSEGV).",
-      "memory": "The fault's error code tells not-present apart from a permission violation."
+      "memory": "The fault's error code tells not-present apart from a permission violation.",
+      "distractors": [
+        "The MMU raises a protection fault; the handler checks why. If the page is copy-on-write, it's a violation (SIGSEGV); otherwise the OS copies it.",
+        "The MMU allows the write but sets the dirty bit; the handler later checks whether the page was copy-on-write and copies it if so.",
+        "The MMU raises a protection fault; the handler makes the page writable and restarts, since read-only bits are only advisory hints."
+      ]
     },
     {
       "id": "p3l2-v2-094",
       "question": "Copy-on-write: once the OS has copied a page for the process that wrote to it, does the original page stay write-protected?",
-      "answer": "It depends on who else still shares the original page; protection is removed only when no other process maps it."
+      "answer": "It depends on who else still shares the original page; protection is removed only when no other process maps it.",
+      "distractors": [
+        "Yes: the original stays write-protected for the rest of its life, even after no other process maps it anymore.",
+        "No: as soon as one copy is made, the original becomes writable for every process that still shares it.",
+        "It depends on the page's dirty bit; protection is removed only once the original has been written back to disk."
+      ]
     },
     {
       "id": "p3l2-v2-095",
       "question": "Copy-on-write after fork: what two costs does it save if the shared pages are never written?",
-      "answer": "The memory for a second copy, and the time to copy the pages."
+      "answer": "The memory for a second copy, and the time to copy the pages.",
+      "distractors": [
+        "The time to fork, and the time to exec the new program.",
+        "The disk space for swap, and the TLB entries for the child.",
+        "The memory for page tables, and one context switch."
+      ]
     },
     {
       "id": "p3l2-v2-096",
       "question": "How do you work out the number of entries in a single-level page table?",
       "answer": "2^(VPN bits), where VPN bits = virtual address bits − offset bits, and offset bits = log2(page size).",
-      "memory": "12-bit addresses, 32 B pages: 5-bit offset → 7-bit VPN → 128 entries."
+      "memory": "12-bit addresses, 32 B pages: 5-bit offset → 7-bit VPN → 128 entries.",
+      "distractors": [
+        "2^(offset bits), where offset bits = log2(page size), and VPN bits = virtual address bits − offset bits.",
+        "2^(VPN bits), where VPN bits = physical address bits − offset bits, and offset bits = log2(page size).",
+        "VPN bits × page size, where VPN bits = virtual address bits − offset bits, and offset bits = log2(page size)."
+      ]
     },
     {
       "id": "p3l2-v2-097",
       "question": "In a hierarchical page table, how much virtual memory does one outer (page table directory) entry cover?",
       "answer": "2^(inner index bits + offset bits) bytes, i.e., one inner page table's entries × the page size.",
-      "memory": "Lecture quiz: 4-bit inner index + 6-bit offset → 1 KB per outer entry."
+      "memory": "Lecture quiz: 4-bit inner index + 6-bit offset → 1 KB per outer entry.",
+      "distractors": [
+        "2^(outer index bits + offset bits) bytes, i.e., the whole outer table's entries × the page size.",
+        "2^(inner index bits) bytes, i.e., one inner page table's entries × the entry size.",
+        "2^(inner index bits + offset bits) entries, i.e., one inner page table's size × the number of levels."
+      ]
     },
     {
       "id": "p3l2-v2-098",
       "question": "TLB miss on a system with a hierarchical page table: what happens?",
       "answer": "Each page-table level is read from memory (a page-table walk) to produce the frame number, and the translation is cached in the TLB.",
       "diagram": "```mermaid\nflowchart LR\n  VA[\"virtual address\"] --> TLB{\"TLB hit?\"}\n  TLB -- yes --> PA[\"physical address\"]\n  TLB -- no --> L1[\"read outer table entry\"] --> L2[\"read inner table entry\"] --> PFN[\"frame number\"]\n  PFN --> FILL[\"cache translation in TLB\"] --> PA\n```",
-      "memory": "A TLB hit skips every one of those page-table memory accesses."
+      "memory": "A TLB hit skips every one of those page-table memory accesses.",
+      "distractors": [
+        "The OS's page-fault handler reads each page-table level from memory and installs the resulting translation in the TLB.",
+        "Only the last page-table level is read from memory, since the upper levels stay cached in the TLB after the first walk.",
+        "The MMU raises a page fault, and the OS loads the page from disk, then retries the access with a fresh TLB entry."
+      ]
     },
     {
       "id": "p3l2-v2-099",
       "question": "Why does adding page-table levels make the TLB more important?",
       "answer": "Each extra level adds a memory access to every translation that misses the TLB.",
-      "memory": "4 levels: 5 memory accesses per reference on a TLB miss."
+      "memory": "4 levels: 5 memory accesses per reference on a TLB miss.",
+      "distractors": [
+        "Each extra level makes TLB entries larger, so fewer fit.",
+        "Each extra level must be flushed from the TLB on every context switch.",
+        "Each extra level adds a page fault to every TLB miss."
+      ]
     },
     {
       "id": "p3l2-v2-100",
       "question": "How does the OS let processes use more memory than is physically present?",
-      "answer": "Virtual memory plus demand paging: only needed pages stay in physical frames; the rest are swapped to disk and faulted back in on access."
+      "answer": "Virtual memory plus demand paging: only needed pages stay in physical frames; the rest are swapped to disk and faulted back in on access.",
+      "distractors": [
+        "Memory compression: every page is kept compressed in RAM, so all of a process's pages fit without touching the disk.",
+        "Large pages: mapping memory in 2 MB pages shrinks the page tables enough that every process's pages fit in RAM.",
+        "Segmentation: each process gets only the segments it declares, so unused address ranges need no physical memory."
+      ]
     }
   ]
 }

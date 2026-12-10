@@ -5,22 +5,22 @@
     {
       "id": "fin-001",
       "question": "A blocked task's I/O just completed. What does the OS do with it until it runs again on the CPU?",
-      "answer": "Puts it on the ready queue (runqueue). When the scheduler next runs, it picks a task by its policy and dispatches it: context switch, enter user mode, jump to the task's next instruction.",
+      "answer": "Moves it to the ready queue. The scheduler later picks it by its policy and dispatches it with a context switch.",
       "memory": "Scheduler runs when the CPU goes idle, a task becomes ready, or a timeslice expires.",
       "distractors": [
-        "Runs it immediately on the CPU, preempting whatever is running.",
-        "Moves it to the expired array until all other tasks finish their timeslices.",
-        "Leaves it on the device's wait queue until the scheduler polls the device."
+        "Moves it to the head of the ready queue. The scheduler must run it next so its I/O result isn't overwritten.",
+        "Keeps it on the device's wait queue. The scheduler later checks the device and moves it onto the CPU directly.",
+        "Gives it the CPU at once by preempting the running task, since I/O completions have the highest priority."
       ]
     },
     {
       "id": "fin-002",
       "question": "Why must the runqueue data structure be designed together with the scheduling algorithm?",
-      "answer": "The algorithm needs to find its next task quickly: FIFO for FCFS, an ordered queue or tree for SJF, per-priority queues for priority scheduling.",
+      "answer": "So the scheduler can find its next task quickly: e.g., a FIFO for FCFS, an ordered tree for SJF, per-priority queues.",
       "distractors": [
-        "Because the runqueue also stores each task's page table.",
-        "Because every algorithm must use the same FIFO queue for fairness.",
-        "Because the hardware dictates the runqueue layout."
+        "So the scheduler stays fair: every policy needs one shared FIFO so that no task is passed over or starved.",
+        "So context switches stay cheap: the runqueue stores each task's saved registers in the order they're restored.",
+        "So the timer can be programmed: the runqueue's length sets how long each timeslice lasts under the policy."
       ]
     },
     {
@@ -29,31 +29,31 @@
       "answer": "The timer interrupt, running the scheduler, and the context switch (plus cache pollution afterward).",
       "memory": "Keep the timeslice ≫ the context-switch time so this overhead stays small.",
       "distractors": [
-        "Copying the task's address space to disk.",
-        "Flushing every dirty page to disk.",
-        "Re-running the task's last instruction."
+        "Writing the task's dirty pages to disk, running the scheduler, and reloading those pages when it resumes.",
+        "The timer interrupt, re-reading the task's code from disk, and re-executing its last few instructions.",
+        "Recomputing every task's priority, re-sorting the whole runqueue, and zeroing the next task's cache lines."
       ]
     },
     {
       "id": "fin-004",
       "question": "A server runs long CPU-bound batch jobs and nobody waits on them interactively. Should its timeslices be long or short?",
-      "answer": "Long: fewer context switches, so higher throughput and CPU utilization and lower average completion time. Wait time suffers, but nobody notices it.",
+      "answer": "Long: fewer context switches, so higher throughput and lower average completion time; longer waits don't matter here.",
       "memory": "Lecture: an infinite timeslice gives CPU-bound tasks the best throughput and completion time.",
       "distractors": [
-        "Short, so each batch job starts sooner.",
-        "Short, to keep the I/O devices busy.",
-        "It makes no difference for CPU-bound jobs."
+        "Long: longer slices give each job a lower wait time, which is the metric a batch server cares about most.",
+        "Short: each job gets the CPU sooner, so average completion time drops and overall throughput goes up.",
+        "Either: with only CPU-bound jobs, every slice length gives the same throughput and completion time."
       ]
     },
     {
       "id": "fin-005",
       "question": "Find the flaw: \"I/O-bound tasks always yield before their timeslice ends, so timeslice length never matters for them.\"",
-      "answer": "It holds only when every task is I/O-bound. With a CPU-bound task present, a long timeslice makes I/O tasks wait behind it, so their devices sit idle and responsiveness drops.",
+      "answer": "It fails when a CPU-bound task is present: with a long slice, I/O tasks wait behind it, so devices idle and responsiveness drops.",
       "memory": "Lecture example: CPU-bound T1 + I/O-bound T2: a 1 s slice beats a 5 s slice on throughput and wait time.",
       "distractors": [
-        "It's correct: I/O-bound tasks are never affected by the timeslice.",
-        "The flaw: I/O-bound tasks never yield on their own.",
-        "The flaw: I/O-bound tasks always prefer long timeslices."
+        "It fails because I/O tasks also need long slices: a short slice preempts them mid-burst before they can issue their I/O.",
+        "It fails because I/O tasks rarely yield on their own: the timer has to preempt them, so the slice sets their I/O rate.",
+        "No flaw: I/O tasks block before their slice ends, so their device utilization is the same for any slice length."
       ]
     },
     {
@@ -62,9 +62,9 @@
       "answer": "Completion: A 4, B 6, C 12 → 22 ÷ 3 ≈ 7.33 s. Wait: 0, 4, 6 → 10 ÷ 3 ≈ 3.33 s.",
       "memory": "Throughput = 3 ÷ 12 = 0.25 tasks/s.",
       "distractors": [
-        "Completion ≈ 6.67 s; wait ≈ 2.67 s.",
-        "Completion = 8 s; wait = 2 s.",
-        "Completion = 4 s; wait = 0 s."
+        "Completion: B 2, A 6, C 12 → 20 ÷ 3 ≈ 6.67 s. Wait: 0, 2, 6 → 8 ÷ 3 ≈ 2.67 s.",
+        "Completion: A 4, B 6, C 12 → 22 ÷ 3 ≈ 7.33 s. Wait: 0, 4, 10 → 14 ÷ 3 ≈ 4.67 s.",
+        "Completion: A 4, B 2, C 6 → 12 ÷ 3 = 4 s. Wait: 0, 4, 6 → 10 ÷ 3 ≈ 3.33 s."
       ]
     },
     {
@@ -73,20 +73,20 @@
       "answer": "Order B, A, C. Completion: 2, 6, 12 → 20 ÷ 3 ≈ 6.67 s. Wait: 0, 2, 6 → 8 ÷ 3 ≈ 2.67 s.",
       "memory": "Throughput is unchanged at 0.25 tasks/s; only the order changed.",
       "distractors": [
-        "Completion ≈ 7.33 s; wait ≈ 3.33 s.",
-        "Completion = 8 s; wait = 2 s.",
-        "Completion = 6 s; wait = 3 s."
+        "Order A, B, C. Completion: 4, 6, 12 → 22 ÷ 3 ≈ 7.33 s. Wait: 0, 4, 6 → 10 ÷ 3 ≈ 3.33 s.",
+        "Order B, A, C. Completion: 2, 6, 12 → 20 ÷ 3 ≈ 6.67 s. Wait: 0, 2, 4 → 6 ÷ 3 = 2 s.",
+        "Order C, A, B. Completion: 6, 10, 12 → 28 ÷ 3 ≈ 9.33 s. Wait: 0, 6, 10 → 16 ÷ 3 ≈ 5.33 s."
       ]
     },
     {
       "id": "fin-008",
       "question": "Practice: round robin with a 2 s timeslice, no switching cost. A needs 4 s, B needs 2 s, C needs 6 s, all present at t = 0 in the order A, B, C. When does each finish, and what is the average completion time?",
-      "answer": "B at 4, A at 8, C at 12 → (8 + 4 + 12) ÷ 3 = 8 s.",
+      "answer": "B at 4, A at 8, C at 12 → 24 ÷ 3 = 8 s.",
       "memory": "Timeline: A 0–2, B 2–4, C 4–6, A 6–8, C 8–12.",
       "distractors": [
-        "A at 4, B at 6, C at 12 → ≈ 7.33 s.",
-        "B at 2, A at 6, C at 12 → ≈ 6.67 s.",
-        "B at 4, A at 6, C at 12 → ≈ 7.33 s."
+        "A at 4, B at 6, C at 12 → 22 ÷ 3 ≈ 7.33 s.",
+        "B at 2, A at 6, C at 12 → 20 ÷ 3 ≈ 6.67 s.",
+        "B at 4, A at 10, C at 12 → 26 ÷ 3 ≈ 8.67 s."
       ]
     },
     {
@@ -97,7 +97,7 @@
       "distractors": [
         "A at 5, B at 7, C at 10.",
         "B at 3, A at 7, C at 10.",
-        "C at 3, B at 5, A at 10."
+        "B at 3, C at 6, A at 11."
       ]
     },
     {
@@ -106,9 +106,9 @@
       "answer": "4 ÷ (4 + 0.5) ≈ 89%.",
       "memory": "Stretching the slice to 9.5 ms → 9.5 ÷ 10 = 95%.",
       "distractors": [
-        "4 ÷ 0.5 = 800%.",
-        "0.5 ÷ 4.5 ≈ 11%.",
-        "100%: all tasks are CPU-bound."
+        "0.5 ÷ (4 + 0.5) ≈ 11%.",
+        "4 ÷ (4 + 2 × 0.5) = 80%.",
+        "(4 − 0.5) ÷ (4 + 0.5) ≈ 78%."
       ]
     },
     {
@@ -117,9 +117,9 @@
       "answer": "10 ms: 9 of every 11 ms ≈ 82%. 1 ms: 9 of every 10 ms = 90%.",
       "memory": "With 10 ms slices T2 waits up to a full slice behind T1 before it can issue its next I/O, so the device idles. Short slices favor I/O-device utilization.",
       "distractors": [
-        "Both 90%: T2 always yields before its slice ends.",
-        "10 ms: 90%. 1 ms: ≈ 82%.",
-        "10 ms: 100%. 1 ms: 50%."
+        "10 ms: 9 of every 10 ms = 90%. 1 ms: 9 of every 10 ms = 90%.",
+        "10 ms: 9 of every 10 ms = 90%. 1 ms: 9 of every 11 ms ≈ 82%.",
+        "10 ms: 1 of every 11 ms ≈ 9%. 1 ms: 1 of every 10 ms = 10%."
       ]
     },
     {
@@ -128,19 +128,19 @@
       "answer": "17.75 s: T1 finishes at 15.2 and T2 at 20.3.",
       "memory": "Timeline: T1 0–5, T2 5.1–10.1, T1 10.2–15.2, T2 15.3–20.3. With a 1 s slice it's 21.35 s; with no preemption, 15.05 s.",
       "distractors": [
-        "21.35 s: T1 at 20.8, T2 at 21.9.",
-        "15.05 s: T1 at 10, T2 at 20.1.",
-        "20 s: both tasks finish at 20."
+        "17.5 s: T1 finishes at 15 and T2 at 20.",
+        "15.05 s: T1 finishes at 10 and T2 at 20.1.",
+        "17.65 s: T1 finishes at 15.1 and T2 at 20.2."
       ]
     },
     {
       "id": "fin-013",
       "question": "Why does a multi-level feedback queue give each level a different timeslice?",
-      "answer": "To match the slice to the task type: I/O-bound tasks sit at the top with short slices (and highest priority); CPU-bound tasks sink to the bottom with long slices, avoiding needless switches.",
+      "answer": "To match the slice to the task type: I/O-bound tasks stay at the top with short slices; CPU-bound tasks sink to long slices.",
       "distractors": [
-        "So that each level can use a different runqueue structure.",
-        "So that CPU-bound tasks get the shortest slices and finish sooner.",
-        "So that new tasks start at the bottom with the longest slice."
+        "To match the slice to the task type: CPU-bound tasks stay at the top with short slices; I/O-bound tasks sink to long slices.",
+        "To keep overhead equal per level: lower levels hold fewer tasks, so each one can afford a longer slice per turn.",
+        "To keep CPU shares fair: every level gets equal time per round, so crowded levels must use shorter slices."
       ]
     },
     {
@@ -149,19 +149,20 @@
       "answer": "First it's demoted a level (more CPU-bound than assumed); later it's promoted back up (it now behaves I/O-bound).",
       "memory": "The feedback corrects the initial guess in both directions.",
       "distractors": [
-        "It's demoted both times.",
-        "It stays in the same level; MLFQ never moves tasks.",
-        "It's promoted first, then demoted."
+        "First it's demoted a level (more CPU-bound than assumed); later it's demoted again (blocking early marks low priority).",
+        "First it's promoted a level (it used its slice efficiently); later it's promoted again (it now behaves I/O-bound).",
+        "First it's promoted a level (it used its slice efficiently); later it's demoted (blocking early lowers priority)."
       ]
     },
     {
       "id": "fin-015",
       "question": "How does the Linux O(1) scheduler's use of feedback differ from MLFQ's?",
-      "answer": "O(1) adjusts a task's priority by its sleep time (−5 for long sleepers, +5 for short), and gives high-priority interactive tasks the longest slices. MLFQ moves tasks between levels by whether they used their full slice, giving interactive tasks the shortest slices.",
+      "answer": "O(1) adjusts priority by sleep time and gives interactive tasks the longest slices; MLFQ moves tasks by slice use and gives them the shortest.",
+      "memory": "O(1) feedback: long sleep → priority −5 (boost); short sleep → +5.",
       "distractors": [
-        "O(1) has no feedback at all; it uses fixed priorities.",
-        "Both give interactive tasks the shortest timeslices.",
-        "O(1) uses hardware counters; MLFQ uses sleep time."
+        "O(1) moves tasks between levels by slice use and gives interactive tasks the shortest slices; MLFQ adjusts priority by sleep time.",
+        "O(1) adjusts priority by sleep time and gives interactive tasks the shortest slices; MLFQ moves tasks by slice use, with the same result.",
+        "O(1) adjusts priority by hardware counters and gives memory-bound tasks the longest slices; MLFQ moves tasks by slice use."
       ]
     },
     {
@@ -170,30 +171,30 @@
       "answer": "Interactive tasks could wait unpredictably long (jitter) once moved to the Expired array, and it made no fairness guarantees.",
       "memory": "Lecture quiz: the main reason was interactive tasks' unpredictable waits, not scheduling cost under load.",
       "distractors": [
-        "Selecting a task took O(n) time under high load, and it lacked real-time priorities.",
-        "It couldn't support more than 140 tasks, and it starved real-time tasks.",
-        "It used too much memory for its two arrays, and it ignored nice values."
+        "Picking the next task took O(n) time under heavy load, and it had no support for real-time priorities.",
+        "Interactive tasks could wait unpredictably long in the Expired array, and its 140 priority levels capped the task count.",
+        "Its sleep-time heuristics starved CPU-bound batch jobs, and swapping the Active and Expired arrays took O(n) time."
       ]
     },
     {
       "id": "fin-017",
       "question": "How does Linux CFS give each task a fair share of the CPU?",
-      "answer": "It always runs the task with the smallest vruntime (the leftmost node of a red-black tree), and scales how fast vruntime grows by priority: faster for low priority, slower for high.",
+      "answer": "It runs the task with the smallest vruntime (leftmost in a red-black tree); vruntime grows faster for low priority, slower for high.",
       "memory": "Select is O(1); adding a task is O(log n).",
       "distractors": [
-        "It gives every task the same fixed timeslice in strict round robin.",
-        "It swaps an Active and an Expired array once all slices are used.",
-        "It boosts tasks that sleep a lot by subtracting 5 from their priority."
+        "It runs the task with the largest vruntime (rightmost in a red-black tree); vruntime grows faster for high priority, slower for low.",
+        "It runs the task with the smallest vruntime (leftmost in a red-black tree); vruntime grows faster for high priority, slower for low.",
+        "It runs the task with the largest vruntime (rightmost in a red-black tree); vruntime grows faster for low priority, slower for high."
       ]
     },
     {
       "id": "fin-018",
       "question": "Fedorova's paper on chip-multithreaded processors: what is the goal of the scheduler she argues for?",
-      "answer": "Maximize total system throughput (aggregate IPC) by co-scheduling threads that don't contend for the same core resources: mix CPU-bound and memory-bound threads on each core.",
+      "answer": "Maximize total throughput (aggregate IPC) by co-scheduling threads that don't contend for a core: mix CPU- and memory-bound threads.",
       "distractors": [
-        "Minimize each thread's wait time by spreading threads evenly across cores.",
-        "Keep each thread on one core to preserve cache affinity.",
-        "Give memory-bound threads their own cores so they don't slow the others."
+        "Maximize total throughput (aggregate IPC) by grouping similar threads: CPU-bound ones on one core, memory-bound ones on another.",
+        "Minimize each thread's wait time by spreading threads evenly across cores, so no hardware context ever sits idle.",
+        "Maximize cache affinity by keeping each thread on the core whose cache already holds its working set."
       ]
     },
     {
@@ -202,9 +203,9 @@
       "answer": "Cycles and instructions retired (giving CPI/IPC), plus cache-miss counters such as last-level-cache misses.",
       "memory": "Real schedulers combine several counters and models trained on known workloads, because a single counter is ambiguous.",
       "distractors": [
-        "Sleep time and the number of voluntary context switches.",
-        "The number of page faults and the process's nice value.",
-        "Disk queue length and network packets received."
+        "Sleep time and voluntary context switches (giving interactivity), plus each thread's nice value.",
+        "Page faults and resident set size (giving memory footprint), plus TLB-shootdown counts per thread.",
+        "Disk queue length and interrupts per second (giving I/O load), plus the runqueue length per core."
       ]
     },
     {
@@ -212,63 +213,63 @@
       "question": "Why isn't a high last-level-cache miss count alone enough to label a thread memory-bound?",
       "answer": "It can also mean the thread just started a new phase and is running with a cold cache.",
       "distractors": [
-        "Cache misses are never counted by hardware.",
-        "A high miss count always means the thread is CPU-bound.",
-        "Cache misses only happen in kernel mode."
+        "It can also mean the thread is I/O-bound: each disk read it waits on is counted as a cache miss.",
+        "It can also mean the thread is compute-heavy: CPU-bound threads tend to have the highest miss counts.",
+        "Misses are counted only in kernel mode, so a thread's user-level misses don't show up in the count."
       ]
     },
     {
       "id": "fin-021",
       "question": "Fedorova showed mixed-CPI cores win in simulation. Why doesn't that make CPI a practical scheduling metric?",
-      "answer": "Real benchmark workloads have CPI values clustered close together, not spread out like her synthetic 1, 6, 11, 16, so CPI can't tell them apart.",
+      "answer": "Real workloads' CPI values cluster close together, unlike her synthetic 1, 6, 11, 16, so CPI can't tell threads apart.",
       "memory": "Lasting lesson: schedule with resource contention in mind (pipeline, cache, memory controller), not just load balance.",
       "distractors": [
-        "Because real CPUs can't run more than one hardware thread per core.",
-        "Because CPI is the same for every thread on a core.",
-        "Because mixing CPU-bound and memory-bound threads always hurts real workloads."
+        "Real workloads' CPI values change too fast between phases, so any sample is stale before the scheduler can use it.",
+        "Real processors don't expose cycle or instruction counters, so CPI can only be measured in a simulator like hers.",
+        "Measuring CPI needs per-thread sampling that costs more cycles than mixing the threads would ever gain back."
       ]
     },
     {
       "id": "fin-022",
       "question": "A process touches a page that was allocated to it but is currently swapped out to disk. What happens?",
-      "answer": "The present bit is 0, so the MMU page-faults and traps to the kernel. The OS reads the page from swap into a free frame (evicting one if needed), updates the page table entry, and restarts the instruction.",
+      "answer": "Present bit is 0, so the MMU faults to the kernel; the OS reads the page from swap into a frame, updates the PTE, and restarts.",
       "memory": "The page will probably land in a different physical frame than before.",
       "distractors": [
-        "The MMU fetches the page from disk itself, without involving the OS.",
-        "The OS sends the process SIGSEGV, because the page isn't in memory.",
-        "The access returns zeros until the page is swapped back in."
+        "Present bit is 0, so the MMU faults to the kernel; the OS maps a fresh zeroed frame there, updates the PTE, and restarts.",
+        "Present bit is 0, so the MMU itself reads the page from swap into a free frame and retries, without involving the OS.",
+        "Present bit is 0, so the MMU itself maps a fresh zeroed frame there and retries, without involving the OS."
       ]
     },
     {
       "id": "fin-023",
       "question": "A process accesses a virtual address that was never allocated to it. What happens?",
-      "answer": "The MMU faults and traps to the kernel; the page-fault handler finds the address isn't in any valid region and sends the process SIGSEGV (segmentation fault).",
+      "answer": "The MMU faults to the kernel; the handler finds the address in no valid region and sends the process SIGSEGV.",
       "distractors": [
-        "The OS allocates a new zeroed page there (allocation on first touch).",
-        "The OS swaps the page in from disk.",
-        "The access silently succeeds and reads whatever is in that frame."
+        "The MMU faults to the kernel; the handler maps a fresh zeroed page there and restarts (allocation on first touch).",
+        "The MMU faults to the kernel; the handler reads the page in from swap and restarts the instruction.",
+        "The MMU translates it through a default mapping, so the access reads whatever is in that frame."
       ]
     },
     {
       "id": "fin-024",
       "question": "After fork with copy-on-write, the child writes to a shared page. What happens?",
-      "answer": "The page is write-protected, so the MMU faults. The OS copies the page, points the child's page table entry at the new writable copy, and restarts the write.",
+      "answer": "The page is write-protected, so the MMU faults; the OS copies the page, points the child's PTE at the copy, and restarts.",
       "memory": "The original stays write-protected while anyone else still shares it.",
       "distractors": [
-        "The child gets SIGSEGV, because the page is read-only.",
-        "Both processes see the write, since they share the page.",
-        "The OS copies the child's whole address space at that moment."
+        "The page is write-protected, so the MMU faults; the OS sends the child SIGSEGV, since shared pages are read-only.",
+        "The page is write-protected, so the MMU faults; the OS copies the child's entire address space, then restarts.",
+        "The page is shared and writable, so the write succeeds and the parent sees it too, until one of them calls exec."
       ]
     },
     {
       "id": "fin-025",
       "question": "How does the OS let processes use more virtual memory than there is physical memory?",
-      "answer": "Demand paging: only pages in use stay in physical frames; the rest live in swap and are faulted in on access, while a replacement policy (an LRU variant) picks pages to evict.",
+      "answer": "Demand paging: only in-use pages stay in frames; the rest live in swap and fault in on access, and a replacement policy picks victims.",
       "memory": "Prefer evicting clean pages: dirty ones must be written to disk first.",
       "distractors": [
-        "It compresses every page so all of them fit in RAM.",
-        "It refuses to start processes once physical memory is full.",
-        "It gives each process a smaller address space than the hardware allows."
+        "Memory compression: every page is kept compressed in RAM, so all of a process's pages fit without touching the disk.",
+        "Large pages: mapping memory in 2 MB pages shrinks the page tables enough that every process's pages fit in RAM.",
+        "Segmentation: each process gets just the segments it declares, so unused address ranges need no frames."
       ]
     },
     {
@@ -277,9 +278,9 @@
       "answer": "Hit: 1 (just the data). Miss: 5 (4 page-table levels + the data).",
       "memory": "That's why multi-level tables depend on a high TLB hit rate (locality).",
       "distractors": [
-        "Hit: 5. Miss: 1.",
-        "Hit: 1. Miss: 2.",
-        "Hit: 4. Miss: 8."
+        "Hit: 2 (the TLB + the data). Miss: 5 (4 page-table levels + the data).",
+        "Hit: 1 (just the data). Miss: 4 (one per page-table level).",
+        "Hit: 1 (just the data). Miss: 2 (one page-table entry + the data)."
       ]
     },
     {
@@ -287,9 +288,9 @@
       "question": "Practice: 32-bit virtual addresses, 8 KB pages, 4-byte page table entries, single-level page table. How big is the page table?",
       "answer": "2 MB: 13 offset bits → 19 VPN bits → 2^19 entries × 4 B.",
       "distractors": [
-        "4 MB: 2^20 entries × 4 B.",
-        "1 MB: 2^18 entries × 4 B.",
-        "8 KB: one page."
+        "4 MB: 12 offset bits → 20 VPN bits → 2^20 entries × 4 B.",
+        "1 MB: 14 offset bits → 18 VPN bits → 2^18 entries × 4 B.",
+        "4 GB: 13 offset bits → 19 VPN bits → 2^19 entries × 8 KB."
       ]
     },
     {
@@ -298,21 +299,21 @@
       "answer": "2^9 = 512 entries × 8 B = 4 KB: each table fits exactly in one page.",
       "memory": "48 − 12 offset bits = 36 = 4 × 9.",
       "distractors": [
-        "2^12 = 4096 entries, 32 KB each.",
-        "2^36 entries, 512 GB total.",
-        "512 entries × 4 B = 2 KB."
+        "2^9 = 512 entries × 4 B = 2 KB: two tables fit in each page.",
+        "2^12 = 4096 entries × 8 B = 32 KB: each table spans eight pages.",
+        "2^12 = 4096 entries × 4 B = 16 KB: each table spans four pages."
       ]
     },
     {
       "id": "fin-029",
       "question": "Practice: 32-bit addresses split 10-bit outer / 10-bit inner / 12-bit offset, 4-byte entries. A process uses only 8 MB of code at the bottom and 4 MB of stack at the top. How much memory do its page tables take?",
-      "answer": "16 KB: each inner table covers 2^10 × 4 KB = 4 MB, so 3 inner tables (2 for code, 1 for stack) × 4 KB + the 4 KB outer table.",
-      "diagram": "| outer index | inner index | offset |\n| --- | --- | --- |\n| 10 bits | 10 bits | 12 bits |\n\nOne inner table = 2^10 entries × 4 KB pages = 4 MB of address space.\n\n```mermaid\nflowchart LR\n  OUT[\"outer table (4 KB)\"] --> C1[\"inner table: code 0-4 MB\"]\n  OUT --> C2[\"inner table: code 4-8 MB\"]\n  OUT --> GAP[\"middle of address space:<br/>no inner tables\"]\n  OUT --> ST[\"inner table: stack (top 4 MB)\"]\n  style GAP stroke-dasharray: 5 5\n```",
+      "answer": "16 KB: each inner table maps 4 MB, so 2 for code + 1 for stack, plus the outer table, at 4 KB each.",
       "memory": "A flat table would need 4 MB.",
+      "diagram": "| outer index | inner index | offset |\n| --- | --- | --- |\n| 10 bits | 10 bits | 12 bits |\n\nOne inner table = 2^10 entries × 4 KB pages = 4 MB of address space.\n\n```mermaid\nflowchart LR\n  OUT[\"outer table (4 KB)\"] --> C1[\"inner table: code 0-4 MB\"]\n  OUT --> C2[\"inner table: code 4-8 MB\"]\n  OUT --> GAP[\"middle of address space:<br/>no inner tables\"]\n  OUT --> ST[\"inner table: stack (top 4 MB)\"]\n  style GAP stroke-dasharray: 5 5\n```",
       "distractors": [
-        "4 MB, the same as a flat page table.",
-        "12 KB: only the 3 inner tables are needed.",
-        "8 KB: one inner table plus the outer table."
+        "12 KB: each inner table maps 4 MB, so 2 for code + 1 for stack; the outer table lives in a register.",
+        "28 KB: each inner table maps 2 MB, so 4 for code + 2 for stack, plus the outer table, at 4 KB each.",
+        "24 KB: each inner table maps 2 MB, so 4 for code + 2 for stack; the outer table lives in a register."
       ]
     },
     {
@@ -321,9 +322,9 @@
       "answer": "It halves: the offset gains 1 bit, so the VPN loses 1 bit and there are half as many entries.",
       "memory": "Larger pages also mean more TLB reach, but more internal fragmentation.",
       "distractors": [
-        "It doubles, because each entry must describe more memory.",
-        "It stays the same; page size doesn't affect the table.",
-        "It shrinks by 4×, because both the VPN and the PFN shrink."
+        "It doubles: each entry now describes twice as much memory, so every entry is twice as big.",
+        "It stays the same: the VPN width is fixed by the address width, so the entry count is unchanged.",
+        "It halves: each entry shrinks by half, since it stores one fewer bit of the page offset."
       ]
     },
     {
@@ -332,41 +333,41 @@
       "answer": "When the process uses its whole address space densely: every inner table is needed, and the outer table adds extra.",
       "memory": "The savings come from gaps in a sparse address space, which is why they matter most on 64-bit systems.",
       "distractors": [
-        "Never: hierarchical tables are always smaller.",
-        "When the process uses very little memory.",
-        "When the TLB hit rate is high."
+        "When the process uses very little memory: the outer table alone is as big as a flat table would be.",
+        "When the process's regions are far apart: each separate region needs its own outer and inner tables.",
+        "When the TLB hit rate is high: the extra levels then cost more memory than they save in entries."
       ]
     },
     {
       "id": "fin-032",
       "question": "For two processes to share memory, what does the OS need to do?",
-      "answer": "Create the shared region (e.g., a SysV segment or a POSIX shm file) and map the same physical pages into both processes' page tables when they attach.",
+      "answer": "Create a shared region (SysV segment or POSIX shm) and map the same physical frames into both processes' page tables on attach.",
       "memory": "After that the OS is out of the data path.",
       "distractors": [
-        "Copy each write from one process's memory into the other's.",
-        "Merge the two processes into one address space.",
-        "Give both processes the same page table."
+        "Create a shared region (SysV segment or POSIX shm) and give both processes one common page table to switch into on attach.",
+        "Create a shared region (SysV segment or POSIX shm) and have the kernel copy each write into the other process's private pages.",
+        "Fork one process from the other, so that all their pages stay shared between them for both reads and writes."
       ]
     },
     {
       "id": "fin-033",
       "question": "Two processes attach the same shared-memory region. Do they see it at the same virtual address, and what does that mean for pointers stored inside it?",
-      "answer": "Not necessarily: each process maps it at its own virtual address. A raw pointer into the region may be wrong in the other process, so store offsets instead.",
+      "answer": "Not necessarily: each maps it at its own virtual address, so a raw pointer stored inside may be wrong for the other; store offsets.",
       "memory": "The offsets advice follows from the lecture's point that the virtual addresses can differ; the lecture doesn't state it.",
       "distractors": [
-        "Yes, always: the OS guarantees identical virtual addresses.",
-        "No, and pointers still work because the MMU translates them for the other process.",
-        "Yes, because both processes share one page table."
+        "Yes: the OS maps a shared region at one virtual address in every process, so raw pointers stored inside it stay valid.",
+        "Not necessarily: each maps it at its own address, but the MMU rewrites stored pointers for the other, so they stay valid.",
+        "Not necessarily: each maps it at its own address, so the region can't hold pointers or offsets, only plain values."
       ]
     },
     {
       "id": "fin-034",
       "question": "With shared-memory IPC, is data ever still copied?",
-      "answer": "Yes, if it was produced outside the shared region: it must be copied in once. But no kernel-mediated copies or system calls are needed to exchange it.",
+      "answer": "Yes, if it was produced outside the region: it's copied in once. But exchanging it needs no kernel copies or system calls.",
       "distractors": [
-        "Never: shared memory is always zero-copy.",
-        "Yes: the kernel copies it twice, as with message passing.",
-        "Only when the processes run on different CPUs."
+        "Yes: the kernel copies the data from the sender's mapping to the receiver's on each access, as with message passing.",
+        "No: once the region is mapped, data isn't copied, even data first produced in a private buffer.",
+        "Yes, but only across CPUs: each core keeps a private copy of the region, which the kernel syncs on every write."
       ]
     },
     {
@@ -375,136 +376,136 @@
       "answer": "For small or one-off exchanges, where mapping setup wouldn't pay off, and where you want the kernel to handle synchronization for you.",
       "memory": "Shared memory wins when the channel is reused many times or the data is large.",
       "distractors": [
-        "For very large transfers, since copying is cheaper than mapping.",
-        "Never: shared memory always performs better.",
-        "When the processes need to share pointers."
+        "For large or repeated transfers, where copying through the kernel costs less than mapping, and where the data includes pointers.",
+        "For exchanges that include pointers, since the kernel rewrites each pointer to fit the receiver's address space on delivery.",
+        "For processes on the same core, since message passing avoids the cache misses and coherence traffic shared memory causes."
       ]
     },
     {
       "id": "fin-036",
       "question": "In Project 3-style IPC, a proxy and a cache process share memory. Name ways they can synchronize.",
-      "answer": "Process-shared pthread mutexes and condition variables placed in the shared region; OS message queues as notifications; OS semaphores (SysV or POSIX).",
+      "answer": "Process-shared pthread mutexes and condition variables placed in the shared region, OS message queues, or OS semaphores.",
       "distractors": [
-        "Ordinary pthread mutexes declared as globals in each process.",
-        "Only by busy-waiting on a flag in shared memory.",
-        "The OS synchronizes shared memory automatically."
+        "Ordinary pthread mutexes and condition variables declared as globals in each process; each locks its own copy.",
+        "Process-shared pthread mutexes kept in each process's private heap; the kernel links the copies on attach.",
+        "No explicit primitive: the kernel serializes accesses to a shared region, so concurrent updates can't conflict."
       ]
     },
     {
       "id": "fin-037",
       "question": "Why can't a correct lock be built from ordinary loads and stores (check if free, then set busy)?",
-      "answer": "Two threads can both see \"free\" before either sets \"busy\", so both enter. The check-and-set must be one atomic hardware instruction.",
+      "answer": "Two threads can both see \"free\" before either sets \"busy\", so both enter. The check-and-set must be one atomic instruction.",
       "memory": "Examples: test_and_set, read_and_increment, compare_and_swap.",
       "distractors": [
-        "Because ordinary stores can't write the value 1.",
-        "Because the compiler removes empty loops.",
-        "It can: a while loop around the check is enough."
+        "Stores aren't visible to other cores until a context switch, so a second thread keeps seeing the lock as free.",
+        "The compiler may keep the flag in a register; once it's marked volatile, plain loads and stores are enough.",
+        "Two threads can both see \"free\" before either sets \"busy\", but re-checking the flag after setting it catches the race."
       ]
     },
     {
       "id": "fin-038",
       "question": "Would you replace every mutex in your code with a spinlock?",
-      "answer": "No. Spin only for short critical sections on a multiprocessor. For long sections, or on one CPU (where the owner can't run while you spin), blocking frees the CPU for other work.",
-      "memory": "Spinlocks are the building block that mutexes and other constructs are implemented with.",
+      "answer": "No. Spin only for short critical sections on a multiprocessor; for long sections or on one CPU, blocking frees the CPU.",
+      "memory": "Spinlocks are the building block that mutexes and other constructs are implemented with. On one CPU the owner can't run while you spin.",
       "distractors": [
-        "Yes: spinlocks avoid context switches, so they are always faster.",
-        "Yes, but only on single-CPU systems.",
-        "No, because spinlocks can't provide mutual exclusion."
+        "Yes. Spinlocks avoid the context switches that mutexes pay, so they win for short and long critical sections alike.",
+        "No. Spin only on a single CPU, where the owner releases quickly; on a multiprocessor, spinning wastes other cores.",
+        "Yes, on a multiprocessor: other cores keep running while you spin, so spinning is cheap even for long sections."
       ]
     },
     {
       "id": "fin-039",
       "question": "What makes reader/writer locks and monitors more powerful than spinlocks, or mutexes with condition variables?",
-      "answer": "They state the policy directly (shared vs exclusive access, entry procedures) and handle locking and signaling for you, so you get more expressive power and fewer bugs.",
+      "answer": "They express the policy directly (shared vs exclusive access, entry procedures) and do the locking and signaling for you.",
       "memory": "With a mutex + CV, readers/writers needed a helper counter and careful signaling.",
       "distractors": [
-        "They don't need hardware atomic instructions.",
-        "They are always faster because they never block.",
-        "They work across machines without a network."
+        "They avoid atomic instructions (building on plain loads and stores), so each acquire and release costs less.",
+        "They spin instead of blocking a waiting thread, so they avoid the cost of a context switch.",
+        "They work across machines (through the kernel's network stack), so one lock can protect distributed data."
       ]
     },
     {
       "id": "fin-040",
       "question": "Anderson's spinlocks: what problem with the basic test_and_set spinlock does test-and-test-and-set (spin on read) fix?",
-      "answer": "Contention: test_and_set spins on the atomic itself, which bypasses the cache and hits memory every iteration. Spin-on-read spins on the cached value and tries the atomic only when the lock looks free.",
+      "answer": "Contention: spinning on test_and_set goes to memory every iteration; spin-on-read spins in the cache and tries the atomic only when free.",
       "distractors": [
-        "High latency: test_and_set takes too long to acquire a free lock.",
-        "Portability: test_and_set isn't supported on most hardware.",
-        "Everyone seeing the release at once: spin-on-read makes only one thread see it."
+        "Latency: test_and_set takes several bus cycles to grab a free lock; spin-on-read grabs it in one by reading first.",
+        "The release storm: every spinner sees the release at once; spin-on-read lets only one waiting cache see it.",
+        "Fairness: test_and_set can starve a spinner indefinitely; spin-on-read hands the lock over in arrival order."
       ]
     },
     {
       "id": "fin-041",
       "question": "Anderson's spinlocks: what problem remains with test-and-test-and-set, and what fixes it next?",
-      "answer": "On release, every spinner sees the lock free at once and all try test_and_set (O(N²) traffic with write-invalidate). Delay-based locks stagger the attempts.",
+      "answer": "On release, every spinner sees the lock free at once and all try test_and_set (O(N²) traffic). Delay-based locks stagger them.",
       "distractors": [
-        "Spinners never see the release; a delay makes them recheck.",
-        "It needs read_and_increment; delay locks use test_and_set instead.",
-        "It has the highest latency; delay locks lower latency."
+        "On release, spinners don't see the lock free because their cached copies are stale. Delay-based locks make them recheck memory.",
+        "On release, the lock goes to a random spinner, so it's unfair. Delay-based locks hand it over in arrival order.",
+        "On release, the owner must invalidate N caches one at a time. Delay-based locks skip that invalidation step."
       ]
     },
     {
       "id": "fin-042",
       "question": "Anderson's spinlocks: what does the queueing lock fix that delay-based locks don't?",
-      "answer": "With delays, everyone still sees the lock become free and delays waste time under low contention. The queueing lock gives each waiter its own flag, so only the next in line sees the release: direct handoff, best delay and contention.",
+      "answer": "Delays still let everyone see the release and waste time at low load. The queueing lock gives each waiter its own flag.",
       "memory": "Costs: read_and_increment, higher latency, N cache lines, and it needs cache coherence.",
       "distractors": [
-        "It removes the need for any atomic instruction.",
-        "It has the lowest latency under light load.",
-        "It works best without cache coherence."
+        "Delays still need an atomic per attempt. The queueing lock uses plain loads and stores, so it needs no atomic.",
+        "Delays still let everyone see the release and waste time at low load. The queueing lock has waiters back off randomly.",
+        "Delays still cost too much at high load. The queueing lock has the lowest latency of all under light load."
       ]
     },
     {
       "id": "fin-043",
       "question": "Anderson's measurements (20-CPU, write-invalidate Sequent Symmetry): which spinlock should you pick under heavy contention, and which under light contention?",
-      "answer": "Heavy: the queueing lock (most scalable). Light: test-and-test-and-set (lowest latency); the queueing lock does worst there.",
-      "memory": "No single best design; it depends on load and architecture.",
+      "answer": "Heavy: the queueing lock (scales best). Light: test-and-test-and-set (lowest latency).",
+      "memory": "No single best design; it depends on load and architecture. The queueing lock has the worst latency under light load.",
       "distractors": [
-        "Heavy: test-and-test-and-set. Light: the queueing lock.",
-        "The queueing lock in both cases.",
-        "A static-delay lock in both cases."
+        "Heavy: test-and-test-and-set (lowest latency). Light: the queueing lock (scales best).",
+        "Heavy: the queueing lock (scales best). Light: the queueing lock too (no wasted delay).",
+        "Heavy: plain test_and_set (fewest steps). Light: a static-delay lock (no queue setup)."
       ]
     },
     {
       "id": "fin-044",
       "question": "A process sends a network packet through a DMA-capable NIC. What are the steps?",
-      "answer": "System call → kernel network stack builds the packet → driver writes a command to the device's command register and configures the DMA controller with the buffer's address and size → the NIC transfers the data itself.",
+      "answer": "Syscall → kernel stack builds the packet → driver writes a command register and sets up DMA with the buffer → the NIC moves the data.",
       "memory": "The buffer must stay pinned in physical memory until the transfer finishes.",
       "distractors": [
-        "The CPU copies the packet into the NIC's data registers 8 bytes at a time.",
-        "The process writes the packet straight to the NIC without the OS.",
-        "The DMA controller interrupts the CPU for every byte."
+        "Syscall → kernel stack builds the packet → driver copies it into the NIC's data registers word by word → the NIC sends it.",
+        "Syscall → driver hands the NIC the buffer's virtual address → the NIC walks the process's page table → it sends the data.",
+        "No syscall → the process writes into a mapped NIC buffer → the DMA controller interrupts the CPU for each byte sent."
       ]
     },
     {
       "id": "fin-045",
       "question": "A device has data for a process that is blocked waiting on it. What are the steps?",
-      "answer": "The device raises an interrupt (or the OS polls its status register); the driver handles it, the data (DMA'd into memory or read via PIO) moves up the kernel stack, and the waiting thread is woken and gets the data.",
+      "answer": "The device interrupts (or is polled); the driver handles it, the data moves up the kernel stack, and the blocked thread is woken.",
       "distractors": [
-        "The device writes directly into the process's stack and resumes it.",
-        "The process polls the device until the data shows up.",
-        "The scheduler copies the data during its next timeslice."
+        "The device interrupts the blocked process directly; its signal handler copies the data out of the device's registers.",
+        "The process wakes on its next timeslice and polls the device's status register until the data has arrived.",
+        "The device DMAs the data straight into the process's stack, and the scheduler resumes it without the driver."
       ]
     },
     {
       "id": "fin-046",
       "question": "What is the basic difference between programmed I/O and DMA?",
-      "answer": "PIO: the CPU moves every word through the device registers, so CPU cost grows with size and no extra hardware is needed. DMA: the CPU configures a DMA controller once and the device moves the data, but setup costs more and buffers must be pinned.",
-      "memory": "Small transfers → PIO; large transfers → DMA.",
+      "answer": "PIO: the CPU moves every word through the device registers. DMA: the CPU sets up a DMA controller once; the device moves the data.",
+      "memory": "Small transfers → PIO; large transfers → DMA. DMA setup costs more, and its buffers must be pinned.",
       "distractors": [
-        "PIO uses interrupts; DMA uses polling.",
-        "PIO is for block devices; DMA is for character devices.",
-        "DMA needs no CPU involvement at all, not even setup."
+        "PIO: the CPU sets up a controller once; the device moves the data. DMA: the CPU moves every word through the device registers.",
+        "PIO: the device interrupts the CPU after each word. DMA: the CPU polls the device until the whole transfer is done.",
+        "PIO: used for block devices such as disks. DMA: used for character devices such as keyboards and serial ports."
       ]
     },
     {
       "id": "fin-047",
       "question": "A process calls open(\"/users/ada/notes.txt\"). Which VFS structures does the kernel use?",
-      "answer": "Dentries for each path component (cached in the dentry cache) lead to the file's inode; the open file gets a file object and a file descriptor. The superblock describes where inodes and blocks live on the device.",
+      "answer": "Dentries for each path component (dentry cache) lead to the inode; opening makes a file object and fd. The superblock locates inodes.",
       "distractors": [
-        "Only the superblock, which lists every file name.",
-        "Only the inode; directories aren't involved.",
-        "A page table that maps the path to the disk."
+        "The superblock maps the full path straight to the inode; opening makes a file object and fd. Dentries are only for listing.",
+        "Each directory's inode stores full path strings; opening makes a dentry and fd. The superblock caches recent opens.",
+        "Dentries for each path component lead straight to the data blocks; no inode is used until the first read()."
       ]
     },
     {
@@ -513,9 +514,9 @@
       "answer": "About 4 GB: P = 4 KB ÷ 4 B = 1024, and (10 + 1024 + 1024²) × 4 KB = 40 KB + 4 MB + 4 GB.",
       "diagram": "```mermaid\nflowchart LR\n  I[\"inode\"] --> D[\"10 direct pointers\"] --> DB1[(\"data blocks\")]\n  I --> S[\"single indirect\"] --> S1[\"block of pointers\"] --> DB2[(\"data blocks\")]\n  I --> DI[\"double indirect\"] --> D1[\"block of pointers\"] --> D2[\"blocks of pointers\"] --> DB3[(\"data blocks\")]\n```",
       "distractors": [
-        "About 4 TB.",
-        "About 4 MB.",
-        "About 16 GB."
+        "About 4 TB: P = 1024, and (10 + 1024 + 1024² + 1024³) × 4 KB, counting a triple indirect.",
+        "About 4 MB: P = 1024, and (10 + 1024 + 1024) × 4 KB, counting each indirect level once.",
+        "About 1 GB: P = 4 KB ÷ 8 B = 512, and (10 + 512 + 512²) × 4 KB ≈ 1 GB."
       ]
     },
     {
@@ -524,9 +525,9 @@
       "answer": "4: the inode, the double-indirect block, a second-level pointer block, then the data block.",
       "memory": "Direct pointers cover 40 KB; the single indirect covers the next 4 MB (to about 4.04 MB). 5 MB is past both, so it needs the double indirect.",
       "distractors": [
-        "2: the inode and the data block.",
-        "3: the inode, the single-indirect block, and the data.",
-        "5: one per level plus two for the data."
+        "3: the inode, the single-indirect block, then the data block (5 MB is in single-indirect range).",
+        "2: the inode, then the data block (the inode stores every block's address directly).",
+        "5: the inode, the single-indirect block, the double-indirect block, its pointer block, the data."
       ]
     },
     {
@@ -535,134 +536,136 @@
       "answer": "I/O scheduling: it reorders requests to be more sequential, reducing disk-head movement.",
       "memory": "Buffer cache = fewer accesses; prefetching = bigger reads, fewer later accesses; journaling = sequential log writes, applied in place later.",
       "distractors": [
-        "The buffer cache.",
-        "Prefetching.",
-        "Journaling."
+        "Prefetching: it reorders upcoming reads to fetch nearby blocks while the head is already there.",
+        "The buffer cache: it keeps the same requests but serves repeated ones from memory instead.",
+        "Journaling: it turns random writes into sequential log appends without changing what's written."
       ]
     },
     {
       "id": "fin-051",
       "question": "Why does a file system journal writes instead of relying only on the buffer cache?",
-      "answer": "Buffered dirty blocks are lost in a crash. The journal persists updates right away as fast sequential appends, and they're applied to their real locations later.",
+      "answer": "Buffered dirty blocks are lost in a crash; the journal persists updates at once as fast sequential appends, applied in place later.",
       "distractors": [
-        "Journaling avoids ever writing data to its real location.",
-        "The buffer cache can't hold dirty blocks.",
-        "Journaling makes reads faster by caching them."
+        "Buffered dirty blocks are lost in a crash; the journal replaces the real locations, so data isn't written anywhere else.",
+        "The buffer cache can't hold dirty blocks; the journal holds them in memory instead and flushes them every 30 s.",
+        "Buffered reads go stale in a crash; the journal records which cached blocks to re-read from disk on reboot."
       ]
     },
     {
       "id": "fin-052",
       "question": "Contrast bare-metal (Type 1) and hosted (Type 2) virtualization.",
-      "answer": "Bare-metal: a hypervisor runs directly on the hardware, with a privileged service VM (e.g., Xen dom0) for drivers. Hosted: a full host OS runs a VMM module (e.g., KVM) and reuses the host's drivers and services.",
+      "answer": "Bare-metal: a hypervisor on the hardware plus a privileged service VM (Xen dom0) for drivers. Hosted: a host OS with a VMM module (KVM).",
       "memory": "Type 1: ESX, XenServer, Hyper-V. Type 2: KVM, VirtualBox, Fusion, VMware Player.",
       "distractors": [
-        "Bare-metal runs guests as normal processes; hosted runs them directly on the hardware.",
-        "Bare-metal requires paravirtualized guests; hosted requires hardware VT.",
-        "They're the same; only the vendor differs."
+        "Bare-metal: a host OS with a VMM module (KVM) that reuses its drivers. Hosted: a hypervisor on the hardware plus a service VM (dom0).",
+        "Bare-metal: guests run directly on the hardware with no hypervisor. Hosted: guests run as processes emulated by the host OS.",
+        "Bare-metal: a hypervisor that requires paravirtualized guests. Hosted: a host OS that requires hardware VT for each guest."
       ]
     },
     {
       "id": "fin-053",
       "question": "Why is paravirtualization useful?",
-      "answer": "The modified guest makes explicit hypercalls instead of trapping or needing binary translation, and can batch operations like page-table updates, so it runs faster, even on x86 without hardware support.",
+      "answer": "The modified guest makes explicit hypercalls instead of trapping or needing binary translation, and can batch updates.",
       "memory": "Cost: the guest OS source must be modified.",
       "distractors": [
-        "It lets unmodified guest OSes run without any changes.",
-        "It removes the need for a hypervisor.",
-        "It gives guests direct, exclusive access to every device."
+        "The unmodified guest runs as-is while the hypervisor rewrites its privileged instructions on the fly.",
+        "The modified guest gets direct, exclusive access to every device, so it skips the hypervisor for all I/O.",
+        "The modified guest runs in ring 0 beside the hypervisor, so its privileged instructions execute natively."
       ]
     },
     {
       "id": "fin-054",
       "question": "How did x86 protection work for virtualization before hardware support, and what broke?",
-      "answer": "The hypervisor took ring 0, the guest OS was moved to ring 1, apps stayed in ring 3. But 17 privileged instructions (e.g., POPF/PUSHF) failed silently in ring 1 instead of trapping, so trap-and-emulate didn't work.",
+      "answer": "Hypervisor in ring 0, guest OS in ring 1, apps in ring 3. But 17 privileged instructions (e.g., POPF) failed silently in ring 1.",
       "distractors": [
-        "The guest OS ran in ring 0 alongside the hypervisor, and they corrupted each other.",
-        "x86 had only 2 rings, so the guest and apps had to share one.",
-        "Every instruction trapped, making guests far too slow."
+        "Hypervisor in ring 0, guest OS in ring 1, apps in ring 3. But every guest instruction trapped, making guests far too slow.",
+        "Hypervisor and guest OS both in ring 0, apps in ring 3. But the guest could overwrite the hypervisor's memory.",
+        "Hypervisor in ring 1, guest OS in ring 0, apps in ring 3. But the guest kept the interrupt table, so traps skipped the hypervisor."
       ]
     },
     {
       "id": "fin-055",
       "question": "How do x86 hardware virtualization extensions (Intel VT / AMD-V) change where things run?",
-      "answer": "They add root mode (hypervisor) and non-root mode (guests), each with 4 rings. The guest OS runs in non-root ring 0, and privileged operations cause a VMexit into the hypervisor.",
+      "answer": "They add root mode (hypervisor) and non-root mode (guests), each with 4 rings; the guest OS runs in non-root ring 0 and VMexits.",
       "memory": "VT also made the 17 problem instructions trap, and later added extended page tables and tagged TLBs.",
       "distractors": [
-        "The guest OS moves to ring 3 and the hypervisor to ring 1.",
-        "They remove protection rings entirely.",
-        "They let the guest OS run in root mode, ring 0."
+        "They add root mode (guests) and non-root mode (hypervisor), each with 4 rings; the guest OS runs in root ring 0 and VMexits.",
+        "They make the 17 problem instructions trap in ring 1; the guest OS stays in ring 1 and the hypervisor emulates each one.",
+        "They let the guest OS share ring 0 with the hypervisor, using tagged TLBs to keep their page tables isolated."
       ]
     },
     {
       "id": "fin-056",
       "question": "Name the 3 ways the x86 virtualization problem was fixed.",
-      "answer": "Binary translation (VMware rewrites problem instructions on the fly), paravirtualization (Xen modifies the guest to make hypercalls), and hardware support (Intel VT / AMD-V, 2005).",
+      "answer": "Binary translation (VMware rewrites bad instructions), paravirtualization (Xen guests make hypercalls), hardware support (VT / AMD-V).",
       "distractors": [
-        "Emulation, containers, and microkernels.",
-        "Shadow page tables, tagged TLBs, and DMA remapping.",
-        "Adding a fifth ring, a new ISA, and a JVM."
+        "Binary translation (VMware rewrites bad instructions), containers (guests share one kernel), shadow page tables (tracking guest PTEs).",
+        "Paravirtualization (Xen guests make hypercalls), containers (guests share one kernel), hardware support (VT / AMD-V).",
+        "Binary translation (VMware rewrites bad instructions), shadow page tables (tracking guest PTEs), hardware support (VT / AMD-V)."
       ]
     },
     {
       "id": "fin-057",
       "question": "Contrast the passthrough and split device driver models of device virtualization.",
-      "answer": "Passthrough: the VMM gives one guest exclusive, direct access to a device (fast, but no sharing, hard migration, exact device needed). Split: a guest front-end driver sends requests to a back-end driver in the service VM or host, which owns the real device (sharing and central policy, but needs paravirtualized guests).",
+      "answer": "Passthrough: one guest gets exclusive, direct access to the device. Split: a guest front-end sends requests to a back-end that owns it.",
+      "memory": "Passthrough = fast, but no sharing and hard migration. Split = sharing and central policy, but needs paravirtualized guests.",
       "distractors": [
-        "Passthrough emulates the device in the hypervisor; split gives one guest the real device.",
-        "Both give each guest exclusive access to the device.",
-        "Passthrough needs a modified guest; split works for any unmodified guest."
+        "Passthrough: the hypervisor emulates the device and traps each access. Split: one guest gets exclusive, direct access to it.",
+        "Passthrough: guests share the device through a back-end in the service VM. Split: hardware divides the device's queues among guests.",
+        "Passthrough: one guest gets exclusive, direct access to the device. Split: its driver runs half in the guest, half in device firmware."
       ]
     },
     {
       "id": "fin-058",
       "question": "What motivated RPC?",
-      "answer": "Client/server programs kept re-implementing the same steps: create sockets, allocate and fill buffers, copy and encode data, handle errors. RPC generates that code behind a procedure-call interface.",
+      "answer": "Client/server apps kept rewriting the same steps: create sockets, fill and encode buffers, handle errors. RPC generates that code.",
       "distractors": [
-        "Local procedure calls were too slow.",
-        "Shared memory couldn't work between processes on one machine.",
-        "TCP couldn't carry structured data at all."
+        "Local procedure calls were too slow for large arguments, so RPC moved heavy procedures onto faster remote machines.",
+        "Shared memory didn't work between processes on one machine, so RPC gave them a call interface through the kernel.",
+        "TCP couldn't carry structured data, so RPC replaced sockets with a new transport protocol built for typed arguments."
       ]
     },
     {
       "id": "fin-059",
       "question": "RPC binding: compare a distributed online registry with a per-machine registry.",
-      "answer": "Distributed: clients need one well-known contact point and needn't know which machine runs the service, but it's a global service everyone depends on. Per-machine: simple and local, but the client must already know the server's machine.",
+      "answer": "Distributed: one well-known contact, and the client needn't know the server's machine, but it's a global dependency. Per-machine: simple, but the client must know the machine.",
       "memory": "SunRPC uses a per-machine registry (portmapper, port 111).",
       "distractors": [
-        "Distributed needs the client to know the machine; per-machine doesn't.",
-        "They're identical except for the port number.",
-        "Per-machine registries need a global naming service; distributed ones don't."
+        "Distributed: simple and local, but the client must already know the server's machine. Per-machine: one well-known contact, but a global service everyone depends on.",
+        "Distributed: one well-known contact and no shared dependency, since each server registers itself. Per-machine: needs a global naming service to find each registry.",
+        "Distributed: faster lookups, since clients cache every entry locally. Per-machine: slower lookups, but servers can change ports freely without telling anyone."
       ]
     },
     {
       "id": "fin-060",
       "question": "What failure semantics can an RPC runtime offer when a call times out?",
-      "answer": "Only a catch-all RPC error: the cause (lost request or reply, server crash or overload, network failure) can't be determined, and the call may have partly executed. Retries need request IDs to detect duplicates.",
+      "answer": "Only a catch-all RPC error: the cause (lost message, server crash, network failure) can't be known, and the call may have partly run.",
+      "memory": "Retries need request IDs so the server can detect duplicates.",
       "distractors": [
-        "It reports exactly which component failed.",
-        "It guarantees the procedure ran exactly once.",
-        "It guarantees the procedure never ran."
+        "A specific error per cause (lost request, lost reply, server crash), so the client knows whether the call ran.",
+        "A catch-all RPC error, but the runtime guarantees the call didn't run, so the client can safely retry it.",
+        "Exactly-once semantics: the runtime retries with request IDs until a reply arrives, hiding the timeout."
       ]
     },
     {
       "id": "fin-061",
       "question": "What choices does SunRPC make for the main RPC design points?",
-      "answer": "Binding: a per-machine registry (portmapper). IDL: XDR, language-agnostic. Pointers: allowed and serialized. Failures: retries a set number of times over TCP or UDP and returns errors where it can (timeout, unavailable, version mismatch).",
+      "answer": "Binding: per-machine portmapper. IDL: XDR (language-agnostic). Pointers: allowed and serialized. Failures: limited retries, then errors.",
       "distractors": [
-        "Binding: a global online registry. IDL: Java. Pointers: disallowed. Failures: exactly-once delivery.",
-        "Binding: hard-coded ports. IDL: C headers. Pointers: passed as raw addresses. Failures: ignored.",
-        "Binding: DNS only. IDL: XML. Pointers: disallowed. Failures: client crashes."
+        "Binding: a global online registry. IDL: XDR (language-agnostic). Pointers: disallowed. Failures: limited retries, then errors.",
+        "Binding: per-machine portmapper. IDL: Java interfaces (Java only). Pointers: disallowed. Failures: limited retries, then errors.",
+        "Binding: a global online registry. IDL: Java interfaces (Java only). Pointers: allowed and serialized. Failures: limited retries, then errors."
       ]
     },
     {
       "id": "fin-062",
       "question": "How does an RPC runtime marshal a linked list argument?",
-      "answer": "It walks the list and writes a flat byte stream (e.g., a count, then each node's data encoded by type, without the pointers). The receiver rebuilds a new list in its own address space.",
+      "answer": "It walks the list into a flat byte stream (a count, then each node's data, no pointers); the receiver rebuilds a new list.",
       "memory": "Raw pointers mean nothing in the server's address space.",
       "distractors": [
-        "It sends the head pointer, and the server follows it over the network.",
-        "It copies the raw memory pages that hold the list.",
-        "RPC can't pass linked lists at all."
+        "It sends the head pointer and node count; the server follows the pointer back into the client's memory with callbacks.",
+        "It copies the raw pages that hold the list; the receiver maps them at the same addresses so the pointers stay valid.",
+        "It walks the list into a flat byte stream, pointers included; the receiver adds a fixed offset to relocate each one."
       ]
     },
     {
@@ -671,154 +674,158 @@
       "answer": "String: 4 + 8 = 12 bytes (length + 7 chars + 1 pad). Array: 4 + 3 × 4 = 16 bytes.",
       "memory": "XDR: 4-byte big-endian length, data padded to a multiple of 4, no null terminator.",
       "distractors": [
-        "String: 8 bytes (with a null). Array: 12 bytes.",
-        "String: 11 bytes. Array: 20 bytes (4 + 4 + 12).",
-        "String: 7 bytes. Array: 12 bytes."
+        "String: 4 + 7 = 11 bytes (length + 7 chars). Array: 4 + 3 × 4 = 16 bytes.",
+        "String: 8 bytes (7 chars + a null). Array: 3 × 4 = 12 bytes (no length).",
+        "String: 4 + 8 = 12 bytes (length + 7 chars + 1 pad). Array: 3 × 4 = 12 bytes."
       ]
     },
     {
       "id": "fin-064",
       "question": "Distributed file service: what are the trade-offs between a stateless and a stateful server?",
-      "answer": "Stateless: trivial recovery (just restart), but no caching with consistency, locking, or incremental operations. Stateful: supports those, but recovery is complex (state must be rebuilt) and consistency adds runtime overhead.",
+      "answer": "Stateless: easy recovery (just restart) but no consistent caching, locking, or incremental ops. Stateful: supports those, but recovery costs more.",
       "memory": "NFSv3 is stateless by spec; NFSv4 is stateful.",
       "distractors": [
-        "Stateless supports caching better; stateful recovers more easily.",
-        "Stateful servers can't support locking.",
-        "There's no difference except message size."
+        "Stateless: supports consistent caching and locking, but recovery is complex. Stateful: easy recovery (just restart), but no locking.",
+        "Stateless: easy recovery, and clients can still cache with full consistency. Stateful: supports locking, but no incremental ops.",
+        "Stateless: smaller messages, since requests carry no file info. Stateful: larger messages, with the same recovery and caching."
       ]
     },
     {
       "id": "fin-065",
       "question": "Distributed file service: what are the benefits and costs of replicating files across servers, and of partitioning them?",
-      "answer": "Replication: load balancing, availability, fault tolerance, but complex writes. Partitioning: more total capacity and simple local writes, but a failure loses that partition and hot files make hotspots. Combine them: partition, then replicate each partition.",
-      "memory": "Quiz: 3 machines × 100 files → 100 vs 300 files; losing one machine loses 0% vs 33%.",
+      "answer": "Replication: load balancing and availability, but complex writes. Partitioning: more capacity and simple writes, but failures lose data.",
+      "memory": "Quiz: 3 machines × 100 files → 100 vs 300 files; losing one machine loses 0% vs 33%. Combine them: partition, then replicate each partition.",
       "distractors": [
-        "Replication increases capacity; partitioning increases fault tolerance.",
-        "Both make writes simple.",
-        "Partitioning loses nothing when a server fails."
+        "Replication: more total capacity and simple writes. Partitioning: load balancing and availability, but complex writes.",
+        "Replication: load balancing and availability, with simple writes. Partitioning: more capacity, and no data loss on failure.",
+        "Replication: more capacity, but complex writes. Partitioning: availability and fault tolerance, but hot files form hotspots."
       ]
     },
     {
       "id": "fin-066",
       "question": "Sprite (Nelson et al.): how did the trace data turn into Sprite's write policy?",
-      "answer": "33% of accesses were writes, so write-through would waste caching. Files were open very briefly, so write-back on close was still too frequent. Much new data died within 30 s, so Sprite writes back blocks every 30 s once they've been unmodified for 30 s.",
+      "answer": "Writes were frequent (33%), opens brief, and much data died within 30 s, so Sprite writes back blocks idle for 30 s, every 30 s.",
+      "memory": "Write-through wastes the cache at 33% writes; write-back on close is still too frequent when opens are brief.",
       "distractors": [
-        "Writes were rare, so Sprite uses write-through.",
-        "Files stayed open for hours, so Sprite writes back on close.",
-        "Data was never deleted, so Sprite writes back every block immediately."
+        "Writes were rare (under 5%), opens brief, and data rarely died young, so Sprite uses write-through to keep the server current.",
+        "Writes were frequent (33%) and files stayed open for hours, so Sprite writes back on close, which is rare enough to amortize.",
+        "Writes were frequent (33%) and much data died within 30 s, so Sprite drops deleted blocks and flushes the rest on close."
       ]
     },
     {
       "id": "fin-067",
       "question": "Sprite: since concurrent write sharing was rare in the traces, how does Sprite handle it?",
-      "answer": "It simply disables caching for that file; every access goes to the server until one writer closes it. Sequential sharing (writers taking turns) keeps caching on.",
+      "answer": "It disables caching for that file, so every access goes to the server until the concurrent writing ends.",
+      "memory": "Sequential sharing (writers taking turns) keeps caching on.",
       "distractors": [
-        "It uses a per-write invalidation protocol like an SMP cache.",
-        "It refuses to let a second writer open the file.",
-        "It merges both writers' versions on close."
+        "It invalidates every client's copy on each write, like an SMP cache, so caching stays on and stays coherent.",
+        "It refuses the second writer's open until the first writer closes, so the file has one writer at a time.",
+        "It lets each writer cache privately and merges their versions on close, with the last writer winning."
       ]
     },
     {
       "id": "fin-068",
       "question": "Sprite: what per-file state does the client keep, and why each piece?",
-      "answer": "Cache status and cached blocks (what it holds), a timestamp per dirty block (for the 30 s write-back rule), and a version number (to check its cache on reopen).",
+      "answer": "Cache status and cached blocks (what it holds), a timestamp per dirty block (30 s write-back rule), a version number (checked on reopen).",
       "distractors": [
-        "The list of other readers and writers of the file.",
-        "A lease expiry time and a lock owner.",
-        "Only the file handle."
+        "Cached blocks (what it holds), a lease expiry per file (when to revalidate), and a lock owner (to serialize writers).",
+        "Cache status and cached blocks (what it holds), the list of other readers and writers (to detect sharing), and a cacheable flag.",
+        "Cached blocks (what it holds), a timestamp per file (for 3 s freshness checks), and a callback promise (to hear about changes)."
       ]
     },
     {
       "id": "fin-069",
       "question": "Sprite: what per-file state does the server keep, and why each piece?",
-      "answer": "Current readers, current (last) writer (to collect dirty blocks when someone else opens the file), version number (so clients can check freshness), and a cacheable flag (to turn caching off during concurrent writes).",
+      "answer": "Readers and last writer (to collect dirty blocks on a new open), a version number (for freshness checks), and a cacheable flag.",
+      "memory": "The cacheable flag turns caching off during concurrent write sharing.",
       "distractors": [
-        "Only the version number; clients track everything else.",
-        "Each client's dirty-block timestamps.",
-        "A lease per block and a list of open file handles."
+        "Readers and last writer (to collect dirty blocks on a new open), a lease per client (to expire stale caches), and a callback list.",
+        "Each client's cached blocks (to push updates on writes), a version number (for freshness checks), and a callback list.",
+        "Each client's cached blocks (to push updates on writes), a lease per client (to expire stale caches), and a cacheable flag."
       ]
     },
     {
       "id": "fin-070",
       "question": "Why must every Sprite open go to the server, and what does that rule out?",
-      "answer": "So the server can track readers and writers, collect dirty blocks from the last writer, check versions, and detect concurrent writes. As a result, clients can't cache directories.",
+      "answer": "So the server can track readers and writers, collect dirty blocks, check versions, and spot concurrent writes. Clients can't cache directories.",
       "distractors": [
-        "So the server can stream the whole file on open; it rules out partial reads.",
-        "To get a lease; it rules out write-back caching.",
-        "To authenticate the user; it rules out sharing files between users."
+        "So the server can stream the whole file to the client on open. It rules out partial reads and lazily fetched blocks.",
+        "So the server can grant a time-limited lease. It rules out write-back caching, since leases force write-through.",
+        "So the server can authenticate each user. It rules out sharing one file between users on different clients."
       ]
     },
     {
       "id": "fin-071",
       "question": "DSM: what is the trade-off in choosing the sharing granularity?",
-      "answer": "Fine-grained (cache line, variable): too many tiny network messages. Coarse-grained (page, object): amortizes each remote access over more data, but risks false sharing, where unrelated data on one page causes needless coherence traffic.",
+      "answer": "Fine (cache line, variable): too many tiny network messages. Coarse (page, object): amortizes each access, but risks false sharing.",
       "memory": "Page-based DSM fits the OS; object-based DSM needs language runtime support.",
       "distractors": [
-        "Finer granularity always performs better over a network.",
-        "Coarse granularity eliminates false sharing.",
-        "Granularity only affects memory capacity, not performance."
+        "Fine (cache line, variable): amortizes each access over more data. Coarse (page, object): too many tiny messages.",
+        "Fine (cache line, variable): risks false sharing between neighbors. Coarse (page, object): fewer messages, no false sharing.",
+        "Fine (cache line, variable): uses more memory for metadata. Coarse (page, object): less metadata, same network cost."
       ]
     },
     {
       "id": "fin-072",
       "question": "DSM: why separate a global index (object/page ID → home node) from the local index at each home node?",
-      "answer": "The global map is small, rarely changes, and is replicated everywhere, so any node can find a page's manager without messages. The detailed per-page state (readers, writers, owner, locks) is partitioned across home nodes, so no node tracks or bottlenecks everything.",
+      "answer": "The global map (ID → home) is small and replicated, so any node finds a manager without messages; per-page state is split across homes.",
       "memory": "A mapping table lets you change a page's manager without changing its ID.",
       "distractors": [
-        "The global index holds all per-page state; local indexes just cache it.",
-        "Home nodes are chosen randomly on each access.",
-        "Every node keeps every page's full state."
+        "The global map holds all per-page state and is replicated, so any node can update it; home nodes just cache it.",
+        "The global map is partitioned to save memory; the detailed per-page state is replicated everywhere so reads stay local.",
+        "The global map lives on one master node, so every lookup goes there; home nodes hold state only for pages they cache."
       ]
     },
     {
       "id": "fin-073",
       "question": "Sketch how you'd build a page-based DSM system.",
-      "answer": "Each node contributes pages, and an address is node ID + page frame number. Use the MMU: accesses with no valid local mapping fault into the DSM layer, which fetches the page from its home or owner. Cached copies are write-protected so writes trap and trigger coherence (push or pull, per the consistency model), and home nodes track readers, writers, and owners.",
+      "answer": "Use the MMU: missing pages fault into the DSM layer, which fetches them from their home; cached copies are write-protected so writes trap for coherence.",
+      "memory": "Address = node ID + page frame number. Home nodes track each page's readers, writers, and owner.",
       "distractors": [
-        "Have the network card check every load and store for remote addresses.",
-        "Copy every process's whole address space to every node at startup.",
-        "Send every cache-line write to every node, as in an SMP."
+        "Use the NIC: it checks every load and store for remote addresses and forwards them, so no page faults are needed.",
+        "Use replication: copy each process's whole address space to every node at startup, then broadcast every write.",
+        "Use the MMU: missing pages fault into the DSM layer, which fetches them; cached copies stay writable and resync each timeslice."
       ]
     },
     {
       "id": "fin-074",
       "question": "Consistency practice. Memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | write x = 1 |  |  |  |  |\n| P2 |  | read x = 1 | write y = 2 |  |  |\n| P3 |  |  |  | read y = 2 | read x = 0 |\n\nCausally consistent? Sequentially consistent?",
-      "answer": "Neither. P2 read x = 1 before writing y, so y = 2 causally depends on x = 1; P3 saw y = 2 but not x = 1.",
+      "answer": "Neither: y = 2 causally depends on x = 1 (P2 read x = 1 first), yet P3 sees y = 2 and then x = 0.",
       "distractors": [
-        "Causal yes, sequential no.",
-        "Both yes.",
-        "Causal no, sequential yes."
+        "Causal yes, sequential no: x and y are different variables, so their writes are concurrent in any order.",
+        "Both yes: P3's read of x can be ordered before P1's write of x in one legal interleaving.",
+        "Causal no, sequential yes: an interleaving exists, but P3 saw y = 2 without seeing x = 1."
       ]
     },
     {
       "id": "fin-075",
       "question": "Consistency practice. P1 and P2 write independently (neither read the other). Memory starts at 0.\n\n|  | t1 | t2 | t3 |\n| --- | --- | --- | --- |\n| P1 | write x = 1 |  |  |\n| P2 | write y = 2 |  |  |\n| P3 |  | read x = 1 | read y = 0 |\n| P4 |  | read y = 2 | read x = 0 |\n\nSequentially consistent? Causally consistent?",
-      "answer": "Not sequential (P3 and P4 saw the writes in opposite orders); causal yes (the writes are concurrent, unrelated).",
+      "answer": "Sequential no, causal yes: P3 and P4 see the writes in opposite orders, which only causal allows for concurrent writes.",
       "distractors": [
-        "Sequential yes, causal no.",
-        "Neither.",
-        "Both yes."
+        "Both yes: each process's reads fit some order of the two writes, so a single interleaving exists for everyone.",
+        "Neither: P3 and P4 see the two writes in opposite orders, which neither consistency model ever allows.",
+        "Sequential yes, causal no: real time puts both writes first, but P3 and P4 each read a stale value afterward."
       ]
     },
     {
       "id": "fin-076",
       "question": "Consistency practice. Memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 |\n| --- | --- | --- | --- | --- |\n| P1 | write x = 1 | write x = 2 |  |  |\n| P2 |  |  | read x = 2 | read x = 1 |\n\nSequentially consistent? Causally consistent?",
-      "answer": "Neither: both models keep a single process's writes in program order.",
+      "answer": "Neither: P2 sees P1's writes out of program order, and both models keep one process's writes in order.",
       "distractors": [
-        "Causal yes, sequential no.",
-        "Both yes: reads can return any written value.",
-        "Sequential yes, causal no."
+        "Causal yes, sequential no: causal only orders writes across processes, so one process's writes may reorder.",
+        "Both yes: x = 1 and x = 2 go to the same variable, so a reader may see them in either order.",
+        "Sequential yes, causal no: an interleaving exists in which x = 2 is written before x = 1."
       ]
     },
     {
       "id": "fin-077",
       "question": "Consistency practice: P1 writes x = 1 at time 1. P2 reads x at time 2 (real time) and gets 0. Strictly consistent? Sequentially consistent?",
-      "answer": "Not strict (the write wasn't instantly visible), but it can be sequential: an interleaving with P2's read before P1's write is legal.",
+      "answer": "Strict no, sequential yes: the write wasn't instantly visible, but putting P2's read before P1's write is a legal interleaving.",
       "memory": "Sequential consistency ignores real time; it needs only one order that every process agrees on.",
       "distractors": [
-        "Strict yes, sequential no.",
-        "Neither.",
-        "Both yes."
+        "Strict yes, sequential no: real time puts the read after the write, so a sequential order would have to return 1.",
+        "Neither: P2's read came after P1's write in real time, so every consistency model requires it to return 1.",
+        "Both yes: strict consistency allows a short propagation delay, and sequential allows any interleaving."
       ]
     },
     {
@@ -826,40 +833,40 @@
       "question": "Under weak consistency, P1 writes x = 1 and syncs. Later (real time) P2 reads x without syncing and gets 0. Is that allowed?",
       "answer": "Yes. P2 is only guaranteed to see P1's update after P2 itself syncs.",
       "distractors": [
-        "No: P1's sync makes the write visible everywhere immediately.",
-        "No: weak consistency still requires real-time order.",
-        "Only if P1 and P2 are on the same node."
+        "No. P1's sync pushes its write to every node, so any later read must return 1.",
+        "No. Once the writer syncs, weak consistency orders all later reads after the write.",
+        "Only if P1 and P2 run on different nodes; on one node the read must return 1."
       ]
     },
     {
       "id": "fin-079",
       "question": "Internet services: what are the pros and cons of a functionally homogeneous design compared with a heterogeneous one?",
-      "answer": "Homogeneous: any node handles any request, so the front end and scaling are simple, but there's little caching or locality benefit. Heterogeneous: specialized nodes get better locality and caching, but the front end, management, and scaling are complex, and hotspots appear.",
+      "answer": "Homogeneous: any node serves any request, so the front end and scaling are simple, but caching gains little. Heterogeneous: better locality, but complex, with hotspots.",
       "distractors": [
-        "Homogeneous gets the best caching; heterogeneous has the simplest front end.",
-        "Heterogeneous designs never develop hotspots.",
-        "Both need the front end to parse every request."
+        "Homogeneous: specialized nodes give the best locality and caching. Heterogeneous: any node serves any request, so the front end and scaling are simple.",
+        "Homogeneous: any node serves any request, so the front end is simple, but hotspots form easily. Heterogeneous: complex to manage, but free of hotspots.",
+        "Homogeneous: each node stores all data, so no front end is needed. Heterogeneous: needs a front end, and caching gains little."
       ]
     },
     {
       "id": "fin-080",
       "question": "What about cloud scale makes cloud computing practical for providers?",
-      "answer": "The Law of Large Numbers (customers' peaks are shifted in time, so total demand is steady) and economies of scale (hardware cost spread over many customers).",
+      "answer": "The Law of Large Numbers (customers' peaks are shifted in time, so total demand is steady) and economies of scale.",
       "distractors": [
-        "Each customer's demand is constant, so no planning is needed.",
-        "Large data centers never have failures.",
-        "Customers bring their own hardware."
+        "Steady demand per customer (cloud apps run around the clock) and the ability to bill each one for peak capacity.",
+        "Fewer failures at scale (redundant parts are cheaper in bulk) and customers paying up front for reserved machines.",
+        "The Law of Large Numbers (customers peak together, so planning is easy) and dedicated hardware per customer."
       ]
     },
     {
       "id": "fin-081",
       "question": "What about cloud scale makes failures unavoidable?",
-      "answer": "With n components each failing with probability p, P(some failure) = 1 − (1 − p)^n, which approaches 1 as n grows. With thousands of components, something is always failing.",
+      "answer": "With n parts each failing with probability p, P(some failure) = 1 − (1 − p)^n, which nears 1 as n grows.",
       "memory": "Software must use timeouts, retries, replication, and checkpointing.",
       "distractors": [
-        "Cloud hardware is cheaper and therefore less reliable.",
-        "Virtualization adds bugs that cause failures.",
-        "Customers' workloads crash the machines."
+        "With n parts each failing with probability p, P(some failure) = n × p, which stays small while p is small.",
+        "With n parts each failing with probability p, P(some failure) = p^n, which shrinks as more parts are added.",
+        "Virtualization layers add bugs at every level, so failures grow with the number of VMs on each host."
       ]
     },
     {
@@ -868,19 +875,19 @@
       "answer": "1 − 0.99^100 ≈ 63%.",
       "memory": "With 1000 servers: 1 − 0.99^1000 ≈ 99.996%.",
       "distractors": [
-        "1%.",
-        "100%.",
-        "≈ 37%."
+        "100 × 0.01 = 100%.",
+        "0.99^100 ≈ 37%.",
+        "1 − 0.01^100 ≈ 100%."
       ]
     },
     {
       "id": "fin-083",
       "question": "Name the cloud service models and who manages what in each.",
-      "answer": "IaaS: the provider runs the infrastructure (VMs, storage, network) and you manage the OS and apps (EC2). PaaS: the provider also runs the platform and runtime (App Engine). SaaS: the provider runs everything, including the app (Gmail).",
+      "answer": "IaaS: provider runs VMs, storage, network; you run OS and apps (EC2). PaaS: provider also runs the runtime (App Engine). SaaS: provider runs the app (Gmail).",
       "distractors": [
-        "IaaS: provider runs the app. SaaS: you manage the hardware.",
-        "PaaS: you manage the hardware; IaaS: provider manages the app.",
-        "All three leave the OS to the customer."
+        "IaaS: provider runs the app (Gmail). PaaS: provider runs the runtime (App Engine). SaaS: provider runs VMs; you run OS and apps (EC2).",
+        "IaaS: you run the hardware; provider runs the OS (EC2). PaaS: you run the runtime (App Engine). SaaS: provider runs the app (Gmail).",
+        "IaaS: provider runs VMs and the OS; you run only apps (EC2). PaaS: the same plus a database (App Engine). SaaS: provider runs the app (Gmail)."
       ]
     },
     {
@@ -888,49 +895,49 @@
       "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder UNIX semantics, what does P2 read at t = 4 s?",
       "answer": "\"ab\": under UNIX semantics every write is visible to all readers immediately.",
       "distractors": [
-        "\"a\": P1 hasn't closed f yet, so its write isn't visible.",
-        "\"b\": the write replaced the file's contents.",
-        "Nothing: P2 blocks until P1 closes f."
+        "\"a\": UNIX semantics makes a write visible to others only after the writer closes the file.",
+        "\"b\": opening with 'w' truncated f, so after P1's write the file holds only \"b\".",
+        "P2's read blocks until P1 closes f at t = 5 s, since UNIX locks a file open for writing."
       ]
     },
     {
       "id": "fin-085",
       "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder NFS semantics, what does P2 read at t = 4 s?",
-      "answer": "\"a\": NFS gives session semantics plus periodic checks every 3 s for files, so P1's write at t = 2 s hasn't reached the server or P2 by t = 4 s.",
+      "answer": "\"a\": NFS gives session semantics plus 3 s freshness checks, so P1's unclosed write hasn't reached the server or P2.",
       "distractors": [
-        "\"ab\": NFS pushes every write to the server immediately.",
-        "\"ab\": P2's open at t = 3 s fetches the latest data from P1.",
-        "\"b\": the write replaced the file's contents."
+        "\"ab\": NFS sends each write to the server at once, and P2's open at t = 3 s fetches the latest data.",
+        "\"ab\": P2's 3 s freshness check at t = 4 s finds P1's write on the server and refetches the file.",
+        "\"b\": opening with 'w' truncated f, so after P1's write the server holds only \"b\"."
       ]
     },
     {
       "id": "fin-086",
       "question": "Sample final, DFS semantics. Distributed file f originally contains \"a\". 'w' opens for write/append, 'r' for read, and read() returns the whole file.\n\n|  | t = 1 s | t = 2 s | t = 3 s | t = 4 s | t = 5 s |\n| --- | --- | --- | --- | --- | --- |\n| P1 | open(f, 'w') | write(f, 'b') |  |  | close(f) |\n| P2 |  |  | open(f, 'r') | read(f) |  |\n\nUnder Sprite semantics, what does P2 read at t = 4 s?",
-      "answer": "\"ab\": when P2 opens f, the Sprite server sees that P1 is writing it, collects P1's dirty blocks, and disables caching, so P2 reads the latest data.",
+      "answer": "\"ab\": P2's open shows the server that P1 is writing f, so it collects P1's dirty blocks and disables caching.",
       "distractors": [
-        "\"a\": Sprite writes dirty blocks back only after 30 s.",
-        "\"a\": Sprite uses session semantics, so the write appears only after close.",
-        "\"b\": the write replaced the file's contents."
+        "\"a\": P1's dirty block is less than 30 s old, so it hasn't been written back to the server yet.",
+        "\"a\": Sprite uses session semantics, so P1's write becomes visible only after it closes f.",
+        "\"b\": opening with 'w' truncated f, so after P1's write the server holds only \"b\"."
       ]
     },
     {
       "id": "fin-087",
       "question": "Sample final, consistency models. Distributed shared memory; W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | W_m1(1) | R_m1(2) | W_m1(3) |  |  |\n| P2 | W_m1(2) | R_m1(1) | W_m1(4) | R_m1(4) | R_m1(3) |\n| P3 |  |  |  | R_m1(3) | R_m1(2) |\n\nWhich processors (P1, P2, P3) observe causally consistent reads?",
-      "answer": "P1 and P2 only. P1 read 2 before writing 3, so W_m1(2) causally precedes W_m1(3), yet P3 reads 3 and then 2. P2 reading 4 then 3 is fine: those two writes are concurrent.",
+      "answer": "P1 and P2 only: P1 read 2 before writing 3, so W_m1(2) causally precedes W_m1(3), yet P3 reads 3 and then 2.",
       "distractors": [
-        "All three: each processor sees its own writes in order.",
-        "P1 and P3 only: P2 reads 4 then 3, reversing causally related writes.",
-        "P3 only: it is the only processor that never writes."
+        "P1 and P3 only: P2 read 1 before writing 4, so W_m1(4) causally precedes W_m1(3), yet P2 reads 4 and then 3.",
+        "All three: each processor sees its own writes in program order, which is what causal consistency requires.",
+        "P3 only: P1 and P2 each read the other's write after writing their own, which breaks the causal order."
       ]
     },
     {
       "id": "fin-088",
       "question": "Sample final, consistency models. Distributed shared memory; W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 | W_m1(1) | R_m1(2) | W_m1(3) |  |  |\n| P2 | W_m1(2) | R_m1(1) | W_m1(4) | R_m1(4) | R_m1(3) |\n| P3 |  |  |  | R_m1(3) | R_m1(2) |\n\nIs this execution causally consistent?",
-      "answer": "No. W_m1(2) by P2 and W_m1(3) by P1 are causally related (P1 read 2 before writing 3), so no processor may see 3 before 2, but P3 does.",
+      "answer": "No: P1 read 2 before writing 3, so W_m1(2) and W_m1(3) are causally related, yet P3 reads 3 and then 2.",
       "distractors": [
-        "Yes: every write to m1 is concurrent, so any order is allowed.",
-        "No: P2 sees W_m1(4) and W_m1(3) in reverse order, and they are causally related.",
-        "Yes: causal consistency only constrains writes to different locations."
+        "No: P2 read 1 before writing 4, so W_m1(4) and W_m1(3) are causally related, yet P2 reads 4 and then 3.",
+        "Yes: all the writes go to one location, m1, and causal consistency orders writes to different locations.",
+        "Yes: W_m1(2) and W_m1(3) come from different processors, so they're concurrent and may be seen in any order."
       ]
     }
   ]

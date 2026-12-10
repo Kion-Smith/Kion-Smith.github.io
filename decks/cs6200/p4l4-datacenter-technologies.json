@@ -5,289 +5,569 @@
     {
       "id": "p4l4-v2-002",
       "question": "In the P4L4 lecture, what is an internet service?",
-      "answer": "Any service accessible through a web interface (e.g., weather, email, banking)."
+      "answer": "Any service accessible through a web interface (e.g., weather, email, banking).",
+      "distractors": [
+        "Any service that runs on a single machine and is reached only through a local command line.",
+        "Any service that runs inside a user's browser, with no server involved (e.g., a calculator).",
+        "Any service that moves data between data centers without user interaction (e.g., backups)."
+      ]
     },
     {
       "id": "p4l4-v2-003",
       "question": "What are the 3 tiers of an internet service?",
       "answer": "Presentation, business logic, and database.",
-      "memory": "Restaurant: dining room (presentation), kitchen (business logic), pantry (database)."
+      "memory": "Restaurant: dining room (presentation), kitchen (business logic), pantry (database).",
+      "distractors": [
+        "Client, server, and network.",
+        "Load balancer, cache, and storage.",
+        "Presentation, caching, and replication."
+      ]
     },
     {
       "id": "p4l4-v2-004",
       "question": "In a 3-tier internet service, what does the presentation tier handle?",
-      "answer": "Static content and page layout (the interface with end users)."
+      "answer": "Static content and page layout (the interface with end users).",
+      "distractors": [
+        "Business-specific processing and dynamic, user-specific content.",
+        "Persistent storage of user records and transaction logs.",
+        "Routing requests across machines and balancing the load."
+      ]
     },
     {
       "id": "p4l4-v2-005",
       "question": "In a 3-tier internet service, what does the business logic tier handle?",
-      "answer": "Business-specific processing and dynamic, user-specific content."
+      "answer": "Business-specific processing and dynamic, user-specific content.",
+      "distractors": [
+        "Static content and page layout (the interface with end users).",
+        "Persistent storage of records, with queries and transactions.",
+        "Routing requests across machines and balancing their load."
+      ]
     },
     {
       "id": "p4l4-v2-006",
       "question": "Must the 3 tiers of an internet service be separate processes or machines?",
-      "answer": "No. E.g., Apache + PHP modules can serve both static and dynamic content in one process."
+      "answer": "No. E.g., Apache + PHP modules can serve both static and dynamic content in one process.",
+      "distractors": [
+        "Yes. Each tier must run on its own machine so that it can scale independently of the others.",
+        "Yes. The tiers must be separate processes, though they may share a machine, for isolation.",
+        "No, but only the database tier may share a process; presentation and logic must stay apart."
+      ]
     },
     {
       "id": "p4l4-v2-007",
       "question": "Name 3 functions middleware provides to multi-tier internet services.",
-      "answer": "Any 3 of: messaging, configuration/management, security, accounting, persistence, recovery."
+      "answer": "Any 3 of: messaging, configuration/management, security, accounting, persistence, recovery.",
+      "distractors": [
+        "Any 3 of: page layout, static content, user input, HTML templates, CSS styling, images.",
+        "Any 3 of: CPU scheduling, page replacement, device drivers, interrupt handling, file systems.",
+        "Any 3 of: TCP congestion control, IP routing, Ethernet framing, DNS lookups, ARP."
+      ]
     },
     {
       "id": "p4l4-v2-008",
       "question": "How do the processes of a multi-process internet service communicate?",
-      "answer": "IPC such as RPC or Java RMI, plus shared memory when on the same machine."
+      "answer": "IPC such as RPC or Java RMI, plus shared memory when on the same machine.",
+      "distractors": [
+        "Only through files on a shared disk, which each process polls for new requests and replies.",
+        "Only through shared memory, even across machines, using distributed shared memory hardware.",
+        "Through signals sent between processes, carrying each request's data in the signal number."
+      ]
     },
     {
       "id": "p4l4-v2-009",
       "question": "For internet services, what is a scale-out architecture?",
-      "answer": "Handle more load by running the service on more machines behind a load balancer."
+      "answer": "Handle more load by running the service on more machines behind a load balancer.",
+      "distractors": [
+        "Handle more load by moving the service to one bigger machine with more CPUs and memory.",
+        "Handle more load by splitting each request into smaller requests across the CPU's cores.",
+        "Handle more load by caching every response at the client, so servers see fewer requests."
+      ]
     },
     {
       "id": "p4l4-v2-010",
       "question": "The front-end dispatcher in a scale-out internet service resembles which threading pattern?",
-      "answer": "Boss-worker"
+      "answer": "Boss-worker",
+      "distractors": [
+        "Pipeline",
+        "Thread pool",
+        "Peer-to-peer"
+      ]
     },
     {
       "id": "p4l4-v2-011",
       "question": "For internet services, what is a functionally homogeneous architecture?",
       "answer": "Every node can handle any request and perform any processing step.",
-      "memory": "Homogeneous = every worker can build any toy. Heterogeneous = specialists."
+      "memory": "Homogeneous = every worker can build any toy. Heterogeneous = specialists.",
+      "distractors": [
+        "Each node is specialized for certain functions or request types.",
+        "Every node runs the same hardware but serves different users.",
+        "Every node stores the same data but runs one request type."
+      ]
     },
     {
       "id": "p4l4-v2-012",
       "question": "What is the main benefit of a functionally homogeneous internet-service architecture?",
-      "answer": "A simple front end (round robin, or based on load)."
+      "answer": "A simple front end (round robin, or based on load).",
+      "distractors": [
+        "Better caching and locality on each node.",
+        "No hotspots, even when one request type surges.",
+        "Each node needs only part of the data."
+      ]
     },
     {
       "id": "p4l4-v2-013",
       "question": "What is the main downside of a functionally homogeneous internet-service architecture?",
-      "answer": "Little benefit from caching or locality."
+      "answer": "Little benefit from caching or locality.",
+      "distractors": [
+        "A complex front end that parses requests.",
+        "Hotspots when one request type surges.",
+        "Every node must be managed differently."
+      ]
     },
     {
       "id": "p4l4-v2-014",
       "question": "For internet services, what is a functionally heterogeneous architecture?",
-      "answer": "Nodes are specialized for certain functions or request types (e.g., eBay browse vs bid)."
+      "answer": "Nodes are specialized for certain functions or request types (e.g., eBay browse vs bid).",
+      "distractors": [
+        "Every node can handle any request and perform any processing step (e.g., eBay's nodes all do both).",
+        "Every node runs on different hardware, chosen for its price at the time it was bought (e.g., mixed racks).",
+        "Nodes run different OSes, chosen to fit each customer's software (e.g., Windows for bidding)."
+      ]
     },
     {
       "id": "p4l4-v2-015",
       "question": "What is the main benefit of a functionally heterogeneous internet-service architecture?",
-      "answer": "Better caching and locality; not every node needs all the data."
+      "answer": "Better caching and locality; not every node needs all the data.",
+      "distractors": [
+        "A simple front end that uses round robin or load to dispatch.",
+        "No hotspots, since each node handles every request type.",
+        "Simple management, since every node is configured the same."
+      ]
     },
     {
       "id": "p4l4-v2-016",
       "question": "Name 3 downsides of a functionally heterogeneous internet-service architecture.",
-      "answer": "A complex front end (must parse requests), complex management, and hotspots with backlogs."
+      "answer": "A complex front end (must parse requests), complex management, and hotspots with backlogs.",
+      "distractors": [
+        "Little benefit from caching, a large data set on every node, and no locality between requests.",
+        "Every node needs all the data, scaling is limited by the slowest node, and requests can't be routed.",
+        "A simple front end (round robin), easy scaling, and no need to profile the demand for each function."
+      ]
     },
     {
       "id": "p4l4-v2-017",
       "question": "P4L4 toy-shop quiz: every worker can build any toy (a homogeneous architecture). Orders start arriving faster. How do you keep up?",
-      "answer": "Just add more of everything (workers, benches, parts); management stays simple."
+      "answer": "Just add more of everything (workers, benches, parts); management stays simple.",
+      "distractors": [
+        "First profile which toys are in demand, then hire workers who specialize in those toys only.",
+        "Have each worker build more toys per hour, since adding workers adds too much management.",
+        "Turn away orders above the shop's current capacity, since the workers can't be added in time."
+      ]
     },
     {
       "id": "p4l4-v2-018",
       "question": "P4L4 toy-shop quiz: each worker builds only certain toys (a heterogeneous architecture). Orders start arriving faster. How do you keep up?",
-      "answer": "First profile the demand and resource needs, then add the right resources."
+      "answer": "First profile the demand and resource needs, then add the right resources.",
+      "distractors": [
+        "Just add more of everything (workers, benches, parts); management stays simple.",
+        "Have every worker learn every toy first, so the shop becomes homogeneous.",
+        "Turn away orders for toys in demand, since specialists can't be hired fast."
+      ]
     },
     {
       "id": "p4l4-v2-020",
       "question": "P4L4 toy-shop quiz: a homogeneous shop keeps adding workers, benches, and parts as orders grow. Why can't this go on forever?",
       "answer": "Management complexity and physical space/power limits.",
-      "memory": "The solution: cloud computing."
+      "memory": "The solution: cloud computing.",
+      "distractors": [
+        "Workers can only build one toy at a time, so orders keep piling up.",
+        "Adding workers makes each one slower, since parts must be shared.",
+        "The front end can't dispatch work to more than a few workers."
+      ]
     },
     {
       "id": "p4l4-v2-021",
       "question": "Before launching AWS, why did Amazon have idle servers?",
-      "answer": "They were provisioned for holiday peak load and sat idle the rest of the year."
+      "answer": "They were provisioned for holiday peak load and sat idle the rest of the year.",
+      "distractors": [
+        "They were reserved for AWS customers, who hadn't signed up yet at that point.",
+        "They were spares kept for failures, which turned out to be rare in practice.",
+        "They were held back for testing new features, which ran only once a quarter."
+      ]
     },
     {
       "id": "p4l4-v2-022",
       "question": "What did Amazon launch in 2006?",
-      "answer": "AWS / EC2: renting its infrastructure to third parties."
+      "answer": "AWS / EC2: renting its infrastructure to third parties.",
+      "distractors": [
+        "S3 only: renting storage, but not compute, to third parties.",
+        "Prime Video: streaming its own catalog from its data centers.",
+        "Kindle: selling e-books delivered from its own servers."
+      ]
     },
     {
       "id": "p4l4-v2-024",
       "question": "What happened when Animoto launched on Facebook (April 2008)?",
       "answer": "It went from 50 → 400 → 3,400 EC2 instances in one week (750K new users in 3 days).",
-      "memory": "The cloud's poster child: impossible with self-owned hardware."
+      "memory": "The cloud's poster child: impossible with self-owned hardware.",
+      "distractors": [
+        "It crashed after its own servers ran out of capacity, and lost most of its 750K new users in 3 days.",
+        "It went from 5 → 40 → 340 EC2 instances in one month (75K new users in 3 weeks).",
+        "It moved off EC2 onto its own servers within a week (750K new users in 3 days)."
+      ]
     },
     {
       "id": "p4l4-v2-025",
       "question": "What goes wrong when an internet service provisions its own hardware for the expected peak demand?",
-      "answer": "Capacity sits idle most of the time, and demand above the peak is lost."
+      "answer": "Capacity sits idle most of the time, and demand above the peak is lost.",
+      "distractors": [
+        "Capacity matches demand closely, but buying hardware for the peak costs more than renting.",
+        "Demand above the peak is served late, but capacity is fully used the rest of the time.",
+        "Capacity runs short for most of the year, and the peak is handled by turning users away."
+      ]
     },
     {
       "id": "p4l4-v2-026",
       "question": "What is the ideal relationship between a service's capacity and its demand?",
-      "answer": "Capacity scales elastically and instantly with demand, so cost is proportional to demand."
+      "answer": "Capacity scales elastically and instantly with demand, so cost is proportional to demand.",
+      "distractors": [
+        "Capacity stays fixed at the expected peak, so demand is met and cost stays predictable.",
+        "Capacity is set to the average demand, so the hardware is busy and spikes are turned away.",
+        "Capacity is doubled each year ahead of growth, so the service can't run out during a spike."
+      ]
     },
     {
       "id": "p4l4-v2-027",
       "question": "What are the 4 requirements of cloud computing?",
-      "answer": "On-demand elastic resources, fine-grained usage pricing, professional management, and API access."
+      "answer": "On-demand elastic resources, fine-grained usage pricing, professional management, and API access.",
+      "distractors": [
+        "Dedicated hardware per customer, flat monthly pricing, self-management, and physical access.",
+        "On-demand elastic resources, flat monthly pricing, self-management, and command-line access.",
+        "Fixed-size resources, fine-grained usage pricing, customer-run management, and SSH access."
+      ]
     },
     {
       "id": "p4l4-v2-028",
       "question": "What 2 kinds of shared resources does a cloud provide?",
-      "answer": "Infrastructure (VMs, storage, network) and software services (email, databases, runtimes)."
+      "answer": "Infrastructure (VMs, storage, network) and software services (email, databases, runtimes).",
+      "distractors": [
+        "Hardware (servers, racks, cables) and people (admins, developers, support staff).",
+        "Compute (CPUs, GPUs, memory) and bandwidth (network links, data transfer quotas).",
+        "Infrastructure (VMs, storage, network) and physical access (racks rented per customer)."
+      ]
     },
     {
       "id": "p4l4-v2-029",
       "question": "How are cloud resources accessed?",
-      "answer": "Through APIs: web, language libraries, and command line."
+      "answer": "Through APIs: web, language libraries, and command line.",
+      "distractors": [
+        "Only by logging into the provider's physical servers over SSH.",
+        "Only by shipping data on disks to the provider's data centers.",
+        "Only through a web console, since there's no programmatic access."
+      ]
     },
     {
       "id": "p4l4-v2-030",
       "question": "How is cloud billing typically done in practice?",
-      "answer": "In discrete tiers (tiny, medium, large…), not ultra-fine-grained usage."
+      "answer": "In discrete tiers (tiny, medium, large…), not ultra-fine-grained usage.",
+      "distractors": [
+        "Per CPU instruction executed, measured by hardware counters.",
+        "One flat monthly fee, however much a customer uses.",
+        "Per request served, measured at the provider's load balancer."
+      ]
     },
     {
       "id": "p4l4-v2-032",
       "question": "In cloud computing, what is the Law of Large Numbers?",
       "answer": "Across many customers, the total demand averages out to roughly constant.",
-      "memory": "Everyone's peaks happen at different times, so the total stays flat."
+      "memory": "Everyone's peaks happen at different times, so the total stays flat.",
+      "distractors": [
+        "Across many customers, each customer's demand grows steadily over time.",
+        "With more servers, each server's failure rate goes down to near zero.",
+        "Across many machines, the cost of each one falls as more are bought."
+      ]
     },
     {
       "id": "p4l4-v2-033",
       "question": "In cloud computing, what are economies of scale?",
-      "answer": "Hardware cost is amortized across many customers (\"cheaper by the dozen\")."
+      "answer": "Hardware cost is amortized across many customers (\"cheaper by the dozen\").",
+      "distractors": [
+        "Each customer's demand averages out over time to a constant load.",
+        "Failures become rarer as more machines are added to a data center.",
+        "Each customer's software runs faster on larger shared machines."
+      ]
     },
     {
       "id": "p4l4-v2-035",
       "question": "Name 4 obstacles to computing becoming a true utility.",
-      "answer": "Hardware dependencies, API lock-in, privacy/security concerns, and latency."
+      "answer": "Hardware dependencies, API lock-in, privacy/security concerns, and latency.",
+      "distractors": [
+        "Too few customers, CPU speed, the cost of electricity, and a lack of programming languages.",
+        "Virtualization overhead, a lack of storage, slow disks, and a shortage of data centers.",
+        "Hardware dependencies, too many customers, the cost of bandwidth, and slow CPUs."
+      ]
     },
     {
       "id": "p4l4-v2-036",
       "question": "Lecture quiz on the NIST definition of cloud computing: which phrases map to \"elastic resources\"?",
-      "answer": "On-demand, shared pool, and rapidly provisioned."
+      "answer": "On-demand, shared pool, and rapidly provisioned.",
+      "distractors": [
+        "Ubiquitous access, minimal effort, and convenient.",
+        "Pay-per-use, metered, and billed in fine grain.",
+        "Configurable, network-based, and service provider."
+      ]
     },
     {
       "id": "p4l4-v2-037",
       "question": "Lecture quiz on the NIST definition of cloud computing: which phrases map to \"API-based\" and \"professionally managed\"?",
-      "answer": "API-based = ubiquitous access. Managed = minimal management effort. (Pricing isn't mentioned.)"
+      "answer": "API-based = ubiquitous access. Managed = minimal management effort. (Pricing isn't mentioned.)",
+      "distractors": [
+        "API-based = rapidly provisioned. Managed = shared pool of resources. (Pricing is the \"on-demand\" phrase.)",
+        "API-based = minimal management effort. Managed = ubiquitous access. (Pricing isn't mentioned.)",
+        "API-based = on-demand self-service. Managed = measured service. (Pricing is the \"measured service\" phrase.)"
+      ]
     },
     {
       "id": "p4l4-v2-038",
       "question": "What is a public cloud?",
-      "answer": "Provider-owned infrastructure that any third-party tenant can rent (e.g., EC2)."
+      "answer": "Provider-owned infrastructure that any third-party tenant can rent (e.g., EC2).",
+      "distractors": [
+        "Cloud technology used internally; the owner runs both the infrastructure and the tenants.",
+        "A private cloud plus rented capacity for spikes, testing, or failover (e.g., EC2 bursts).",
+        "Free infrastructure run by a government for any citizen to use (e.g., a national cloud)."
+      ]
     },
     {
       "id": "p4l4-v2-039",
       "question": "What is a private cloud?",
-      "answer": "Cloud technology used internally; the owner runs both the infrastructure and the tenants."
+      "answer": "Cloud technology used internally; the owner runs both the infrastructure and the tenants.",
+      "distractors": [
+        "Provider-owned infrastructure that any third-party tenant can rent (e.g., EC2).",
+        "A public cloud reserved for one type of user, such as government agencies.",
+        "A public cloud reached through a private network link instead of the internet."
+      ]
     },
     {
       "id": "p4l4-v2-040",
       "question": "What is a hybrid cloud?",
-      "answer": "A private cloud plus a public cloud for failover, spikes, or testing."
+      "answer": "A private cloud plus a public cloud for failover, spikes, or testing.",
+      "distractors": [
+        "A public cloud used by a specific type of user.",
+        "Two public clouds from different providers used together.",
+        "A cloud that runs both VMs and containers on one host."
+      ]
     },
     {
       "id": "p4l4-v2-041",
       "question": "What is a community cloud?",
-      "answer": "A public cloud used by a specific type of user."
+      "answer": "A public cloud used by a specific type of user.",
+      "distractors": [
+        "A cloud shared by tenants in one neighborhood.",
+        "A private cloud plus a public one for spikes.",
+        "A public cloud that anyone can rent for free."
+      ]
     },
     {
       "id": "p4l4-v2-042",
       "question": "What is SaaS? Give an example.",
-      "answer": "Software as a Service: the provider runs everything, including the app (e.g., Gmail)."
+      "answer": "Software as a Service: the provider runs everything, including the app (e.g., Gmail).",
+      "distractors": [
+        "Software as a Service: the provider supplies the dev/runtime environment (e.g., Google App Engine).",
+        "Software as a Service: the provider rents virtual CPUs, memory, and storage (e.g., Amazon EC2).",
+        "Software as a Service: the customer installs the app on the provider's machines (e.g., Gmail)."
+      ]
     },
     {
       "id": "p4l4-v2-043",
       "question": "What is PaaS? Give an example.",
-      "answer": "Platform as a Service: the provider supplies the dev/runtime environment (e.g., Google App Engine, Azure)."
+      "answer": "Platform as a Service: the provider supplies the dev/runtime environment (e.g., Google App Engine, Azure).",
+      "distractors": [
+        "Platform as a Service: the provider runs everything, including the end-user application itself (e.g., Gmail, Dropbox).",
+        "Platform as a Service: the provider rents virtual CPUs, memory, storage, and network to customers (e.g., Amazon EC2).",
+        "Platform as a Service: the provider supplies physical servers that customers configure from scratch (e.g., bare racks)."
+      ]
     },
     {
       "id": "p4l4-v2-044",
       "question": "What is IaaS? Give an example.",
       "answer": "Infrastructure as a Service: rent virtual CPUs, memory, storage, and network (e.g., Amazon EC2).",
-      "memory": "SaaS ⊃ PaaS ⊃ IaaS: the provider manages less as you go down.\nPizza: IaaS = buy ingredients; PaaS = take-and-bake; SaaS = delivery."
+      "memory": "SaaS ⊃ PaaS ⊃ IaaS: the provider manages less as you go down.\nPizza: IaaS = buy ingredients; PaaS = take-and-bake; SaaS = delivery.",
+      "distractors": [
+        "Infrastructure as a Service: the provider supplies the dev/runtime environment (e.g., Google App Engine).",
+        "Infrastructure as a Service: the provider runs everything, including the application (e.g., Gmail).",
+        "Infrastructure as a Service: rent whole physical data centers with their staff (e.g., colocation)."
+      ]
     },
     {
       "id": "p4l4-v2-045",
       "question": "Are IaaS resources usually physical or virtual?",
-      "answer": "Virtual and shared (except special high-performance or GPU instances)."
+      "answer": "Virtual and shared (except special high-performance or GPU instances).",
+      "distractors": [
+        "Physical and dedicated (except small burstable instances).",
+        "Physical but shared (each server split between tenants).",
+        "Virtual but dedicated (one VM per physical machine)."
+      ]
     },
     {
       "id": "p4l4-v2-046",
       "question": "Name 6 technical requirements for a cloud platform.",
-      "answer": "Fungible resources, elastic management, scale, failure handling, multi-tenancy isolation, and security/privacy."
+      "answer": "Fungible resources, elastic management, scale, failure handling, multi-tenancy isolation, and security/privacy.",
+      "distractors": [
+        "Fixed resources, manual provisioning, single-tenant hardware, no failure handling, low scale, and open access.",
+        "Fungible resources, fixed pricing, one data center, failure avoidance, shared kernels, and physical access.",
+        "Dedicated resources, elastic pricing, small scale, failure-free hardware, multi-tenancy, and no security model."
+      ]
     },
     {
       "id": "p4l4-v2-047",
       "question": "What does \"fungible resources\" mean in a cloud?",
-      "answer": "Resources can be easily repurposed for different customers and needs."
+      "answer": "Resources can be easily repurposed for different customers and needs.",
+      "distractors": [
+        "Resources are dedicated to one customer and can't be shared with any others.",
+        "Resources are priced in discrete tiers, such as tiny, medium, and large.",
+        "Resources are replicated across data centers so they survive failures."
+      ]
     },
     {
       "id": "p4l4-v2-048",
       "question": "Why do failures matter more at cloud scale?",
-      "answer": "The more components there are, the more likely some component is failing."
+      "answer": "The more components there are, the more likely some component is failing.",
+      "distractors": [
+        "Cloud hardware is cheaper and therefore much less reliable than enterprise gear.",
+        "Virtualization adds bugs at every layer, so failures grow with the VM count.",
+        "Customers' workloads are less tested, so they crash the machines more often."
+      ]
     },
     {
       "id": "p4l4-v2-049",
       "question": "n components each fail independently with probability p. What is the probability that at least one fails?",
-      "answer": "1 − (1 − p)^n"
+      "answer": "1 − (1 − p)^n",
+      "distractors": [
+        "1 − p^n",
+        "(1 − p)^n",
+        "n × p × (1 − p)"
+      ]
     },
     {
       "id": "p4l4-v2-050",
       "question": "Lecture quiz: a hypothetical cloud has 10 components, each failing with probability 0.03. What is the probability that some component fails?",
-      "answer": "≈ 26%: 1 − 0.97^10"
+      "answer": "≈ 26%: 1 − 0.97^10",
+      "distractors": [
+        "≈ 30%: 10 × 0.03",
+        "≈ 74%: 0.97^10",
+        "≈ 3%: 0.03 × 1"
+      ]
     },
     {
       "id": "p4l4-v2-051",
       "question": "Lecture quiz: a hypothetical cloud has 100 components, each failing with probability 0.03. What is the probability that some component fails?",
-      "answer": "≈ 95%: 1 − 0.97^100"
+      "answer": "≈ 95%: 1 − 0.97^100",
+      "distractors": [
+        "≈ 300%: 100 × 0.03",
+        "≈ 5%: 0.97^100",
+        "≈ 26%: 1 − 0.97^10"
+      ]
     },
     {
       "id": "p4l4-v2-052",
       "question": "Name 3 ways cloud software copes with inevitable failures.",
-      "answer": "Timeouts, restart/retry, and backup/replication/checkpointing."
+      "answer": "Timeouts, restart/retry, and backup/replication/checkpointing.",
+      "distractors": [
+        "Avoiding failures with better hardware, testing, and redundant power.",
+        "Ignoring failures, letting customers restart their own services.",
+        "Shutting down the data center whenever a failure is detected."
+      ]
     },
     {
       "id": "p4l4-v2-053",
       "question": "Which cloud-enabling technology makes resources fungible and repurposable?",
-      "answer": "Virtualization"
+      "answer": "Virtualization",
+      "distractors": [
+        "Hyperthreading",
+        "RDMA networking",
+        "Load balancing"
+      ]
     },
     {
       "id": "p4l4-v2-056",
       "question": "What storage technologies do clouds use?",
-      "answer": "Distributed (often append-only) file systems, NoSQL, and distributed in-memory storage."
+      "answer": "Distributed (often append-only) file systems, NoSQL, and distributed in-memory storage.",
+      "distractors": [
+        "Single-node relational databases, local SSDs on each server, and tape archives.",
+        "Shared SAN disks mounted by every VM, and a single central NFS server.",
+        "In-memory caches only, with no persistent storage behind them."
+      ]
     },
     {
       "id": "p4l4-v2-057",
       "question": "In cloud computing, what is software-defined slicing?",
-      "answer": "Giving each tenant its own software-defined slice of compute, storage, and network."
+      "answer": "Giving each tenant its own software-defined slice of compute, storage, and network.",
+      "distractors": [
+        "Splitting each request into slices that are processed on several machines at once.",
+        "Partitioning each VM's memory into slices so it can migrate a piece at a time.",
+        "Dividing the network into slices that each carry one type of protocol traffic."
+      ]
     },
     {
       "id": "p4l4-v2-060",
       "question": "What layers does a big-data cloud stack need?",
-      "answer": "Storage, parallel processing, caching, a query language front end, analytics libraries, and streaming."
+      "answer": "Storage, parallel processing, caching, a query language front end, analytics libraries, and streaming.",
+      "distractors": [
+        "A hypervisor, a scheduler, device drivers, a file system, a network stack, and a shell.",
+        "A web server, an app server, a database, a load balancer, a cache, and a firewall.",
+        "Storage, a compiler, a debugger, an IDE, version control, and a build system."
+      ]
     },
     {
       "id": "p4l4-v2-069",
       "question": "How does the Law of Large Numbers make cloud computing practical for the provider?",
       "answer": "Customers' peaks come at different times, so total demand is fairly steady; the provider can size capacity for that steady total and keep its hardware busy.",
-      "memory": "One company sized for its own peak sits idle (like Amazon before AWS)."
+      "memory": "One company sized for its own peak sits idle (like Amazon before AWS).",
+      "distractors": [
+        "Customers' peaks all come at the same time, so the provider can plan for one predictable spike each year and buy exactly enough hardware for it.",
+        "Each customer's demand is steady on its own, so the provider can size capacity for each customer separately and dedicate machines to them.",
+        "Failures average out across many machines, so the provider can skip redundancy and still keep the total failure rate near zero."
+      ]
     },
     {
       "id": "p4l4-v2-070",
       "question": "Name enabling technologies that make cloud offerings broadly useful.",
-      "answer": "Virtualization, resource provisioning/scheduling (Mesos, YARN), big-data processing (Hadoop, Spark), scalable storage (distributed file systems, NoSQL), software-defined networking/slicing, and monitoring (CloudWatch, Flume)."
+      "answer": "Virtualization, resource provisioning/scheduling (Mesos, YARN), big-data processing (Hadoop, Spark), scalable storage (distributed file systems, NoSQL), software-defined networking/slicing, and monitoring (CloudWatch, Flume).",
+      "distractors": [
+        "Hyperthreading, NUMA scheduling, large pages (2 MB, 1 GB), journaling file systems (ext4, XFS), RDMA networking (InfiniBand), and hardware counters on each core.",
+        "Virtualization, peer-to-peer file sharing (BitTorrent), single-node relational databases (MySQL), static IP routing, manual provisioning, and log files on local disks.",
+        "Mainframes, batch job schedulers (cron), tape-based storage, dedicated leased lines, per-customer hardware, and hand-written monitoring scripts on each server."
+      ]
     },
     {
       "id": "p4l4-v2-071",
       "question": "Why does a functionally homogeneous internet service get little benefit from caching?",
-      "answer": "Any node may get any request, so no node sees enough repeated requests for the same data to keep it hot in its cache."
+      "answer": "Any node may get any request, so no node sees enough repeated requests for the same data to keep it hot in its cache.",
+      "distractors": [
+        "Every node stores all the data, so its cache is too small relative to the data set to hold anything useful for long.",
+        "Its front end uses round robin, which flushes each node's cache whenever the dispatcher moves on to the next node.",
+        "Nodes run every processing step, so their caches are constantly evicted by the code of the other steps instead."
+      ]
     },
     {
       "id": "p4l4-v2-072",
       "question": "Why does a functionally heterogeneous internet service risk hotspots?",
-      "answer": "Each node handles only certain request types, so a surge in one type overloads the nodes for that function while others sit idle."
+      "answer": "Each node handles only certain request types, so a surge in one type overloads the nodes for that function while others sit idle.",
+      "distractors": [
+        "Every node handles every request type, so a surge in any one type spreads across all nodes and slows them all.",
+        "Its front end dispatches by round robin, which sends too many requests to whichever node happens to be next in line.",
+        "Each node stores all the data, so writes must reach every node, and the slowest one becomes a hotspot for writes."
+      ]
     },
     {
       "id": "p4l4-v2-073",
       "question": "Which cloud service model leaves the customer managing the most, and which the least?",
-      "answer": "IaaS leaves the most (OS, runtime, and app on rented VMs); SaaS the least (the provider runs everything)."
+      "answer": "IaaS leaves the most (OS, runtime, and app on rented VMs); SaaS the least (the provider runs everything).",
+      "distractors": [
+        "SaaS leaves the most (OS, runtime, and app on rented VMs); IaaS the least (the provider runs everything).",
+        "PaaS leaves the most (the runtime and the app); IaaS the least (the provider runs the VMs and the OS).",
+        "IaaS leaves the most (the physical hardware and OS); PaaS the least (the provider runs everything)."
+      ]
     }
   ]
 }

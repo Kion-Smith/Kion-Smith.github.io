@@ -5,369 +5,724 @@
     {
       "id": "p4l3-v2-001",
       "question": "In the P4L3 lecture's toy-shop analogy, what 3 decisions come up when sharing tools across workbenches (and memory across nodes)?",
-      "answer": "Placement, migration (when to move), and sharing rules (consistency)."
+      "answer": "Placement, migration (when to move), and sharing rules (consistency).",
+      "distractors": [
+        "Ownership, pricing (who pays), and scheduling (whose turn it is).",
+        "Placement, replication (how many copies), and locking (who goes first).",
+        "Naming, routing (which path), and buffering (how much to hold)."
+      ]
     },
     {
       "id": "p4l3-v2-002",
       "question": "In distributed shared memory (DSM), where should memory contents be placed?",
-      "answer": "Close to the process that created or uses them."
+      "answer": "Close to the process that created or uses them.",
+      "distractors": [
+        "On whichever node has the most free memory.",
+        "On one central node, so it's easy to find.",
+        "Spread evenly across all nodes, page by page."
+      ]
     },
     {
       "id": "p4l3-v2-003",
       "question": "How do \"peer\" distributed applications differ from client/server distributed file systems?",
-      "answer": "Every node both owns and serves part of the state, and accesses other nodes' state."
+      "answer": "Every node both owns and serves part of the state, and accesses other nodes' state.",
+      "distractors": [
+        "One node owns all of the state and serves it, while the others only read from it.",
+        "Every node keeps a full replica of all state, so it doesn't access other nodes' state.",
+        "Clients and servers swap roles per request, but nodes don't share any memory."
+      ]
     },
     {
       "id": "p4l3-v2-004",
       "question": "Give 2 examples of \"peer\"-like distributed applications.",
-      "answer": "Web search (Google), and image/video processing (Facebook, YouTube)."
+      "answer": "Web search (Google), and image/video processing (Facebook, YouTube).",
+      "distractors": [
+        "A single-machine database (MySQL), and a desktop word processor (Word).",
+        "DNS lookups (BIND), and email delivery (SMTP relays).",
+        "A batch payroll job, and a single-player video game."
+      ]
     },
     {
       "id": "p4l3-v2-005",
       "question": "Why does the P4L3 lecture write \"peer\" distributed applications in quotes rather than calling them true peer-to-peer?",
-      "answer": "Some designated nodes may still do central management/control tasks."
+      "answer": "Some designated nodes may still do central management/control tasks.",
+      "distractors": [
+        "The nodes share one physical memory, so they're closer to an SMP than to peers.",
+        "The nodes are owned by one company, so they can't be true peers by definition.",
+        "Every node holds a full copy of the state, so no node really serves the others."
+      ]
     },
     {
       "id": "p4l3-v2-006",
       "question": "What is distributed shared memory (DSM)?",
       "answer": "A service that manages memory across nodes so apps think they're on one shared-memory machine.",
-      "memory": "Many machines pretending to be one big shared-memory machine."
+      "memory": "Many machines pretending to be one big shared-memory machine.",
+      "distractors": [
+        "A hardware cache shared by all CPUs on one chip, kept coherent by a snooping bus protocol.",
+        "A file system that stores each process's memory pages on a remote server for swapping.",
+        "A message-passing library that copies data between nodes' private memories on request."
+      ]
     },
     {
       "id": "p4l3-v2-007",
       "question": "What does each node do in a distributed shared memory (DSM) system?",
-      "answer": "Owns part of the memory, serves reads/writes to it, and takes part in the consistency protocol."
+      "answer": "Owns part of the memory, serves reads/writes to it, and takes part in the consistency protocol.",
+      "distractors": [
+        "Caches the whole shared address space locally, and forwards every write to a central manager node.",
+        "Runs a full replica of every other node's memory, so it can serve any read without messages.",
+        "Owns no memory itself, but routes every access to the node with the most free memory."
+      ]
     },
     {
       "id": "p4l3-v2-008",
       "question": "Why use distributed shared memory (DSM)?",
-      "answer": "To scale memory beyond one machine more cheaply than buying a huge-memory box."
+      "answer": "To scale memory beyond one machine more cheaply than buying a huge-memory box.",
+      "distractors": [
+        "To get faster memory access than local RAM provides on any single machine.",
+        "To avoid the need for consistency protocols between processes on one node.",
+        "To let processes share memory without any network communication at all."
+      ]
     },
     {
       "id": "p4l3-v2-009",
       "question": "What technology makes distributed shared memory more practical today?",
-      "answer": "RDMA (Remote Direct Memory Access) interconnects with very low latency."
+      "answer": "RDMA (Remote Direct Memory Access) interconnects with very low latency.",
+      "distractors": [
+        "NUMA (non-uniform memory access) chips with large local caches.",
+        "SSD storage fast enough to stand in for remote memory.",
+        "TCP offload engines that speed up socket-based messaging."
+      ]
     },
     {
       "id": "p4l3-v2-010",
       "question": "How does hardware-supported distributed shared memory work?",
-      "answer": "The OS maps remote memory as physical memory; special NICs turn remote accesses into messages."
+      "answer": "The OS maps remote memory as physical memory; special NICs turn remote accesses into messages.",
+      "distractors": [
+        "Each process maps remote memory with mmap, and the kernel copies pages over TCP on each fault.",
+        "A language runtime intercepts object accesses and sends messages for the remote ones.",
+        "The OS sends every memory access to a central server, which decides where the data lives."
+      ]
     },
     {
       "id": "p4l3-v2-011",
       "question": "What is the drawback of hardware-supported distributed shared memory?",
-      "answer": "Expensive hardware, used only in high-end/supercomputing systems."
+      "answer": "Expensive hardware, used only in high-end/supercomputing systems.",
+      "distractors": [
+        "It can't handle more than two nodes at once in a system.",
+        "It needs OS changes for every application that uses it.",
+        "It only works with object-based programming languages."
+      ]
     },
     {
       "id": "p4l3-v2-012",
       "question": "In software distributed shared memory, what must software do?",
-      "answer": "Detect local vs remote accesses, send and serve messages, and manage consistency (in the OS or language runtime)."
+      "answer": "Detect local vs remote accesses, send and serve messages, and manage consistency (in the OS or language runtime).",
+      "distractors": [
+        "Only paging: the NIC hardware detects remote accesses and handles the messaging and consistency.",
+        "Only cache coherence: the MMU detects remote accesses and the NIC sends messages, while software just tracks ownership.",
+        "Only placement: the compiler decides where each variable lives, and the hardware handles accesses and consistency."
+      ]
     },
     {
       "id": "p4l3-v2-013",
       "question": "Lecture quiz (from the survey \"Distributed Shared Memory: Concepts and Systems\"): which task do hybrid hardware+software DSMs implement in software: prefetching pages, address translation, or triggering invalidations?",
-      "answer": "Prefetching pages: whether it helps depends on the application's access pattern. The other two are well defined and suit hardware."
+      "answer": "Prefetching pages: whether it helps depends on the application's access pattern. The other two are well defined and suit hardware.",
+      "distractors": [
+        "Address translation: whether it helps depends on the access pattern. Prefetching and invalidations are well defined and suit hardware.",
+        "Triggering invalidations: they depend on the application's sharing pattern. The other two are well defined and suit hardware.",
+        "All three: hybrid DSMs keep everything except the network transfer itself in software, for flexibility."
+      ]
     },
     {
       "id": "p4l3-v2-014",
       "question": "What is the sharing granularity in a hardware SMP's caches?",
-      "answer": "A cache line"
+      "answer": "A cache line",
+      "distractors": [
+        "A memory page",
+        "A single byte",
+        "A whole object"
+      ]
     },
     {
       "id": "p4l3-v2-015",
       "question": "Why doesn't distributed shared memory share at cache-line granularity?",
-      "answer": "Sending a network message per cache line would be far too expensive."
+      "answer": "Sending a network message per cache line would be far too expensive.",
+      "distractors": [
+        "Cache lines are too large to send efficiently over a network link.",
+        "Networks can't address memory smaller than a full page.",
+        "Cache lines change too slowly to be worth sharing remotely."
+      ]
     },
     {
       "id": "p4l3-v2-016",
       "question": "What sharing granularities make sense for distributed shared memory?",
-      "answer": "Variables (still too fine), pages (at the OS level), or objects (at the language runtime level)."
+      "answer": "Variables (still too fine), pages (at the OS level), or objects (at the language runtime level).",
+      "distractors": [
+        "Cache lines (at the hardware level), bytes (at the OS level), or files (at the file-system level).",
+        "Pages (at the hardware level), segments (at the OS level), or processes (at the scheduler level).",
+        "Variables (at the OS level), pages (at the language level), or objects (at the hardware level)."
+      ]
     },
     {
       "id": "p4l3-v2-017",
       "question": "Why does page-based distributed shared memory fit the OS?",
-      "answer": "The OS understands pages, not objects, and pages amortize the cost of remote access."
+      "answer": "The OS understands pages, not objects, and pages amortize the cost of remote access.",
+      "distractors": [
+        "The OS understands objects, not pages, and objects are small enough to send cheaply.",
+        "Pages are smaller than cache lines, so each remote access moves less data.",
+        "The OS can't intercept memory accesses except through its file system."
+      ]
     },
     {
       "id": "p4l3-v2-018",
       "question": "Object-based DSM implemented by a language runtime: what is its benefit and its drawback?",
-      "answer": "No OS changes needed, but it only works for languages with DSM support."
+      "answer": "No OS changes needed, but it only works for languages with DSM support.",
+      "distractors": [
+        "No language changes needed, but it requires OS support on every node.",
+        "It works for any language, but it can't share objects larger than a page.",
+        "No OS changes needed, and it avoids false sharing in every language."
+      ]
     },
     {
       "id": "p4l3-v2-019",
       "question": "In distributed shared memory, what is false sharing?",
       "answer": "Unrelated variables (x, y) on the same page trigger coherence traffic when different nodes write them.",
-      "memory": "Roommates with separate stuff in one shared closet keep \"conflicting\" for no reason."
+      "memory": "Roommates with separate stuff in one shared closet keep \"conflicting\" for no reason.",
+      "distractors": [
+        "Two nodes write the same variable at once, so one write is lost without coherence traffic.",
+        "A node reads a page that was cached by another node, then caches it too, doubling memory use.",
+        "Unrelated variables on different pages are written by one node, so it sends extra messages."
+      ]
     },
     {
       "id": "p4l3-v2-020",
       "question": "How do you avoid false sharing in distributed shared memory?",
-      "answer": "Lay out data carefully (by the programmer or a smart compiler) so unrelated data isn't on the same page."
+      "answer": "Lay out data carefully (by the programmer or a smart compiler) so unrelated data isn't on the same page.",
+      "distractors": [
+        "Use smaller pages (e.g., 512 B instead of 4 KB) so that fewer variables share each page.",
+        "Disable caching for every page that more than one node writes to, so no copies exist.",
+        "Send each write to every node at once, so the pages stay consistent without traffic later."
+      ]
     },
     {
       "id": "p4l3-v2-021",
       "question": "What does distributed shared memory provide for single-reader/single-writer applications?",
-      "answer": "Just extra (remote) memory; no consistency issues."
+      "answer": "Just extra (remote) memory; no consistency issues.",
+      "distractors": [
+        "Full consistency, at a high coherence cost.",
+        "Locking across all of the nodes it runs on.",
+        "Automatic replication of pages for reliability."
+      ]
     },
     {
       "id": "p4l3-v2-022",
       "question": "Which access pattern is the general, hard case for distributed shared memory?",
-      "answer": "Multiple readers, multiple writers."
+      "answer": "Multiple readers, multiple writers.",
+      "distractors": [
+        "Single reader, single writer.",
+        "Multiple readers, single writer.",
+        "Single reader, multiple writers."
+      ]
     },
     {
       "id": "p4l3-v2-023",
       "question": "What is the key performance metric for distributed shared memory?",
-      "answer": "Latency of memory accesses (maximize local accesses)."
+      "answer": "Latency of memory accesses (maximize local accesses).",
+      "distractors": [
+        "Total memory capacity across all of the nodes.",
+        "Number of pages each node holds locally.",
+        "Bandwidth of the network links between nodes."
+      ]
     },
     {
       "id": "p4l3-v2-024",
       "question": "When does migrating pages (rather than copying them) make sense in DSM?",
-      "answer": "Single reader/single writer, with enough accesses to amortize the copy."
+      "answer": "Single reader/single writer, with enough accesses to amortize the copy.",
+      "distractors": [
+        "Multiple readers and writers, with frequent accesses on each node.",
+        "Read-only pages, accessed by many nodes at the same time.",
+        "Any pattern, as long as the page fits in one message."
+      ]
     },
     {
       "id": "p4l3-v2-025",
       "question": "Why is page migration bad in DSM when there are multiple readers and writers?",
-      "answer": "Pages ping-pong between nodes, which raises latency."
+      "answer": "Pages ping-pong between nodes, which raises latency.",
+      "distractors": [
+        "Migration doubles memory use, since every node keeps a copy.",
+        "Migration needs special hardware that most nodes don't have.",
+        "Migrated pages can't be written by more than one node at a time."
+      ]
     },
     {
       "id": "p4l3-v2-026",
       "question": "In distributed shared memory, what are the benefit and the cost of caching or replicating pages?",
-      "answer": "Pro: lower latency. Con: consistency overhead, proportional to the number of copies."
+      "answer": "Pro: lower latency. Con: consistency overhead, proportional to the number of copies.",
+      "distractors": [
+        "Pro: less consistency traffic. Con: higher latency, since copies are remote.",
+        "Pro: lower latency. Con: copies can't be written at all, only read.",
+        "Pro: more total memory. Con: every copy must be written synchronously."
+      ]
     },
     {
       "id": "p4l3-v2-027",
       "question": "Lecture quiz: if access latency is the main concern, which DSM techniques help: migration, caching, or replication?",
-      "answer": "Caching and replication (migration only for single reader/writer)."
+      "answer": "Caching and replication (migration only for single reader/writer).",
+      "distractors": [
+        "Migration and caching (replication adds too much consistency traffic).",
+        "Only migration (caching and replication add too much overhead).",
+        "Only replication, at all access patterns, including single writer."
+      ]
     },
     {
       "id": "p4l3-v2-028",
       "question": "Why doesn't distributed shared memory use SMP-style invalidate/update on every write?",
-      "answer": "Network communication is too costly to trigger on every write."
+      "answer": "Network communication is too costly to trigger on every write.",
+      "distractors": [
+        "DSM pages are read-only, so they don't need invalidation.",
+        "DSM pages are too large to update in place over a network.",
+        "DSM nodes share one cache, so SMP coherence isn't needed."
+      ]
     },
     {
       "id": "p4l3-v2-029",
       "question": "DSM coherence: what are push-based coherence actions also called, and why?",
-      "answer": "Eager, or pessimistic: invalidate others right away, expecting they'll need the data."
+      "answer": "Eager, or pessimistic: invalidate others right away, expecting they'll need the data.",
+      "distractors": [
+        "Lazy, or optimistic: check for changes on demand, hoping nobody needs them soon.",
+        "Eager, or optimistic: invalidate others right away, hoping no conflicts arise.",
+        "Lazy, or pessimistic: wait for others to ask, expecting conflicts to be rare."
+      ]
     },
     {
       "id": "p4l3-v2-030",
       "question": "DSM coherence: what are pull-based coherence actions also called, and why?",
       "answer": "Lazy, or optimistic: check for changes on demand or periodically, hoping nobody needs them soon.",
-      "memory": "Push = eager = pessimistic. Pull = lazy = optimistic."
+      "memory": "Push = eager = pessimistic. Pull = lazy = optimistic.",
+      "distractors": [
+        "Eager, or pessimistic: invalidate others right away, expecting they'll need the data.",
+        "Lazy, or pessimistic: check for changes on demand, expecting conflicts to happen.",
+        "Eager, or optimistic: push updates right away, hoping nobody needs them soon."
+      ]
     },
     {
       "id": "p4l3-v2-031",
       "question": "In DSM, what determines when push or pull coherence actions fire?",
-      "answer": "The consistency model."
+      "answer": "The consistency model.",
+      "distractors": [
+        "The page size.",
+        "The number of nodes.",
+        "The network latency."
+      ]
     },
     {
       "id": "p4l3-v2-032",
       "question": "In page-based DSM, what makes up the global shared memory?",
-      "answer": "The pool of pages each node contributes."
+      "answer": "The pool of pages each node contributes.",
+      "distractors": [
+        "One large server's physical memory.",
+        "Copies of each node's whole memory.",
+        "Pages on a shared network disk."
+      ]
     },
     {
       "id": "p4l3-v2-033",
       "question": "How is an address formed in page-based distributed shared memory?",
-      "answer": "Node ID + page frame number"
+      "answer": "Node ID + page frame number",
+      "distractors": [
+        "Process ID + virtual page number",
+        "Node ID + virtual address",
+        "Page frame number + offset only"
+      ]
     },
     {
       "id": "p4l3-v2-034",
       "question": "In page-based DSM, what is a page's home node?",
       "answer": "The node where the page lives; it manages that page's coherence state.",
-      "memory": "Home = the page's permanent address. Owner = who's using it right now."
+      "memory": "Home = the page's permanent address. Owner = who's using it right now.",
+      "distractors": [
+        "The node that most recently wrote to the page and now controls it.",
+        "The node with the lowest ID, which manages every page in the system.",
+        "The node where the page was first cached; it changes on each access."
+      ]
     },
     {
       "id": "p4l3-v2-035",
       "question": "In page-based DSM, what state does a home node track for each page?",
-      "answer": "Who accessed it, who modified it, cached/locked status, and the current owner."
+      "answer": "Who accessed it, who modified it, cached/locked status, and the current owner.",
+      "distractors": [
+        "The page's contents, a full copy of every cached version, and each node's TLB entries.",
+        "Only the current owner; every other node tracks its own reads and writes.",
+        "Each reader's lease expiry time and each writer's dirty-block timestamps."
+      ]
     },
     {
       "id": "p4l3-v2-036",
       "question": "In page-based DSM, what is a page's owner, and how does it differ from its home node?",
-      "answer": "Owner = node currently controlling the page (e.g., exclusive writer). Home = fixed node that tracks who the owner is."
+      "answer": "Owner = node currently controlling the page (e.g., exclusive writer). Home = fixed node that tracks who the owner is.",
+      "distractors": [
+        "Owner = fixed node that tracks the page's state. Home = node currently controlling the page (e.g., exclusive writer).",
+        "Owner = the node that created the page. Home = the node with the most free memory, chosen on each access.",
+        "Owner and home are the same node; the terms differ only between page-based and object-based DSMs."
+      ]
     },
     {
       "id": "p4l3-v2-037",
       "question": "In page-based DSM, why separate a page's owner from its home node?",
-      "answer": "Avoid repeatedly contacting the home node when another node uses a page heavily."
+      "answer": "Avoid repeatedly contacting the home node when another node uses a page heavily.",
+      "distractors": [
+        "To let several nodes write the same page at once, each as its own owner.",
+        "To make the home node the only place where the page's data is stored.",
+        "To spread a page's data across many nodes for higher bandwidth."
+      ]
     },
     {
       "id": "p4l3-v2-038",
       "question": "Why explicitly replicate DSM pages beyond on-demand caching?",
-      "answer": "Load balancing, hotspot avoidance, and reliability (e.g., triplicate across racks and data centers)."
+      "answer": "Load balancing, hotspot avoidance, and reliability (e.g., triplicate across racks and data centers).",
+      "distractors": [
+        "Caching alone is enough; replication only adds traffic with no benefit beyond what caching gives.",
+        "To make writes faster, since each write only needs to reach one of the replicas.",
+        "To save memory, since replicas can share physical pages across data centers."
+      ]
     },
     {
       "id": "p4l3-v2-039",
       "question": "In page-based DSM, how does any node find a page's manager (home node)?",
-      "answer": "From the node ID in the address, via a global map replicated on every node."
+      "answer": "From the node ID in the address, via a global map replicated on every node.",
+      "distractors": [
+        "By broadcasting a query to every node and waiting for the home to reply.",
+        "By asking a central directory server that tracks every page's home.",
+        "By hashing the page's contents to pick a node at random."
+      ]
     },
     {
       "id": "p4l3-v2-040",
       "question": "In page-based DSM, how is the per-page metadata distributed?",
-      "answer": "Partitioned across the home (manager) nodes."
+      "answer": "Partitioned across the home (manager) nodes.",
+      "distractors": [
+        "Replicated in full on every node in the system.",
+        "Kept on a single master node for all pages.",
+        "Stored together with each page's data on its owner."
+      ]
     },
     {
       "id": "p4l3-v2-041",
       "question": "In DSM, why use a mapping table (object ID → manager node) instead of taking the manager from fixed address bits?",
-      "answer": "The manager can be changed (e.g., on failure or rebalancing) by updating the table, without changing object IDs."
+      "answer": "The manager can be changed (e.g., on failure or rebalancing) by updating the table, without changing object IDs.",
+      "distractors": [
+        "The table is faster to read than address bits, since it's cached in every node's TLB for each lookup.",
+        "Fixed address bits can't name more than 256 managers, so large systems need a table instead of bits.",
+        "The table lets each object have several managers at once, one per reader, to spread out the load."
+      ]
     },
     {
       "id": "p4l3-v2-042",
       "question": "Why must a DSM layer be able to engage and disengage?",
-      "answer": "Intercept only shared-state accesses; don't slow down purely local pages."
+      "answer": "Intercept only shared-state accesses; don't slow down purely local pages.",
+      "distractors": [
+        "So it can be turned off whenever the network link goes down.",
+        "So the OS can swap DSM pages out to its local disk safely.",
+        "So it runs only on nodes that have free memory to spare for it."
+      ]
     },
     {
       "id": "p4l3-v2-043",
       "question": "How does a page-based DSM detect that an access is to remote memory?",
-      "answer": "No valid local mapping → the MMU traps → the OS hands off to the DSM layer."
+      "answer": "No valid local mapping → the MMU traps → the OS hands off to the DSM layer.",
+      "distractors": [
+        "The NIC inspects every load and store and flags the remote ones.",
+        "The compiler inserts a check before every memory access.",
+        "The application calls the DSM layer for each remote access."
+      ]
     },
     {
       "id": "p4l3-v2-044",
       "question": "How does a page-based DSM detect writes to pages it has cached?",
-      "answer": "Cached pages are write-protected, so writes trap and trigger coherence."
+      "answer": "Cached pages are write-protected, so writes trap and trigger coherence.",
+      "distractors": [
+        "A background thread compares each cached page with its home copy.",
+        "The NIC watches the bus for writes to cached addresses.",
+        "The application calls the DSM layer before each write."
+      ]
     },
     {
       "id": "p4l3-v2-045",
       "question": "Which MMU page-table bits can a DSM reuse for its coherence policies?",
-      "answer": "Dirty and accessed bits."
+      "answer": "Dirty and accessed bits.",
+      "distractors": [
+        "Present and protection bits.",
+        "The TLB's tag and valid bits.",
+        "Accessed and global bits."
+      ]
     },
     {
       "id": "p4l3-v2-046",
       "question": "What is a consistency model?",
-      "answer": "A guarantee of how state changes behave (ordering, visibility), provided the software follows certain rules."
+      "answer": "A guarantee of how state changes behave (ordering, visibility), provided the software follows certain rules.",
+      "distractors": [
+        "A promise that every update is visible everywhere instantly, whatever rules the software follows.",
+        "A protocol that sends every write to every node, so all copies of the data stay equal.",
+        "A schedule that orders memory accesses by real time across nodes, enforced by hardware clocks."
+      ]
     },
     {
       "id": "p4l3-v2-047",
       "question": "In the P4L3 consistency-model timelines, what do R_m1(x) and W_m1(y) mean?",
-      "answer": "R_m1(x): value x was read from location m1. W_m1(y): value y was written to m1."
+      "answer": "R_m1(x): value x was read from location m1. W_m1(y): value y was written to m1.",
+      "distractors": [
+        "R_m1(x): value m1 was read from location x. W_m1(y): value m1 was written to y.",
+        "R_m1(x): m1 read x times. W_m1(y): m1 written y times.",
+        "R_m1(x): processor m1 read x. W_m1(y): processor m1 wrote y."
+      ]
     },
     {
       "id": "p4l3-v2-048",
       "question": "What is strict consistency?",
       "answer": "Every update is instantly visible everywhere, in real-time order.",
-      "memory": "Strict = perfect, instant, global order. A nice theory; impossible in practice."
+      "memory": "Strict = perfect, instant, global order. A nice theory; impossible in practice.",
+      "distractors": [
+        "All processes see the same order of updates, but not necessarily in real time.",
+        "Causally related updates are seen in the same order by every process.",
+        "Updates are visible only after an explicit synchronization point."
+      ]
     },
     {
       "id": "p4l3-v2-049",
       "question": "Why is strict consistency impractical?",
-      "answer": "Latency, message loss, and reordering make it impossible in distributed systems (even SMPs don't guarantee it)."
+      "answer": "Latency, message loss, and reordering make it impossible in distributed systems (even SMPs don't guarantee it).",
+      "distractors": [
+        "It needs more memory than any machine has, since every update must be stored on every node in the system at once.",
+        "It's too weak for most programs, which need stronger ordering than real time provides to reason about shared data.",
+        "It's only defined for single-processor machines, so it can't be applied to a multiprocessor or a cluster."
+      ]
     },
     {
       "id": "p4l3-v2-050",
       "question": "What is sequential consistency?",
       "answer": "Any interleaving is allowed, but all processes see the same one, and each process's own writes stay in order.",
-      "memory": "Sequential = one agreed-upon story that everyone hears in the same order."
+      "memory": "Sequential = one agreed-upon story that everyone hears in the same order.",
+      "distractors": [
+        "Updates are visible instantly everywhere in real-time order, and every process sees writes the moment they happen.",
+        "Causally related writes are seen in the same order by everyone; concurrent writes can appear in any order.",
+        "Each process may see a different interleaving, as long as its own writes stay in program order everywhere."
+      ]
     },
     {
       "id": "p4l3-v2-051",
       "question": "Under sequential consistency, can P3 and P4 see two writes from different processes in opposite orders?",
-      "answer": "No. Everyone sees the same order."
+      "answer": "No. Everyone sees the same order.",
+      "distractors": [
+        "Yes. Any interleaving is allowed.",
+        "Yes, if the writes are concurrent.",
+        "Only if they're on different nodes."
+      ]
     },
     {
       "id": "p4l3-v2-052",
       "question": "What is causal consistency?",
       "answer": "Causally related writes are seen in the same order by everyone; concurrent writes can appear in any order.",
-      "memory": "Causal = respect cause → effect; unrelated events may be seen in any order."
+      "memory": "Causal = respect cause → effect; unrelated events may be seen in any order.",
+      "distractors": [
+        "Writes from one process are seen in order; writes from different processes can appear in any order to anyone.",
+        "All writes are seen in the same order by everyone, causally related or not, as in sequential consistency.",
+        "Causally related writes may be seen in any order; concurrent writes must be seen in the same order."
+      ]
     },
     {
       "id": "p4l3-v2-053",
       "question": "Under causal consistency, when are two writes causally related?",
-      "answer": "When a process read the first write's value before issuing the second write."
+      "answer": "When a process read the first write's value before issuing the second write.",
+      "distractors": [
+        "When the two writes are to the same memory location in DSM.",
+        "When the second write happens later in real time than the first.",
+        "When both writes come from different processes on separate nodes."
+      ]
     },
     {
       "id": "p4l3-v2-054",
       "question": "Under causal consistency, what are \"concurrent writes\"?",
-      "answer": "Writes with no causal relationship; there are no ordering guarantees."
+      "answer": "Writes with no causal relationship; there are no ordering guarantees.",
+      "distractors": [
+        "Writes that happen at the same real time on two separate nodes.",
+        "Writes to the same memory location by two different processes.",
+        "Writes that every process must see in one single, agreed order."
+      ]
     },
     {
       "id": "p4l3-v2-055",
       "question": "Do sequential and causal consistency both preserve the order of a single process's writes?",
-      "answer": "Yes, both do."
+      "answer": "Yes, both do.",
+      "distractors": [
+        "Only sequential.",
+        "Only causal.",
+        "Neither does."
+      ]
     },
     {
       "id": "p4l3-v2-056",
       "question": "What is weak consistency?",
       "answer": "Ordering and visibility are guaranteed only at explicit synchronization points (sync).",
-      "memory": "Weak = no promises until you both call sync."
+      "memory": "Weak = no promises until you both call sync.",
+      "distractors": [
+        "Every update is seen by every process in real-time order, without any synchronization.",
+        "All processes see the same interleaving, but only for writes to the same location.",
+        "Causally related writes are ordered, and sync operations add real-time ordering."
+      ]
     },
     {
       "id": "p4l3-v2-057",
       "question": "Under weak consistency, what does a sync operation do?",
-      "answer": "Pushes this node's prior updates out, and makes others' prior updates visible here."
+      "answer": "Pushes this node's prior updates out, and makes others' prior updates visible here.",
+      "distractors": [
+        "Pushes this node's updates out, but leaves others' updates invisible until they sync.",
+        "Makes others' updates visible here, but holds this node's updates until the next sync.",
+        "Blocks every other node until this node's updates reach every copy of the data."
+      ]
     },
     {
       "id": "p4l3-v2-058",
       "question": "Under weak consistency, must the reading process also sync to be sure it sees another process's updates?",
-      "answer": "Yes. Both the writer and the reader must sync."
+      "answer": "Yes. Both the writer and the reader must sync.",
+      "distractors": [
+        "No. The writer's sync pushes updates to every node.",
+        "No. A sync by any process makes updates global.",
+        "Only if the reader is on a different node."
+      ]
     },
     {
       "id": "p4l3-v2-059",
       "question": "Weak consistency with separate sync points: what does an entry (acquire) point do, and an exit (release) point?",
-      "answer": "Entry = pull in others' updates. Exit = push out my updates."
+      "answer": "Entry = pull in others' updates. Exit = push out my updates.",
+      "distractors": [
+        "Entry = push out my updates. Exit = pull in others' updates.",
+        "Entry = lock every page. Exit = unlock every page.",
+        "Entry = flush the TLB. Exit = invalidate all caches."
+      ]
     },
     {
       "id": "p4l3-v2-060",
       "question": "What is the trade-off of weak consistency models?",
-      "answer": "Less coherence traffic, but the DSM keeps extra state for the sync operations."
+      "answer": "Less coherence traffic, but the DSM keeps extra state for the sync operations.",
+      "distractors": [
+        "More coherence traffic, but the DSM keeps less state for sync operations.",
+        "Less coherence traffic, and the DSM keeps less state for sync operations.",
+        "More coherence traffic, and the DSM keeps more state for sync operations."
+      ]
     },
     {
       "id": "p4l3-v2-061",
       "question": "Lecture consistency quiz. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 |\n| --- | --- | --- | --- | --- |\n| P1 | W_m1(x) | W_m3(y) |  |  |\n| P2 |  |  | R_m1(x) | R_m3(y) |\n\nIs this execution sequentially consistent?",
       "answer": "Yes. All writes come from P1, and P2 sees them in P1's order.",
-      "memory": "If P2 had read m3 = y but then m1 = 0, P1's write order would be broken: not sequential."
+      "memory": "If P2 had read m3 = y but then m1 = 0, P1's write order would be broken: not sequential.",
+      "distractors": [
+        "No. P2 reads m3 after m1, but sequential consistency requires real-time order.",
+        "No. P2 must see both writes at once, since they come from one process.",
+        "Yes, but only because P2 reads each location exactly once."
+      ]
     },
     {
       "id": "p4l3-v2-062",
       "question": "Lecture consistency quiz. P2 never read m1 before writing. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 |\n| --- | --- | --- | --- |\n| P1 | W_m1(x) |  |  |\n| P2 | W_m2(y) |  |  |\n| P3 |  | R_m1(x) | R_m2(y) |\n| P4 |  | R_m2(y) | R_m1(0) |\n\nIs this sequentially consistent? Causally consistent?",
-      "answer": "Not sequential (P3 and P4 see different orders); yes causal (the two writes aren't causally related)."
+      "answer": "Not sequential (P3 and P4 see different orders); yes causal (the two writes aren't causally related).",
+      "distractors": [
+        "Not sequential (P3 and P4 see different orders); not causal either (P3 and P4 disagree on the order).",
+        "Yes sequential (some interleaving fits each process); not causal (the two writes are related).",
+        "Yes sequential (some interleaving fits each process); yes causal (the two writes aren't related)."
+      ]
     },
     {
       "id": "p4l3-v2-063",
       "question": "Lecture consistency quiz. W_m1(x) = value x written to location m1; R_m1(x) = value x read from m1; all memory starts at 0.\n\n|  | t1 | t2 | t3 | t4 | t5 |\n| --- | --- | --- | --- | --- | --- |\n| P1 |  | R_m2(y) | W_m3(z) |  |  |\n| P2 | W_m2(y) |  |  |  |  |\n| P3 |  |  |  | R_m2(y) | R_m3(z) |\n| P4 |  |  |  | R_m3(z) | R_m2(0) |\n\nIs this sequentially consistent? Causally consistent?",
-      "answer": "No and no: P1 read y before writing z, so the writes are causally related and everyone must see m2 = y first."
+      "answer": "No and no: P1 read y before writing z, so the writes are causally related and everyone must see m2 = y first.",
+      "distractors": [
+        "Yes and yes: the two writes are to different locations, so their order doesn't matter to anyone.",
+        "Sequential no, causal yes: P3 and P4 see different orders, which causal allows for concurrent writes.",
+        "Sequential yes, causal no: one interleaving fits everyone, but P1's read of y makes the writes causal."
+      ]
     },
     {
       "id": "p4l3-v2-064",
       "question": "Lecture consistency quiz: P1 writes and calls sync, but P2 and P3 read without ever calling sync and see the writes in arbitrary orders. Is this weakly consistent?",
-      "answer": "Yes. Weak consistency guarantees nothing to a process that hasn't synced."
+      "answer": "Yes. Weak consistency guarantees nothing to a process that hasn't synced.",
+      "distractors": [
+        "No. Weak consistency still requires readers to see writes in program order.",
+        "No. P1's sync makes its writes visible to everyone in one order.",
+        "Yes, but only because P2 and P3 run on the same node."
+      ]
     },
     {
       "id": "p4l3-v2-065",
       "question": "Lecture consistency quiz: take the execution where P2 and P3 never sync and see P1's writes in different orders, and ignore the sync operations. Is it causally consistent?",
-      "answer": "No. Causal consistency never lets one processor's writes be reordered."
+      "answer": "No. Causal consistency never lets one processor's writes be reordered.",
+      "distractors": [
+        "Yes. Without syncs, causal consistency allows any order of reads.",
+        "Yes. Each reader sees P1's writes, just in its own order.",
+        "No. Causal consistency requires real-time order across processes."
+      ]
     },
     {
       "id": "p4l3-v2-066",
       "question": "DSM sharing granularity: what is the trade-off between fine granularity (variables) and coarse granularity (pages or objects)?",
-      "answer": "Fine: precise sharing but a network message per tiny update, so overhead is far too high. Coarse: amortizes each remote access over more data, but risks false sharing."
+      "answer": "Fine: precise sharing but a network message per tiny update, so overhead is far too high. Coarse: amortizes each remote access over more data, but risks false sharing.",
+      "distractors": [
+        "Fine: amortizes each remote access over more data, but risks false sharing. Coarse: precise sharing, but a network message per tiny update, so overhead is far too high.",
+        "Fine: precise sharing but risks false sharing between neighboring variables on a node. Coarse: fewer messages and no false sharing at all, since pages hold one object.",
+        "Fine: needs more metadata per variable, so memory use is higher. Coarse: less metadata, but the network cost for each remote access stays exactly the same."
+      ]
     },
     {
       "id": "p4l3-v2-067",
       "question": "Page-based DSM: why keep a small global map (object ID → manager node) replicated on every node, separate from the per-page metadata at each home node?",
       "answer": "Any node can find a page's manager locally with no extra messages, while the detailed per-page state is partitioned so no single node tracks or bottlenecks everything.",
-      "memory": "Global index = who manages it (rarely changes). Local index at the home node = readers, writers, owner, locks."
+      "memory": "Global index = who manages it (rarely changes). Local index at the home node = readers, writers, owner, locks.",
+      "distractors": [
+        "Any node can update the global map locally, while the per-page state is replicated so every read is local; the separation just keeps the map small enough to fit in the TLB.",
+        "The global map holds every page's full state and is partitioned across nodes, while the home nodes cache it; the separation lets each node keep a smaller cache.",
+        "The global map lives on one master node, which every lookup must contact, while home nodes track only pages they cache; the separation simplifies recovery."
+      ]
     },
     {
       "id": "p4l3-v2-068",
       "question": "Why are home nodes useful in a distributed shared memory system?",
-      "answer": "Each page has one fixed node responsible for its coherence state and for knowing its current owner, so management is spread across all nodes and every node knows whom to ask."
+      "answer": "Each page has one fixed node responsible for its coherence state and for knowing its current owner, so management is spread across all nodes and every node knows whom to ask.",
+      "distractors": [
+        "Each page lives only on its home node, so no node caches another node's pages, and coherence traffic is avoided by having every access go to the home.",
+        "Home nodes hold a replica of every page, so any node can serve any read without messages, and writes go to the home for ordering before being pushed out.",
+        "Each page's home node moves on every write to the node that wrote last, so the most recent data is found on its home without any extra messages."
+      ]
     },
     {
       "id": "p4l3-v2-069",
       "question": "Sketch how a page-based DSM handles a read of a page that isn't mapped locally.",
       "answer": "The MMU faults (no valid mapping); the OS passes the fault to the DSM layer, which finds the home node from the address, gets the page from its owner, maps it locally (write-protected if cached), and the home node records the new reader.",
-      "diagram": "```mermaid\nsequenceDiagram\n  participant P as Process on node A\n  participant A as OS + DSM layer (node A)\n  participant H as Home node\n  participant O as Owner node\n  P->>A: read: no valid mapping, MMU faults\n  A->>H: request page (home found from the address)\n  H->>O: forward to the current owner\n  O-->>A: page contents\n  H->>H: record node A as a reader\n  A->>A: map page locally, write-protected\n  A-->>P: restart the read\n```"
+      "diagram": "```mermaid\nsequenceDiagram\n  participant P as Process on node A\n  participant A as OS + DSM layer (node A)\n  participant H as Home node\n  participant O as Owner node\n  P->>A: read: no valid mapping, MMU faults\n  A->>H: request page (home found from the address)\n  H->>O: forward to the current owner\n  O-->>A: page contents\n  H->>H: record node A as a reader\n  A->>A: map page locally, write-protected\n  A-->>P: restart the read\n```",
+      "distractors": [
+        "The NIC sees the load to a remote address and fetches the page from the node with the lowest ID; the page is mapped writable, and no node records the read, since reads don't affect coherence state.",
+        "The OS sends a SIGSEGV to the process, which calls the DSM library to fetch the page from its home node; the library maps it writable and retries, and the home node keeps no record.",
+        "The DSM layer broadcasts a request to every node; whichever node replies first sends the page, which is mapped writable, and that node becomes the page's new home node."
+      ]
     },
     {
       "id": "p4l3-v2-070",
       "question": "Under sequential consistency, if P1 writes x to m1 and then z to m3, may any process see m3 = z while still reading m1 as 0?",
-      "answer": "No. Writes from one process must appear in that process's order everywhere."
+      "answer": "No. Writes from one process must appear in that process's order everywhere.",
+      "distractors": [
+        "Yes. Sequential consistency allows any interleaving, including one with z before x.",
+        "Yes, if the reading process is on a different node from P1.",
+        "Only if m1 and m3 are on different pages in the DSM system."
+      ]
     },
     {
       "id": "p4l3-v2-071",
       "question": "Rank strict, sequential, causal, and weak consistency from strongest to weakest guarantees.",
       "answer": "Strict → sequential → causal → weak.",
-      "memory": "Weaker models need less coherence traffic but push more reasoning onto the programmer."
+      "memory": "Weaker models need less coherence traffic but push more reasoning onto the programmer.",
+      "distractors": [
+        "Sequential → strict → causal → weak.",
+        "Strict → causal → sequential → weak.",
+        "Weak → causal → sequential → strict."
+      ]
     }
   ]
 }

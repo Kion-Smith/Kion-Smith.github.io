@@ -5,397 +5,397 @@
     {
       "id": "p3p4-formulas-001",
       "question": "number of tasks completed ÷ time until the last one finishes",
-      "answer": "Throughput of a CPU scheduler (tasks per second). Number of tasks completed = tasks in the workload; time until the last one finishes = total elapsed time, including any context-switch overhead.",
-      "memory": "P3L1: FCFS or SJF with T1 = 1 s, T2 = 10 s, T3 = 1 s → 3 ÷ 12 = 0.25 tasks/s. Task order doesn't change throughput; switching overhead does (2 CPU-bound 10 s tasks, 0.1 s switches, 1 s slice → 2 ÷ 21.9 ≈ 0.091 tasks/s).",
+      "answer": "Throughput of a CPU scheduler, in tasks per second; the elapsed time includes any context-switch overhead.",
+      "memory": "Elapsed time = until the last task finishes, overhead included. P3L1: FCFS or SJF with T1 = 1 s, T2 = 10 s, T3 = 1 s → 3 ÷ 12 = 0.25 tasks/s. Task order doesn't change throughput; switching overhead does (2 CPU-bound 10 s tasks, 0.1 s switches, 1 s slice → 2 ÷ 21.9 ≈ 0.091 tasks/s).",
       "distractors": [
-        "Average completion time. Number of tasks completed = sum of completion times; time until the last one finishes = number of tasks.",
-        "CPU utilization. Number of tasks completed = useful CPU time; time until the last one finishes = total elapsed time.",
-        "Average wait time. Number of tasks completed = sum of start times; time until the last one finishes = number of tasks."
+        "Average completion time of a CPU scheduler, in seconds per task; the elapsed time includes context-switch overhead.",
+        "CPU utilization of a scheduler, as the fraction of time busy; the elapsed time excludes context-switch overhead.",
+        "Throughput of a CPU scheduler, in tasks per second; the elapsed time excludes switch overhead, which isn't useful work."
       ]
     },
     {
       "id": "p3p4-formulas-002",
       "question": "(C₁ + C₂ + … + Cₙ) ÷ n",
-      "answer": "Average completion time. Cᵢ = time at which task i finishes (measured from t = 0, or from its arrival if tasks arrive at different times); n = number of tasks.",
+      "answer": "Average completion time. Cᵢ = time task i finishes, measured from its arrival (t = 0 if all arrive together); n = number of tasks.",
       "memory": "P3L1, T1 = 1 s, T2 = 10 s, T3 = 1 s: FCFS (1 + 11 + 12) ÷ 3 = 8 s; SJF (1 + 2 + 12) ÷ 3 = 5 s; round robin with a 1 s slice (1 + 12 + 3) ÷ 3 ≈ 5.33 s.",
       "distractors": [
-        "Average wait time. Cᵢ = time at which task i first starts running; n = number of tasks.",
-        "Throughput. Cᵢ = tasks finished in interval i; n = number of intervals.",
-        "Average execution time. Cᵢ = CPU time task i needs; n = number of tasks."
+        "Average wait time. Cᵢ = time task i first starts running, measured from its arrival (t = 0 if all arrive together); n = number of tasks.",
+        "Average wait time. Cᵢ = time task i finishes, measured from its arrival (t = 0 if all arrive together); n = number of tasks.",
+        "Average completion time. Cᵢ = time task i first starts running, measured from its arrival (t = 0 if all arrive together); n = number of tasks."
       ]
     },
     {
       "id": "p3p4-formulas-003",
       "question": "(S₁ + S₂ + … + Sₙ) ÷ n",
-      "answer": "Average wait time: how long tasks wait before they first start running. Sᵢ = time task i first gets the CPU (minus its arrival time, if it didn't arrive at t = 0); n = number of tasks.",
+      "answer": "Average wait time. Sᵢ = time task i first gets the CPU, minus its arrival time (0 if all arrive at t = 0); n = number of tasks.",
       "memory": "P3L1: FCFS (0 + 1 + 11) ÷ 3 = 4 s; SJF (0 + 1 + 2) ÷ 3 = 1 s. Two CPU-bound 10 s tasks with 0.1 s switches: 1 s slice → (0 + 1.1) ÷ 2 = 0.55 s; 5 s slice → (0 + 5.1) ÷ 2 = 2.55 s.",
       "distractors": [
-        "Average completion time. Sᵢ = time at which task i finishes; n = number of tasks.",
-        "Average I/O time. Sᵢ = length of task i's I/O operation; n = number of I/O operations.",
-        "Throughput. Sᵢ = tasks started in interval i; n = number of intervals."
+        "Average completion time. Sᵢ = time task i finishes, minus its arrival time (0 if all arrive at t = 0); n = number of tasks.",
+        "Average I/O response time. Sᵢ = length of task i's I/O operation, from request to completion; n = number of I/O requests.",
+        "Average turnaround time. Sᵢ = time task i first gets the CPU, minus its arrival time (0 if all arrive at t = 0); n = number of tasks."
       ]
     },
     {
       "id": "p3p4-formulas-004",
       "question": "useful CPU time ÷ (useful CPU time + number of context switches × context-switch time)",
-      "answer": "CPU utilization over a scheduling period. Useful CPU time = time spent running tasks; number of context switches × context-switch time = scheduling overhead in the same period.",
+      "answer": "CPU utilization over a period. Useful CPU time = time spent running tasks; switches × switch time = scheduling overhead.",
       "memory": "P3L1 timeslice quiz (10 I/O-bound tasks issue an I/O after every 1 ms of CPU, 1 CPU-bound task, 0.1 ms switch): 1 ms slice → 1 ÷ 1.1 ≈ 91%; 10 ms slice → (10 × 1 + 10) ÷ (10 × 1.1 + 10.1) = 20 ÷ 21.1 ≈ 95%.",
       "distractors": [
-        "Fraction of time spent scheduling. Useful CPU time = context-switch time; number of context switches × context-switch time = timeslice length.",
-        "I/O device utilization. Useful CPU time = time the devices are busy; number of context switches × context-switch time = time the CPU-bound task runs.",
-        "Throughput. Useful CPU time = tasks completed; number of context switches × context-switch time = elapsed time."
+        "Fraction of time spent on overhead over a period. Useful CPU time = time running tasks; switches × switch time = overhead.",
+        "I/O device utilization over a period. Useful CPU time = time the devices are busy; switches × switch time = time they idle.",
+        "Throughput over a period. Useful CPU time = number of tasks completed; switches × switch time = total elapsed time."
       ]
     },
     {
       "id": "p3p4-formulas-005",
       "question": "timeslice ≫ context-switch time",
-      "answer": "Rule of thumb for timeslice length: keep switching overhead a small fraction of each slice. Timeslice = maximum time a task runs before it is preempted; context-switch time = time to stop one task and dispatch the next.",
-      "memory": "P3L1. CPU-bound tasks prefer long slices (throughput, completion time); I/O-bound tasks prefer short slices (responsiveness, keeping devices busy).",
+      "answer": "Rule of thumb for picking a timeslice: it keeps context-switch overhead a small fraction of each slice.",
+      "memory": "Context-switch time = time to stop one task and dispatch the next. P3L1. CPU-bound tasks prefer long slices (throughput, completion time); I/O-bound tasks prefer short slices (responsiveness, keeping devices busy).",
       "distractors": [
-        "Rule for I/O-bound tasks: the timeslice must be much shorter than a context switch. Timeslice = time a task runs before preemption; context-switch time = time to dispatch the next task.",
-        "Condition for priority inversion. Timeslice = time a low-priority task holds a lock; context-switch time = time a high-priority task waits.",
-        "Condition for a spinlock to beat a mutex. Timeslice = critical-section length; context-switch time = cost of blocking."
+        "Rule of thumb for I/O-bound tasks: their slices should be long, since they rarely use a whole slice anyway.",
+        "Condition for a spinlock to beat a mutex: spinning wastes less time than blocking and switching back.",
+        "Condition for round robin to behave like FCFS: each task finishes within one slice, with no preemption."
       ]
     },
     {
       "id": "p3p4-formulas-006",
       "question": "(tₙ₋₁ + tₙ₋₂ + … + tₙ₋ₖ) ÷ k",
-      "answer": "Windowed average: a scheduler's estimate of a task's next run time (for SJF). tₙ₋ᵢ = the task's run time i bursts ago; k = window size (how many past bursts to average).",
+      "answer": "Windowed average predicting a task's next CPU burst for SJF. tₙ₋ᵢ = its burst i runs ago; k = how many past bursts to average.",
       "memory": "P3L1: SJF needs run times it can't know in advance, so it uses history: the last run (k = 1) or an average over a window of recent runs.",
       "distractors": [
-        "Average wait time. tₙ₋ᵢ = start time of task n − i; k = number of tasks.",
-        "Priority aging. tₙ₋ᵢ = time spent waiting in the runqueue; k = priority level.",
-        "Average completion time. tₙ₋ᵢ = finish time of task n − i; k = number of tasks."
+        "Windowed average predicting a task's next I/O wait for SJF. tₙ₋ᵢ = its I/O wait i runs ago; k = how many past waits to average.",
+        "Average wait time over the last k tasks. tₙ₋ᵢ = start time of the task that ran i tasks ago; k = number of tasks averaged.",
+        "Priority aging for a task in the runqueue. tₙ₋ᵢ = time it spent waiting during round i; k = its current priority level."
       ]
     },
     {
       "id": "p3p4-formulas-008",
       "question": "priority − 5",
-      "answer": "Linux O(1) scheduler feedback for a timesharing task with long sleep times (interactive): subtracting 5 raises its priority, since a lower number means higher priority.",
-      "memory": "P3L1. The opposite, priority + 5, lowers the priority of a task with short sleep times (CPU-bound).",
+      "answer": "Linux O(1) feedback for an interactive task with long sleep times: lowering the number by 5 raises its priority.",
+      "memory": "Lower number = higher priority. P3L1. The opposite, priority + 5, lowers the priority of a task with short sleep times (CPU-bound).",
       "distractors": [
-        "Linux O(1) scheduler penalty for a CPU-bound task with short sleep times: subtracting 5 lowers its priority.",
-        "MLFQ demotion: a task that used its whole timeslice drops 5 levels.",
-        "CFS: a nice task's vruntime is reduced by 5 ns each tick."
+        "Linux O(1) feedback for a CPU-bound task with short sleep times: lowering the number by 5 lowers its priority.",
+        "Linux O(1) feedback for an interactive task with long sleep times: lowering the number by 5 shortens its slice.",
+        "MLFQ feedback for a task that used its whole timeslice: lowering its level number by 5 demotes it five levels."
       ]
     },
     {
       "id": "p3p4-formulas-009",
       "question": "cycles ÷ instructions retired",
-      "answer": "CPI (cycles per instruction) of a thread, from hardware counters. Cycles = CPU cycles the thread used; instructions retired = instructions it completed. CPI ≈ 1 = CPU-bound; high CPI = memory-bound.",
+      "answer": "CPI (cycles per instruction) of a thread, from hardware counters. Near 1 suggests CPU-bound; high suggests memory-bound.",
       "memory": "P3L1 (Fedorova): synthetic threads with CPI 1, 6, 11, 16; mixing CPIs on each core gave the highest throughput. Real benchmarks' CPIs cluster together, so CPI isn't useful in practice.",
       "distractors": [
-        "IPC (instructions per cycle). Cycles = instructions completed; instructions retired = cycles used.",
-        "Last-level cache miss rate. Cycles = cache misses; instructions retired = memory accesses.",
-        "CPU utilization. Cycles = busy cycles; instructions retired = total cycles."
+        "IPC (instructions per cycle) of a thread, from hardware counters. Near 1 suggests CPU-bound; low suggests memory-bound.",
+        "CPI (cycles per instruction) of a thread, from hardware counters. Near 1 suggests memory-bound; high suggests CPU-bound.",
+        "Last-level-cache miss rate of a thread, from hardware counters. Near 0 suggests CPU-bound; high suggests memory-bound."
       ]
     },
     {
       "id": "p3p4-formulas-010",
       "question": "Σ over cores of (instructions retired ÷ cycles) ≤ number of cores",
-      "answer": "Aggregate IPC (instructions per cycle) of a multicore processor, bounded by the number of cores because each core completes at most 1 instruction per cycle. IPC = 1 ÷ CPI.",
+      "answer": "Aggregate IPC of a multicore chip: each core retires at most 1 instruction per cycle, so the sum is capped by the core count.",
       "memory": "P3L1, Fedorova's simulation: 4 cores × 4 hardware threads → maximum IPC 4. Cores holding only low-CPI threads fight over the pipeline; cores holding only high-CPI threads waste cycles.",
       "distractors": [
-        "Aggregate CPI of a multicore processor, bounded by the number of cores. Instructions retired = cycles; cycles = instructions.",
-        "Number of hardware threads a core can run, bounded by the number of cores.",
-        "Memory bandwidth of a multicore processor, bounded by the number of memory controllers."
+        "Aggregate CPI of a multicore chip: each core needs at least 1 cycle per instruction, so the sum is capped by the core count.",
+        "Aggregate IPC of a multicore chip: each hardware thread retires at most 1 instruction per cycle, so the core count caps it.",
+        "Hardware threads per chip: each core runs at most 1 thread per cycle, so the thread count is capped by the core count."
       ]
     },
     {
       "id": "p3p4-formulas-011",
       "question": "log₂(page size)",
-      "answer": "Number of offset bits in a virtual (and physical) address. Page size = bytes per page.",
+      "answer": "Number of offset bits in a virtual or physical address. Page size = bytes per page.",
       "memory": "P3L2: 4 KB → 12 bits; 32 B → 5 bits; 512 B → 9 bits; 2 MB (large) → 21 bits; 1 GB (huge) → 30 bits.",
       "distractors": [
-        "Number of virtual page number (VPN) bits. Page size = bytes per page.",
-        "Number of levels in a hierarchical page table. Page size = bytes per page.",
-        "Number of entries in a flat page table. Page size = bytes per page."
+        "Number of virtual page number (VPN) bits in an address. Page size = bytes per page.",
+        "Number of virtual page number (VPN) bits in an address. Page size = pages in the address space.",
+        "Number of offset bits in a virtual or physical address. Page size = pages in the address space."
       ]
     },
     {
       "id": "p3p4-formulas-012",
       "question": "virtual address bits − offset bits",
-      "answer": "Number of bits in the virtual page number (VPN), the part of the address that indexes the page table. Virtual address bits = address width; offset bits = log₂(page size).",
+      "answer": "Number of VPN bits, the part of a virtual address that indexes the page table. Offset bits = log₂(page size).",
       "memory": "P3L2 quiz: 12-bit addresses with 32 B pages → 12 − 5 = 7 VPN bits; with 512 B pages → 12 − 9 = 3.",
       "distractors": [
-        "Number of offset bits. Virtual address bits = address width; offset bits = VPN bits.",
-        "Number of physical frame number (PFN) bits. Virtual address bits = physical address width; offset bits = page-table levels.",
-        "Size of one page-table entry in bits. Virtual address bits = address width; offset bits = number of flag bits."
+        "Number of PFN bits, the part of a physical address that names the frame. Offset bits = log₂(page size).",
+        "Number of offset bits, the part of a virtual address that indexes the page. Offset bits = log₂(number of pages).",
+        "Number of page-table levels needed for a virtual address. Offset bits = log₂(entries per table)."
       ]
     },
     {
       "id": "p3p4-formulas-013",
       "question": "2^(VPN bits) = 2^(virtual address bits) ÷ page size",
-      "answer": "Number of entries in a flat (single-level) page table: one per virtual page, used or not. VPN bits = address bits − offset bits; page size = bytes per page.",
+      "answer": "Entries in a flat page table: one per virtual page, used or not. VPN bits = address bits − offset bits.",
       "memory": "P3L2: 32-bit, 4 KB pages → 2^20 entries. Quiz: 12-bit addresses, 32 B pages → 128 entries; 512 B pages → 8 entries.",
       "distractors": [
-        "Number of entries in an inverted page table. VPN bits = physical address bits; page size = frame size.",
-        "Size of the virtual address space in bytes. VPN bits = offset bits; page size = number of pages.",
-        "Number of TLB entries needed. VPN bits = address bits; page size = TLB size."
+        "Entries in a flat page table: one per page the process actually uses. VPN bits = address bits − offset bits.",
+        "Entries in an inverted page table: one per physical frame. VPN bits = physical address bits − offset bits.",
+        "Size in bytes of a flat page table, one entry per virtual page. VPN bits = address bits − offset bits."
       ]
     },
     {
       "id": "p3p4-formulas-014",
       "question": "number of page-table entries × page-table-entry size",
-      "answer": "Size of a flat (single-level) page table, per process. Number of page-table entries = 2^(VPN bits); page-table-entry size = bytes per entry (frame number + flags).",
+      "answer": "Size of a flat page table, per process. Entries = 2^(VPN bits); entry size = bytes per entry (frame number plus flags).",
       "memory": "P3L2: 32-bit, 4 KB pages, 4 B entries → 2^20 × 4 B = 4 MB. 64-bit, 4 KB pages, 8 B entries → 2^52 × 8 B = 2^55 B ≈ 32 PB (the lecture says \"3 PB\").",
       "distractors": [
-        "Size of the TLB. Number of page-table entries = TLB entries; page-table-entry size = cache-line size.",
-        "Size of the virtual address space. Number of page-table entries = pages; page-table-entry size = page size.",
-        "Size of one inner page table. Number of page-table entries = outer-table entries; page-table-entry size = page size."
+        "Size of a flat page table, shared by all processes. Entries = 2^(VPN bits); entry size = bytes per entry (frame number plus flags).",
+        "Size of the virtual address space. Entries = 2^(VPN bits); entry size = page size in bytes (bytes mapped per entry).",
+        "Size of an inverted page table. Entries = 2^(VPN bits); entry size = bytes per entry (process ID, VPN, and flags)."
       ]
     },
     {
       "id": "p3p4-formulas-015",
       "question": "2^(inner index bits) × page size",
-      "answer": "Virtual memory covered by one inner page table, i.e., by one outer (page directory) entry, in a 2-level page table. Inner index bits = address bits that index the inner table; page size = bytes per page.",
+      "answer": "Virtual memory covered by one inner table (one outer entry) in a 2-level page table. Inner index bits = bits indexing the inner table.",
       "memory": "P3L2: 10-bit inner index, 1 KB pages → 2^10 × 2^10 = 1 MB, so any 1 MB gap needs no inner table. Quiz: 4-bit inner index, 64 B pages → 1 KB.",
       "distractors": [
-        "Total size of a 2-level page table. Inner index bits = outer index bits; page size = entry size.",
-        "Number of outer (directory) entries. Inner index bits = offset bits; page size = number of pages.",
-        "Memory covered by one TLB entry. Inner index bits = TLB index bits; page size = cache-line size."
+        "Virtual memory covered by one inner table (one outer entry) in a 2-level page table. Inner index bits = bits indexing the outer table.",
+        "Virtual memory covered by the whole outer table in a 2-level page table. Inner index bits = bits indexing the outer table.",
+        "Virtual memory covered by the whole outer table in a 2-level page table. Inner index bits = bits indexing the inner table."
       ]
     },
     {
       "id": "p3p4-formulas-016",
       "question": "(number of inner tables actually allocated) × 2^(inner index bits)",
-      "answer": "Number of inner page-table entries in a hierarchical page table: inner tables exist only for regions that are in use. Inner index bits = address bits that index each inner table.",
+      "answer": "Inner page-table entries in a hierarchical table: inner tables exist only for regions in use. Inner index bits = bits indexing an inner table.",
       "memory": "P3L2 quiz: 12-bit addresses (2-bit outer, 4-bit inner, 6-bit offset); only the first 2 KB and last 1 KB are used → 3 of 4 inner tables × 16 = 48 entries, vs 64 for a flat table (25% saved).",
       "distractors": [
-        "Number of entries in a flat page table. Inner tables allocated = outer entries; inner index bits = offset bits.",
-        "Number of outer (directory) entries. Inner tables allocated = used pages; inner index bits = outer index bits.",
-        "Memory accesses per translation. Inner tables allocated = levels; inner index bits = TLB size."
+        "Entries in a flat page table: inner tables exist for every region, used or not. Inner index bits = bits indexing an inner table.",
+        "Outer page-table entries in a hierarchical table: one per allocated inner table. Inner index bits = bits indexing the outer table.",
+        "Pages a process actually uses: every entry of an allocated inner table maps a page in use. Inner index bits = bits indexing an inner table."
       ]
     },
     {
       "id": "p3p4-formulas-017",
       "question": "page-table levels + 1",
-      "answer": "Memory accesses for one memory reference when the TLB misses: one access per page-table level, plus the data access itself. Page-table levels = depth of the page-table hierarchy.",
+      "answer": "Memory accesses per reference on a TLB miss: one per page-table level, plus the data itself. Levels = depth of the hierarchy.",
       "memory": "P3L2: single-level → 2 accesses; 4-level → 5. A TLB hit skips all the page-table accesses, which is why the TLB matters more as levels are added.",
       "distractors": [
-        "Memory accesses for one reference on a TLB hit. Page-table levels = depth of the hierarchy.",
-        "Number of page faults per memory reference. Page-table levels = depth of the hierarchy.",
-        "Number of TLBs a core needs. Page-table levels = depth of the hierarchy."
+        "Memory accesses per reference on a TLB hit: one per page-table level, plus the data itself. Levels = depth of the hierarchy.",
+        "Memory accesses per reference on a TLB miss: one per page-table level, plus one to refill the TLB. Levels = depth of the hierarchy.",
+        "Page faults per reference when no level is resident: one per page-table level, plus the data page. Levels = depth of the hierarchy."
       ]
     },
     {
       "id": "p3p4-formulas-018",
       "question": "PFN × page size + offset",
-      "answer": "Physical address produced by paging (the frame number concatenated with the unchanged offset). PFN = physical frame number from the page-table entry; page size = bytes per page; offset = low bits of the virtual address.",
+      "answer": "Physical address from paging: the frame number followed by the unchanged offset. PFN = frame number from the PTE; offset = low bits of the VA.",
       "memory": "P3L2: VA = [VPN | offset] → page table → PA = [PFN | offset]. Pages and frames are the same size, so the offset carries over unchanged.",
       "distractors": [
-        "Virtual address. PFN = virtual page number; page size = bytes per page; offset = page-table index.",
-        "Page-table entry address. PFN = CR3 value; page size = entry size; offset = VPN.",
-        "Physical address. PFN = virtual page number; page size = page-table size; offset = frame number."
+        "Virtual address from paging: the page number followed by the unchanged offset. PFN = page number from the PTE; offset = low bits of the PA.",
+        "Physical address from paging: the frame number followed by a translated offset. PFN = frame number from the PTE; offset = the PTE's offset field.",
+        "Virtual address from paging: the page number followed by a translated offset. PFN = page number from the PTE; offset = the PTE's offset field."
       ]
     },
     {
       "id": "p3p4-formulas-019",
       "question": "physical memory size ÷ page size",
-      "answer": "Number of entries in an inverted page table: one per physical frame, each holding (pid, VPN). Physical memory size = installed RAM; page size = bytes per page.",
+      "answer": "Entries in an inverted page table: one per physical frame, each holding (pid, VPN). Physical memory size = installed RAM.",
       "memory": "P3L2: the table scales with physical memory (TBs), not with virtual address spaces (PBs). Lookups need search or hashing.",
       "distractors": [
-        "Number of entries in a flat page table. Physical memory size = virtual address space; page size = bytes per page.",
-        "Number of processes that fit in memory. Physical memory size = RAM; page size = process size.",
-        "Number of TLB entries. Physical memory size = cache size; page size = cache-line size."
+        "Entries in a flat page table: one per virtual page, each holding a PFN. Physical memory size = installed RAM.",
+        "Entries in an inverted page table: one per process, each holding its page-table base. Physical memory size = installed RAM.",
+        "Entries in the TLB: one per physical frame, so every frame's translation can be cached. Physical memory size = installed RAM."
       ]
     },
     {
       "id": "p3p4-formulas-020",
       "question": "2^(new offset bits − old offset bits)",
-      "answer": "Factor by which a flat page table shrinks when the page size grows (fewer VPN bits). Old/new offset bits = log₂ of the old/new page size.",
+      "answer": "Factor by which a flat page table shrinks when pages get bigger: the VPN loses one bit per extra offset bit.",
       "memory": "P3L2: 4 KB → 2 MB (large): 2^(21 − 12) = 512×; 2 MB → 1 GB (huge): 2^(30 − 21) = 512×. Bigger pages also mean more TLB reach, but more internal fragmentation.",
       "distractors": [
-        "Factor by which a flat page table grows when the page size grows. Old/new offset bits = log₂ of the old/new page size.",
-        "Number of extra page-table levels needed. Old/new offset bits = old/new address width.",
-        "Factor by which internal fragmentation shrinks. Old/new offset bits = log₂ of the old/new page size."
+        "Factor by which a flat page table grows when pages get bigger: each entry gains one bit per extra offset bit.",
+        "Factor by which a flat page table shrinks when pages get bigger: each entry loses one bit per extra offset bit.",
+        "Number of extra page-table levels needed when pages get bigger: one more level per extra offset bit."
       ]
     },
     {
       "id": "p3p4-formulas-021",
       "question": "h × (t_TLB + t_mem) + (1 − h) × (t_TLB + (L + 1) × t_mem)",
-      "answer": "Effective memory access time with a TLB. h = TLB hit rate; t_TLB = TLB lookup time; t_mem = time for one memory access; L = page-table levels (a miss walks L levels, then fetches the data).",
+      "answer": "Effective memory access time with a TLB. h = TLB hit rate; t_TLB = TLB lookup time; t_mem = one memory access; L = page-table levels.",
       "memory": "Standard formula built from P3L2's facts (a hit skips the page table; a miss costs L + 1 accesses), not written out in the lecture. Example: h = 0.99, t_TLB ≈ 0, t_mem = 100 ns, L = 4 → 99 + 0.01 × 500 = 104 ns.",
       "distractors": [
-        "Effective memory access time with no TLB. h = page-fault rate; t_TLB = disk time; t_mem = memory time; L = levels.",
-        "Effective memory access time with a TLB. h = TLB miss rate; t_TLB = TLB lookup time; t_mem = time for one memory access; L = page-table levels.",
-        "Average page-fault service time. h = fraction of dirty pages; t_TLB = write-back time; t_mem = read time; L = pages per fault."
+        "Effective memory access time with a TLB. h = TLB miss rate; t_TLB = TLB lookup time; t_mem = one memory access; L = page-table levels.",
+        "Effective memory access time with a TLB. h = TLB hit rate; t_TLB = TLB lookup time; t_mem = one memory access; L = levels walked on a hit.",
+        "Effective access time with page faults. h = page-fault rate; t_TLB = disk access time; t_mem = one memory access; L = pages read per fault."
       ]
     },
     {
       "id": "p3p4-formulas-022",
       "question": "n × (per-message copy cost) > one-time mapping cost",
-      "answer": "Condition for shared-memory IPC to beat message passing. n = messages exchanged over the channel; per-message copy cost = CPU cost of copying a message into and out of the kernel (grows with message size); one-time mapping cost = cost of mapping the shared pages into both processes.",
+      "answer": "Condition for shared-memory IPC to beat message passing. n = messages over the channel; copy cost = kernel copy per message; mapping cost = one-time setup.",
       "memory": "P3L3: \"it depends.\" Mapping wins when the channel is reused many times, or when the data is large (copying it once costs more than mapping). Windows LPC copies small messages and maps large ones.",
       "distractors": [
-        "Condition for message passing to beat shared memory. n = messages; per-message copy cost = mapping cost; one-time mapping cost = system call cost.",
-        "Condition for a pipe to fill up. n = bytes written; per-message copy cost = pipe size; one-time mapping cost = bytes read.",
-        "Condition for a message queue to block the sender. n = queued messages; per-message copy cost = message size; one-time mapping cost = queue limit."
+        "Condition for message passing to beat shared-memory IPC. n = messages over the channel; copy cost = kernel copy per message; mapping cost = one-time setup.",
+        "Condition for shared-memory IPC to beat message passing. n = bytes per message; copy cost = system call per byte; mapping cost = mapping per message.",
+        "Condition for a message queue to block its sender. n = queued messages; copy cost = bytes per message; mapping cost = the queue's byte limit."
       ]
     },
     {
       "id": "p3p4-formulas-023",
       "question": "O(N) with write-update caches; O(N²) with write-invalidate caches",
-      "answer": "Memory contention when a test-and-test-and-set (spin-on-read) spinlock is released on an SMP. N = number of processors spinning on the lock.",
+      "answer": "Memory contention when a test-and-test-and-set lock is released. N = processors spinning on the lock.",
       "memory": "P3L4 quiz. Write-update: all N see the release and each tries test_and_set once. Write-invalidate: every test_and_set invalidates every cache, so spinners keep re-reading from memory.",
       "distractors": [
-        "Memory contention while a test-and-test-and-set lock is held. N = number of processors spinning.",
-        "Memory contention when an Anderson queueing lock is released. N = number of processors waiting.",
-        "Latency to acquire a free test_and_set spinlock. N = number of processors."
+        "Memory contention while a test-and-test-and-set lock is held. N = processors spinning on the lock.",
+        "Memory contention when Anderson's queueing lock is released. N = processors waiting in the queue.",
+        "Memory contention while Anderson's queueing lock is held. N = processors waiting in the queue."
       ]
     },
     {
       "id": "p3p4-formulas-024",
       "question": "N × cache-line size",
-      "answer": "Size of Anderson's queueing-lock flags array. N = number of processors (one flag per possible waiter); cache-line size = bytes per cache line, since each flag needs its own line.",
-      "memory": "P3L4 quiz: 32 CPUs × 64 B lines = 2 KB, so neither 32 bits nor 32 bytes. Sharing a line would let one release invalidate other spinners' flags.",
+      "answer": "Size of Anderson's queueing-lock flags array. N = processors (one flag each); each flag gets its own cache line.",
+      "memory": "One line per flag so a release can't invalidate other spinners' flags. P3L4 quiz: 32 CPUs × 64 B lines = 2 KB, so neither 32 bits nor 32 bytes. Sharing a line would let one release invalidate other spinners' flags.",
       "distractors": [
-        "Size of a test_and_set spinlock. N = number of processors; cache-line size = bytes per line.",
-        "Size of Anderson's queueing-lock flags array. N = number of processors; cache-line size = 1 bit per flag.",
-        "Memory traffic when a spinlock is released. N = number of processors; cache-line size = bytes moved per invalidation."
+        "Size of a test_and_set spinlock. N = processors (one bit each); each bit is padded to its own cache line.",
+        "Size of a test_and_set spinlock. N = processors (one bit each); all bits share one cache line.",
+        "Size of Anderson's queueing-lock flags array. N = processors (one flag each); all flags share one cache line."
       ]
     },
     {
       "id": "p3p4-formulas-025",
       "question": "(myplace + 1) mod N",
-      "answer": "Index of the flag that Anderson's queueing lock sets to has-lock on release: the next thread in line. myplace = the releasing thread's ticket (from an atomic read_and_increment of queuelast); N = number of flags (processors).",
-      "memory": "P3L4. On release the holder sets its own flag back to must-wait and hands off directly to the next slot; mod N wraps around the array.",
+      "answer": "Flag index set to has-lock when Anderson's queueing lock is released. myplace = the releaser's ticket; N = number of flags.",
+      "memory": "myplace comes from an atomic read_and_increment of queuelast. P3L4. On release the holder sets its own flag back to must-wait and hands off directly to the next slot; mod N wraps around the array.",
       "distractors": [
-        "Ticket a newly arriving thread gets in Anderson's queueing lock. myplace = current lock holder; N = number of processors.",
-        "Index of the flag a waiting thread spins on. myplace = number of waiters; N = number of processors.",
-        "Static delay for a delay-based spinlock. myplace = CPU ID; N = critical-section length."
+        "Ticket handed to a newly arriving thread in Anderson's queueing lock. myplace = the holder's ticket; N = number of flags.",
+        "Flag index a waiting thread spins on in Anderson's queueing lock. myplace = the waiter's own ticket; N = number of flags.",
+        "Flag index reset to must-wait when Anderson's queueing lock is released. myplace = the releaser's ticket; N = number of flags."
       ]
     },
     {
       "id": "p3p4-formulas-026",
       "question": "CPU ID × critical-section length",
-      "answer": "Static delay for a delay-based spinlock: how long a waiter backs off after seeing the lock freed. CPU ID = fixed number of the processor the thread runs on; critical-section length = time the lock is typically held.",
+      "answer": "Static delay for a delay-based spinlock. CPU ID = fixed number of the waiter's processor; critical-section length = typical hold time.",
       "memory": "P3L4. Spreads atomic attempts out nicely under high load, but wastes time under light load. Dynamic (randomized) delay is the alternative.",
       "distractors": [
-        "Dynamic delay for a spinlock. CPU ID = number of failed attempts; critical-section length = random backoff range.",
-        "Static delay for a delay-based spinlock. CPU ID = number of waiting threads; critical-section length = context-switch time.",
-        "Latency of Anderson's queueing lock. CPU ID = ticket number; critical-section length = cost of read_and_increment."
+        "Dynamic delay for a delay-based spinlock. CPU ID = number of failed attempts so far; critical-section length = typical hold time.",
+        "Static delay for a delay-based spinlock. CPU ID = number of threads now waiting; critical-section length = typical hold time.",
+        "Static delay for a delay-based spinlock. CPU ID = fixed number of the waiter's processor; critical-section length = context-switch time."
       ]
     },
     {
       "id": "p3p4-formulas-027",
       "question": "1 + ⌈data size ÷ data-register (bus) width⌉",
-      "answer": "CPU accesses to device registers needed to send data with programmed I/O: 1 command store plus one store per register-width chunk of data. Data size = bytes to send; data-register width = bytes per store.",
+      "answer": "CPU accesses to send data with programmed I/O: 1 command store plus 1 store per register-width chunk. Width = bytes per store.",
       "memory": "P3L5: a 1500 B packet over an 8 B bus → 1 + 188 = 189 accesses. With DMA the CPU does 1 command store + 1 DMA-controller setup instead.",
       "distractors": [
-        "CPU accesses needed to send data with DMA. Data size = bytes to send; data-register width = DMA burst size.",
-        "Interrupts raised while sending data. Data size = bytes to send; data-register width = bytes per interrupt.",
-        "Disk accesses needed to read a file. Data size = file size; data-register width = block size."
+        "CPU accesses to send data with DMA: 1 command store plus 1 store per DMA-burst chunk. Width = bytes per DMA burst.",
+        "Interrupts raised to send data with programmed I/O: 1 for the command plus 1 per register-width chunk. Width = bytes per store.",
+        "Packets needed to send a message through a NIC: 1 header packet plus 1 per MTU-sized chunk. Width = MTU in bytes."
       ]
     },
     {
       "id": "p3p4-formulas-028",
       "question": "⌈data size ÷ bus width⌉ × store cost < DMA setup cost",
-      "answer": "Condition for programmed I/O to beat DMA. Data size = bytes to transfer; bus width = bytes per store; store cost = cycles per store to a device register; DMA setup cost = cycles to configure the DMA controller.",
+      "answer": "Condition for programmed I/O to beat DMA. Store cost = cycles per device-register store; DMA setup cost = cycles to configure DMA.",
       "memory": "P3L5 quiz (1-cycle store, 5-cycle DMA setup, 8 B bus): keyboard → PIO; NIC → it depends: PIO for packets needing fewer than 5 stores (32 B or less on an 8 B bus), DMA for bigger ones.",
       "distractors": [
-        "Condition for DMA to beat programmed I/O. Data size = bytes; bus width = bytes per store; store cost = cycles per store; DMA setup cost = cycles to configure DMA.",
-        "Condition for polling to beat interrupts. Data size = bytes; bus width = poll interval; store cost = poll cost; DMA setup cost = interrupt cost.",
-        "Condition for a device to need pinned memory. Data size = buffer size; bus width = page size; store cost = copy cost; DMA setup cost = pin cost."
+        "Condition for DMA to beat programmed I/O. Store cost = cycles per device-register store; DMA setup cost = cycles to configure DMA.",
+        "Condition for polling to beat interrupts. Store cost = cycles per status-register poll; DMA setup cost = cycles to handle an interrupt.",
+        "Condition for DMA to need pinned memory. Store cost = cycles per page copy; DMA setup cost = cycles to pin one buffer page."
       ]
     },
     {
       "id": "p3p4-formulas-029",
       "question": "block size ÷ block-pointer size",
-      "answer": "Number of block pointers that fit in one indirect block (often written P). Block size = bytes per disk block; block-pointer size = bytes per pointer.",
+      "answer": "Pointers that fit in one indirect block (often called P). Block size = bytes per disk block; pointer size = bytes per block pointer.",
       "memory": "P3L5: 1 KB ÷ 4 B = 256; 8 KB ÷ 4 B = 2K pointers.",
       "distractors": [
-        "Number of blocks in a file. Block size = file size; block-pointer size = block size.",
-        "Number of inodes per block. Block size = bytes per block; block-pointer size = inode size.",
-        "Number of direct pointers in an inode. Block size = inode size; block-pointer size = bytes per pointer."
+        "Blocks a single file can span (often called P). Block size = bytes per disk block; pointer size = bytes per block pointer.",
+        "Direct pointers that fit in one inode (often called D). Block size = bytes per inode; pointer size = bytes per block pointer.",
+        "Levels of indirection needed for a file (often called k). Block size = bytes per disk block; pointer size = bytes per block pointer."
       ]
     },
     {
       "id": "p3p4-formulas-030",
       "question": "(inode size ÷ block-pointer size) × block size",
-      "answer": "Maximum file size for an inode that holds only direct block pointers (treating the whole inode as pointers). Inode size = bytes per inode; block-pointer size = bytes per pointer; block size = bytes per data block.",
+      "answer": "Maximum file size for an inode holding only direct pointers (treating the whole inode as pointers). Block size = bytes per data block.",
       "memory": "P3L5: 128 B ÷ 4 B = 32 pointers × 1 KB = 32 KB, which is why inodes add indirect pointers.",
       "distractors": [
-        "Maximum file size with indirect pointers. Inode size = bytes per inode; block-pointer size = bytes per pointer; block size = bytes per block.",
-        "Number of inodes on a disk. Inode size = disk size; block-pointer size = inode size; block size = bytes per block.",
-        "Size of a single indirect block. Inode size = bytes per inode; block-pointer size = bytes per pointer; block size = number of blocks."
+        "Maximum file size for an inode with one single-indirect pointer (treating the whole inode as pointers). Block size = bytes per data block.",
+        "Maximum file-system size for a disk whose inodes hold only direct pointers. Block size = bytes per data block.",
+        "Size of one indirect block of pointers (treating the whole inode as pointers). Block size = bytes per data block."
       ]
     },
     {
       "id": "p3p4-formulas-031",
       "question": "(D + P + P² + P³) × block size",
-      "answer": "Maximum file size for an inode with D direct pointers plus one single, one double, and one triple indirect pointer. P = block size ÷ pointer size (pointers per block); block size = bytes per data block.",
+      "answer": "Max file size with D direct pointers plus single, double, and triple indirect. P = block size ÷ pointer size (pointers per block).",
       "memory": "P3L5 quiz: D = 12, 4 B pointers. 1 KB blocks: (12 + 256 + 256² + 256³) × 1 KB ≈ 16 GB. 8 KB blocks: P = 2K → ≈ 64 TB. The P³ term dominates.",
       "distractors": [
-        "Maximum file-system size. D = number of disks; P = partitions per disk; block size = bytes per block.",
-        "Maximum file size. D = direct pointers; P = pointer size in bytes; block size = bytes per block.",
-        "Disk accesses to reach the last block of a file. D = direct pointers; P = indirection levels; block size = bytes per block."
+        "Max file size with D direct pointers plus single, double, and triple indirect. P = pointer size in bytes (bytes per pointer).",
+        "Disk reads to reach the last byte of a maximum-size file. P = block size ÷ pointer size (pointers per block).",
+        "Max file size with D direct pointers plus three single-indirect pointers. P = block size ÷ pointer size (pointers per block)."
       ]
     },
     {
       "id": "p3p4-formulas-032",
       "question": "Pᵏ × block size",
-      "answer": "File data reachable through one k-level indirect pointer. P = pointers per block (block size ÷ pointer size); k = indirection level (1 = single, 2 = double, 3 = triple); block size = bytes per data block.",
+      "answer": "File data reachable through one k-level indirect pointer. P = pointers per block; k = indirection level (1 single, 2 double, 3 triple).",
       "memory": "P3L5 with 1 KB blocks and 4 B pointers: single = 256 KB, double = 256² × 1 KB = 64 MB, triple = 16 GB.",
       "distractors": [
-        "Disk accesses needed through a k-level indirect pointer. P = pointers per block; k = indirection level.",
-        "File data reachable through k direct pointers. P = pointer size; k = number of direct pointers.",
-        "Size of the inode. P = pointers per block; k = number of indirect pointers."
+        "Disk reads needed through one k-level indirect pointer. P = pointer size in bytes; k = indirection level (1 single, 2 double, 3 triple).",
+        "Disk reads needed through one k-level indirect pointer. P = pointers per block; k = indirection level (1 single, 2 double, 3 triple).",
+        "File data reachable through one k-level indirect pointer. P = pointer size in bytes; k = indirection level (1 single, 2 double, 3 triple)."
       ]
     },
     {
       "id": "p3p4-formulas-033",
       "question": "k + 2",
-      "answer": "Disk accesses to read one data block through a k-level indirect pointer when nothing is cached: the inode, k blocks of pointers, then the data block. k = indirection level (0 = direct pointer).",
+      "answer": "Disk reads for one data block via a k-level indirect pointer, nothing cached: the inode, k pointer blocks, then the data. k = 0 for direct.",
       "memory": "P3L5: direct → 2 accesses; double indirect → up to 4, a 2× slowdown. Caching inodes and pointer blocks hides much of this.",
       "distractors": [
-        "Number of indirect pointers in an inode. k = number of direct pointers.",
-        "Disk accesses to read one data block through a k-level indirect pointer, not counting the inode. k = indirection level.",
-        "Number of page-table levels needed for a file. k = indirection level."
+        "Disk reads for one data block via a k-level indirect pointer, nothing cached: the superblock, k pointer blocks, then the data. k = 0 for direct.",
+        "Disk reads for one data block via a k-level indirect pointer, nothing cached: the directory entry, k pointer blocks, then the data. k = 0 for direct.",
+        "Disk reads for one data block via a k-level indirect pointer, inode cached: k pointer blocks, the data, then an atime update. k = 0 for direct."
       ]
     },
     {
       "id": "p3p4-formulas-034",
       "question": "2^(block-pointer bits) × block size",
-      "answer": "Largest file system the block addressing can support: a pointer can name only 2^(bits) distinct blocks. Block-pointer bits = width of a block pointer; block size = bytes per block.",
+      "answer": "Largest file system the block addressing supports: a pointer can name only 2^(bits) blocks. Pointer bits = width of a block pointer.",
       "memory": "Derived from P3L5's addressing scheme (not stated in the lecture): 32-bit pointers with 1 KB blocks → 2^32 × 1 KB = 4 TB; with 8 KB blocks → 32 TB.",
       "distractors": [
-        "Maximum size of one file. Block-pointer bits = width of a pointer; block size = bytes per block.",
-        "Number of inodes in the file system. Block-pointer bits = inode number width; block size = inode size.",
-        "Size of the superblock. Block-pointer bits = number of block groups; block size = bytes per block."
+        "Largest single file an inode supports: a pointer can name only 2^(bits) blocks. Pointer bits = width of a block pointer.",
+        "Largest file system the inode table supports: an inode number can name only 2^(bits) files. Pointer bits = width of an inode number.",
+        "Largest partition the superblock supports: it can list only 2^(bits) block groups. Pointer bits = width of a group number."
       ]
     },
     {
       "id": "p3p4-formulas-035",
       "question": "4 + 4 × ⌈n ÷ 4⌉",
-      "answer": "Bytes an XDR string of n characters takes on the wire: a 4-byte length, then the characters padded to a multiple of 4 (no null terminator). n = number of characters.",
+      "answer": "Bytes for an XDR string of n chars on the wire: a 4-byte length, then the chars padded to a multiple of 4. n = characters.",
       "memory": "P4L1: \"hello\" → 4 + 8 = 12 bytes (4 length + 5 chars + 3 padding).",
       "distractors": [
-        "Bytes an XDR string takes in memory in C. n = number of characters.",
-        "Bytes an XDR variable-length int array of n elements takes on the wire. n = number of elements.",
-        "Bytes an XDR string takes on the wire including its null terminator. n = number of characters."
+        "Bytes for an XDR string of n chars on the wire: a 4-byte length, then the chars plus a null, padded to 4. n = characters.",
+        "Bytes for an XDR array of n ints on the wire: a 4-byte length, then the ints padded to a multiple of 4. n = elements.",
+        "Bytes for an XDR array of n ints on the wire: a 4-byte length, then the ints plus an end marker, padded to 4. n = elements."
       ]
     },
     {
       "id": "p3p4-formulas-036",
       "question": "4 + 4 × n",
-      "answer": "Bytes an XDR variable-length array of n 4-byte ints takes on the wire (headers not counted): a 4-byte length, then the elements. n = number of elements.",
+      "answer": "Bytes for an XDR variable-length array of n 4-byte ints on the wire: a 4-byte length, then the elements. n = elements.",
       "memory": "P4L1 quiz: full array of 5 ints → 4 + 20 = 24 bytes. Ints are already 4-byte aligned, so no padding.",
       "distractors": [
-        "Bytes the same array takes in memory in C on a 32-bit machine. n = number of elements.",
-        "Bytes an XDR fixed-length array of n ints takes on the wire, including a length field. n = number of elements.",
-        "Bytes an XDR string of n characters takes on the wire. n = number of characters."
+        "Bytes for an XDR fixed-length array of n 4-byte ints on the wire: a 4-byte length, then the elements. n = elements.",
+        "Bytes for the same array in memory in C on a 32-bit machine: a 4-byte pointer, then the elements. n = elements.",
+        "Bytes for an XDR string of n chars on the wire: a 4-byte length, then 4 bytes per character. n = characters."
       ]
     },
     {
       "id": "p3p4-formulas-037",
       "question": "4 + 4 + 4 × n (on a 32-bit machine)",
-      "answer": "Bytes an XDR variable-length int array takes in memory in C, as rpcgen compiles it to struct { u_int len; int *val; }: a 4-byte len, a 4-byte val pointer, and n 4-byte ints. n = number of elements.",
+      "answer": "Bytes for an XDR int array in memory in C, as rpcgen's struct { u_int len; int *val; } plus n 4-byte ints (32-bit machine).",
       "memory": "P4L1 quiz: full array of 5 ints → 28 bytes. On the wire it's only 24 (length + elements, no pointer).",
       "distractors": [
-        "Bytes the array takes on the wire in XDR. n = number of elements.",
-        "Bytes the RPC header takes. n = number of arguments.",
-        "Bytes an XDR string takes in memory. n = number of characters."
+        "Bytes for the same XDR int array on the wire: a 4-byte length, a 4-byte checksum, then n 4-byte ints.",
+        "Bytes for an XDR string of n chars in memory in C: a 4-byte length, a 4-byte pointer, then n 4-byte chars.",
+        "Bytes for an RPC call with n int arguments: a 4-byte program number, a 4-byte procedure number, then n ints."
       ]
     },
     {
@@ -404,53 +404,53 @@
       "answer": "Total files a distributed file service can store. M = number of server machines; C = files one machine can hold.",
       "memory": "P4L2 quiz: 3 machines × 100 files → 300 partitioned vs 100 replicated. Partitioning scales capacity; replication buys fault tolerance.",
       "distractors": [
-        "Total files lost when one machine fails. M = number of machines; C = files per machine.",
-        "Total files stored. M = number of machines; C = files per machine, with replicated = M × C and partitioned = C.",
-        "Number of RPCs per file access. M = number of machines; C = cache size."
+        "Total files lost when one server machine fails. M = number of server machines; C = files one machine can hold.",
+        "Total read requests per second the service can serve. M = number of server machines; C = requests one machine serves.",
+        "Total copies of each file kept across the service. M = number of server machines; C = files one machine can hold."
       ]
     },
     {
       "id": "p3p4-formulas-039",
       "question": "partitioned: 1 ÷ M of the files; replicated: 0",
-      "answer": "Fraction of all files lost when one server machine fails. M = number of server machines (each holding a distinct partition, or a full replica).",
+      "answer": "Fraction of all files lost when one server fails. M = number of servers (each with its own partition, or a full replica).",
       "memory": "P4L2 quiz: 3 machines → partitioned loses 33%, replicated loses 0%. Mixed designs partition the files and replicate each partition.",
       "distractors": [
-        "Fraction of files a partitioned DFS can store compared with a replicated one. M = number of machines.",
-        "Fraction of requests one machine serves. M = number of machines; replicated = 0 because only the primary serves.",
-        "Fraction of files lost when one machine fails, with replicated losing 1 ÷ M and partitioned losing 0. M = number of machines."
+        "Fraction of all files a partitioned service holds compared with a replicated one. M = number of servers.",
+        "Fraction of all requests one server handles. M = number of servers (each with its own partition, or a full replica).",
+        "Fraction of all writes needing cross-server coordination. M = number of servers (each with a partition, or a full replica)."
       ]
     },
     {
       "id": "p3p4-formulas-040",
       "question": "time now − time the block was last modified ≥ 30 s",
-      "answer": "Sprite's client write-back test, checked every 30 s: write a dirty block back to the server only if it hasn't been modified for at least 30 s. Time the block was last modified = the per-block timestamp the client keeps.",
+      "answer": "Sprite's write-back test, run every 30 s: send a dirty block only if it hasn't been modified for 30 s. Uses the per-block timestamp.",
       "memory": "P4L2 (Nelson et al.): 20–30% of new data is deleted within 30 s and 50% within 5 minutes, so waiting avoids sending data that will soon be overwritten or deleted.",
       "distractors": [
-        "Sprite's rule for disabling caching: a file has been open for at least 30 s by two writers.",
-        "NFS's rule for checking with the server: 30 s since the last check, for regular files.",
-        "Sprite's lease length: a client must renew its lock every 30 s."
+        "Sprite's write-back test, run on close: send a dirty block only if it hasn't been modified for 30 s. Uses the per-file timestamp.",
+        "NFS's freshness test, run on each access: recheck a cached file with the server once 30 s have passed. Uses the per-file timestamp.",
+        "Sprite's rule for disabling caching: a second writer opened the file within 30 s of the first. Uses the per-file timestamp."
       ]
     },
     {
       "id": "p3p4-formulas-041",
       "question": "1 − (1 − p)^n",
-      "answer": "Probability that at least one of n components fails, if each fails independently with probability p. (1 − p)^n = probability that none fail.",
+      "answer": "Probability that at least one of n parts fails, each failing independently with probability p.",
       "memory": "P4L4 quiz: p = 0.03 → n = 10 gives ≈ 26%; n = 100 gives ≈ 95%. At cloud scale, failures are a certainty, so software needs timeouts, retries, replication, and checkpoints.",
       "distractors": [
-        "Probability that all n components fail. p = failure probability of one component.",
-        "Probability that exactly one of n components fails. p = failure probability of one component.",
-        "Probability that no component fails. p = failure probability of one component; n = number of components."
+        "Probability that all n parts fail, each failing independently with probability p.",
+        "Probability that exactly one of n parts fails, each failing independently with probability p.",
+        "Probability that none of the n parts fails, each failing independently with probability p."
       ]
     },
     {
       "id": "p3p4-formulas-042",
       "question": "average demand ÷ capacity provisioned for peak demand",
-      "answer": "Utilization of self-owned servers sized for the expected peak. Average demand = typical load over time; capacity provisioned for peak = hardware bought to handle the busiest period.",
+      "answer": "Utilization of self-owned servers bought for peak demand. Average demand = typical load over time; capacity = hardware sized for the busiest period.",
       "memory": "P4L4: low most of the year (Amazon's servers idled outside the holidays), and demand above the peak is lost anyway. The cloud lets capacity follow demand instead.",
       "distractors": [
-        "Fraction of customers a cloud provider can serve. Average demand = customers; capacity = servers.",
-        "Utilization of an elastic cloud deployment. Average demand = peak load; capacity = average load.",
-        "Fraction of demand lost during a spike. Average demand = demand above capacity; capacity = peak demand."
+        "Utilization of an elastic cloud deployment. Average demand = typical load over time; capacity = hardware rented to match current load.",
+        "Fraction of demand lost during a spike. Average demand = typical load over time; capacity = hardware sized for the busiest period.",
+        "Fraction of cost saved by moving to the cloud. Average demand = typical load over time; capacity = hardware sized for the busiest period."
       ]
     }
   ]

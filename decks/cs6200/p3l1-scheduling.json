@@ -5,546 +5,1061 @@
     {
       "id": "p3l1-v2-001",
       "question": "What does the CPU scheduler do?",
-      "answer": "Picks a task from the ready queue and dispatches it onto the CPU."
+      "answer": "Picks a task from the ready queue and dispatches it onto the CPU.",
+      "distractors": [
+        "Picks a task from the wait queue and dispatches it onto the I/O device.",
+        "Decides which pages stay in memory and evicts the rest to disk.",
+        "Picks a CPU for each new process and pins it there for its whole life."
+      ]
     },
     {
       "id": "p3l1-v2-002",
       "question": "In the P3L1 scheduling lecture, what does the word \"task\" refer to?",
-      "answer": "Either a process or a thread."
+      "answer": "Either a process or a thread.",
+      "distractors": [
+        "A process, but not a thread.",
+        "A hardware thread context.",
+        "One CPU burst of a process."
+      ]
     },
     {
       "id": "p3l1-v2-003",
       "question": "Name 4 ways a task can end up in the CPU scheduler's ready queue.",
-      "answer": "I/O completes, woken from an interrupt/signal wait, newly created (fork), or preempted."
+      "answer": "I/O completes, woken from an interrupt/signal wait, newly created (fork), or preempted.",
+      "distractors": [
+        "I/O starts, a page is swapped out, the task calls exit(), or it takes a lock.",
+        "I/O completes, newly created (fork), it blocks on a mutex, or it calls exit().",
+        "A page fault, a timer tick on another CPU, a signal is sent, or a lock is taken."
+      ]
     },
     {
       "id": "p3l1-v2-004",
       "question": "When does the OS CPU scheduler run?",
-      "answer": "When the CPU goes idle, a new task becomes ready, or a timeslice expires."
+      "answer": "When the CPU goes idle, a new task becomes ready, or a timeslice expires.",
+      "distractors": [
+        "Only on timer ticks, at a fixed rate, whether or not anything has changed.",
+        "When a process allocates memory, opens a file, or makes a system call.",
+        "When the ready queue becomes full, or a task has waited a whole timeslice."
+      ]
     },
     {
       "id": "p3l1-v2-005",
       "question": "The CPU scheduler has picked the next task. What happens when it dispatches that task?",
-      "answer": "Context switch → enter user mode → set the PC to the task's next instruction."
+      "answer": "Context switch → enter user mode → set the PC to the task's next instruction.",
+      "distractors": [
+        "Context switch → enter kernel mode → set the PC to the scheduler's entry point.",
+        "Load its pages from disk → enter user mode → restart the task from main().",
+        "Enter user mode → context switch → set the PC to the task's first instruction."
+      ]
     },
     {
       "id": "p3l1-v2-006",
       "question": "In CPU scheduling, what is the runqueue?",
-      "answer": "The data structure that implements the ready queue."
+      "answer": "The data structure that implements the ready queue.",
+      "distractors": [
+        "The data structure that holds tasks blocked on I/O.",
+        "The list of every task in the system, ready or not.",
+        "The hardware queue of instructions awaiting execution."
+      ]
     },
     {
       "id": "p3l1-v2-007",
       "question": "How are the runqueue data structure and the scheduling algorithm related?",
-      "answer": "They are tightly coupled; each algorithm needs a suitable runqueue structure."
+      "answer": "They are tightly coupled; each algorithm needs a suitable runqueue structure.",
+      "distractors": [
+        "They are independent; any algorithm can use one shared FIFO runqueue.",
+        "They are tightly coupled; the hardware fixes the runqueue, and so the algorithm.",
+        "They are independent; the runqueue only matters on multi-CPU systems."
+      ]
     },
     {
       "id": "p3l1-v2-008",
       "question": "What is run-to-completion CPU scheduling?",
-      "answer": "Once a task is on the CPU, it runs until it finishes (no preemption)."
+      "answer": "Once a task is on the CPU, it runs until it finishes (no preemption).",
+      "distractors": [
+        "Each task runs for a fixed timeslice, then goes to the back of the queue.",
+        "Once a task is on the CPU, it runs until a higher-priority task arrives.",
+        "The scheduler runs each task to its next I/O, then picks the shortest one."
+      ]
     },
     {
       "id": "p3l1-v2-009",
       "question": "Name 4 metrics for comparing CPU schedulers.",
-      "answer": "Throughput, average completion time, average wait time, CPU utilization."
+      "answer": "Throughput, average completion time, average wait time, CPU utilization.",
+      "distractors": [
+        "Throughput, page-fault rate, cache hit rate, and memory utilization.",
+        "Average completion time, context-switch count, TLB hit rate, and priority.",
+        "Throughput, average wait time, instruction count, and binary size."
+      ]
     },
     {
       "id": "p3l1-v2-010",
       "question": "How does FCFS (first-come, first-served) scheduling order tasks?",
-      "answer": "Tasks run in the order they arrive."
+      "answer": "Tasks run in the order they arrive.",
+      "distractors": [
+        "Shortest tasks run first, then longer ones.",
+        "Highest-priority tasks run first, then lower ones.",
+        "Tasks take turns, each for a fixed timeslice."
+      ]
     },
     {
       "id": "p3l1-v2-011",
       "question": "Which runqueue data structure suits FCFS scheduling?",
-      "answer": "A FIFO queue."
+      "answer": "A FIFO queue.",
+      "distractors": [
+        "A red-black tree.",
+        "Per-priority queues.",
+        "A min-heap."
+      ]
     },
     {
       "id": "p3l1-v2-012",
       "question": "FCFS, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0 and queued in that order. What is the throughput?",
-      "answer": "0.25 tasks/s (3 tasks / 12 s)"
+      "answer": "0.25 tasks/s (3 tasks / 12 s)",
+      "distractors": [
+        "0.375 tasks/s (3 tasks / 8 s)",
+        "0.125 tasks/s (3 tasks / 24 s)",
+        "0.083 tasks/s (1 task / 12 s)"
+      ]
     },
     {
       "id": "p3l1-v2-013",
       "question": "FCFS, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0 and queued in that order. What is the average completion time?",
-      "answer": "8 s: (1 + 11 + 12) / 3"
+      "answer": "8 s: (1 + 11 + 12) / 3",
+      "distractors": [
+        "5 s: (1 + 2 + 12) / 3",
+        "4 s: (0 + 1 + 11) / 3",
+        "7.33 s: (1 + 10 + 11) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-014",
       "question": "FCFS, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0 and queued in that order. What is the average wait time?",
-      "answer": "4 s: (0 + 1 + 11) / 3"
+      "answer": "4 s: (0 + 1 + 11) / 3",
+      "distractors": [
+        "1 s: (0 + 1 + 2) / 3",
+        "8 s: (1 + 11 + 12) / 3",
+        "3.67 s: (0 + 1 + 10) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-015",
       "question": "What is FCFS scheduling's main weakness?",
       "answer": "One long task at the front makes every short task behind it wait.",
-      "memory": "The \"convoy effect\": stuck behind a slow truck."
+      "memory": "The \"convoy effect\": stuck behind a slow truck.",
+      "distractors": [
+        "It must know every task's run time in advance, which it can't.",
+        "Low-priority tasks can starve behind a stream of high-priority ones.",
+        "It switches tasks so often that context switches waste the CPU."
+      ]
     },
     {
       "id": "p3l1-v2-016",
       "question": "How does SJF (shortest job first) scheduling order tasks?",
-      "answer": "By execution time, shortest first."
+      "answer": "By execution time, shortest first.",
+      "distractors": [
+        "By execution time, longest first.",
+        "By arrival time, earliest first.",
+        "By time waited so far, longest first."
+      ]
     },
     {
       "id": "p3l1-v2-017",
       "question": "Name 2 runqueue data structures that suit SJF scheduling.",
-      "answer": "An ordered queue, or a balanced tree ordered by execution time (take the leftmost node)."
+      "answer": "An ordered queue, or a balanced tree ordered by execution time (take the leftmost node).",
+      "distractors": [
+        "A plain FIFO queue, or a hash table keyed by task ID (look up the next task).",
+        "One queue per priority level, or a bitmap of non-empty levels (find first set bit).",
+        "A stack, or a balanced tree ordered by arrival time (take the rightmost node)."
+      ]
     },
     {
       "id": "p3l1-v2-018",
       "question": "SJF, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0. What is the throughput?",
-      "answer": "0.25 tasks/s (the same as FCFS)"
+      "answer": "0.25 tasks/s (the same as FCFS)",
+      "distractors": [
+        "≈ 0.6 tasks/s (3 tasks / 5 s)",
+        "≈ 0.33 tasks/s (higher than FCFS)",
+        "≈ 0.17 tasks/s (lower than FCFS)"
+      ]
     },
     {
       "id": "p3l1-v2-019",
       "question": "SJF, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0. What is the average completion time?",
       "answer": "5 s: (1 + 2 + 12) / 3",
-      "memory": "Order T1 → T3 → T2: finishes at 1, 2, 12. SJF minimizes average completion time when all tasks are present at the start."
+      "memory": "Order T1 → T3 → T2: finishes at 1, 2, 12. SJF minimizes average completion time when all tasks are present at the start.",
+      "distractors": [
+        "8 s: (1 + 11 + 12) / 3",
+        "1 s: (0 + 1 + 2) / 3",
+        "4.67 s: (1 + 1 + 12) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-020",
       "question": "SJF, run-to-completion. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0. What is the average wait time?",
-      "answer": "1 s: (0 + 1 + 2) / 3"
+      "answer": "1 s: (0 + 1 + 2) / 3",
+      "distractors": [
+        "4 s: (0 + 1 + 11) / 3",
+        "5 s: (1 + 2 + 12) / 3",
+        "0.67 s: (0 + 0 + 2) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-021",
       "question": "Preemptive SJF: a new task arrives while another task is running. What must the scheduler do?",
-      "answer": "The scheduler checks it and preempts the running task if the newcomer is shorter."
+      "answer": "The scheduler checks it and preempts the running task if the newcomer is shorter.",
+      "distractors": [
+        "The scheduler queues it and lets the running task finish, then runs the shortest.",
+        "The scheduler checks it and preempts the running task if the newcomer is longer.",
+        "The scheduler preempts the running task at once and gives the newcomer the CPU."
+      ]
     },
     {
       "id": "p3l1-v2-022",
       "question": "SJF needs each task's execution time, which isn't known in advance. How can the scheduler estimate it?",
-      "answer": "From its history: the last run, or a windowed average of past runs."
+      "answer": "From its history: the last run, or a windowed average of past runs.",
+      "distractors": [
+        "From its priority: higher-priority tasks are assumed to be shorter.",
+        "From its size: the number of pages in its binary predicts its run time.",
+        "From its history: the longest run it has ever had, as a worst case."
+      ]
     },
     {
       "id": "p3l1-v2-023",
       "question": "In CPU scheduling, what is a windowed average (as used to estimate a task's run time)?",
-      "answer": "An average over a window of recent past values, used to predict future behavior."
+      "answer": "An average over a window of recent past values, used to predict future behavior.",
+      "distractors": [
+        "An average over every past value, weighted equally, to predict future behavior.",
+        "A cap on how many tasks the scheduler considers at once.",
+        "A fixed window of time during which a task can't be preempted."
+      ]
     },
     {
       "id": "p3l1-v2-024",
       "question": "How does priority scheduling pick the next task?",
-      "answer": "It always runs the highest-priority ready task, preempting lower ones."
+      "answer": "It always runs the highest-priority ready task, preempting lower ones.",
+      "distractors": [
+        "It runs tasks in arrival order, using priority only to break ties.",
+        "It gives each task CPU time in proportion to its priority, in turns.",
+        "It runs the highest-priority task only after lower ones finish their slices."
+      ]
     },
     {
       "id": "p3l1-v2-025",
       "question": "Name 2 runqueue data structures that suit priority scheduling.",
-      "answer": "One queue per priority level, or a tree ordered by priority."
+      "answer": "One queue per priority level, or a tree ordered by priority.",
+      "distractors": [
+        "A single FIFO queue, or a hash table keyed by task ID.",
+        "One queue per CPU, or a tree ordered by arrival time.",
+        "One stack per priority level, or a list ordered by task ID."
+      ]
     },
     {
       "id": "p3l1-v2-026",
       "question": "What is the main danger of priority scheduling?",
-      "answer": "Starvation: low-priority tasks may never run."
+      "answer": "Starvation: low-priority tasks may never run.",
+      "distractors": [
+        "Deadlock: high-priority tasks block each other forever.",
+        "Thrashing: high-priority tasks evict each other's pages.",
+        "Convoy effect: short tasks wait behind one long task."
+      ]
     },
     {
       "id": "p3l1-v2-027",
       "question": "In priority scheduling, what is priority aging?",
       "answer": "Priority rises the longer a task waits in the runqueue.",
-      "memory": "Effective priority = f(actual priority, time spent waiting)"
+      "memory": "Effective priority = f(actual priority, time spent waiting)",
+      "distractors": [
+        "Priority falls the longer a task waits in the runqueue.",
+        "Priority is reset to its default each time the task runs.",
+        "Priority rises the longer a task has run on the CPU."
+      ]
     },
     {
       "id": "p3l1-v2-028",
       "question": "Lecture quiz, preemptive priority scheduling (priority T1 > T2 > T3). T1 arrives at 5 s and needs 3 s; T2 arrives at 3 s and needs 4 s; T3 arrives at 0 s and needs 4 s. When does each task finish?",
       "answer": "T1 = 8 s, T2 = 10 s, T3 = 11 s",
-      "memory": "Timeline: T3 0–3, T2 3–5, T1 5–8, T2 8–10, T3 10–11."
+      "memory": "Timeline: T3 0–3, T2 3–5, T1 5–8, T2 8–10, T3 10–11.",
+      "distractors": [
+        "T1 = 11 s, T2 = 8 s, T3 = 4 s",
+        "T1 = 8 s, T2 = 11 s, T3 = 10 s",
+        "T1 = 8 s, T2 = 12 s, T3 = 13 s"
+      ]
     },
     {
       "id": "p3l1-v2-029",
       "question": "What is priority inversion?",
       "answer": "A high-priority task waits on a lock held by a low one while a medium task runs, so the order ends up inverted.",
-      "memory": "Lecture example: T3 (low) holds the lock, T1 (high) blocks on it, T2 (medium) keeps running. Completion order: T2 → T3 → T1."
+      "memory": "Lecture example: T3 (low) holds the lock, T1 (high) blocks on it, T2 (medium) keeps running. Completion order: T2 → T3 → T1.",
+      "distractors": [
+        "A low-priority task is boosted above a high one after waiting too long, so the order ends up inverted.",
+        "A high-priority task gets a larger number than a low one, so the numeric order ends up inverted.",
+        "A high-priority task yields to a medium one to avoid starving it, so the order ends up inverted."
+      ]
     },
     {
       "id": "p3l1-v2-030",
       "question": "How is priority inversion fixed?",
-      "answer": "Temporarily boost the lock owner to the waiter's priority (priority inheritance)."
+      "answer": "Temporarily boost the lock owner to the waiter's priority (priority inheritance).",
+      "distractors": [
+        "Temporarily lower the waiter to the lock owner's priority so they share the CPU.",
+        "Temporarily boost the waiting task even further so it can grab the lock first.",
+        "Give the medium-priority task a shorter timeslice so the owner runs sooner."
+      ]
     },
     {
       "id": "p3l1-v2-031",
       "question": "Priority inheritance (the fix for priority inversion): why must the mutex record which thread owns it?",
-      "answer": "So the scheduler can find the owner and boost its priority."
+      "answer": "So the scheduler can find the owner and boost its priority.",
+      "distractors": [
+        "So the scheduler can find the waiters and lower their priority.",
+        "So the scheduler can hand the mutex straight to the top waiter.",
+        "So the scheduler can charge the owner's CPU time to the waiter."
+      ]
     },
     {
       "id": "p3l1-v2-032",
       "question": "Priority inheritance: when is the lock owner's temporary priority boost removed?",
-      "answer": "When the owner releases the mutex."
+      "answer": "When the owner releases the mutex.",
+      "distractors": [
+        "When the waiting task's timeslice ends.",
+        "When the owner's own timeslice expires.",
+        "When the owner next blocks on I/O."
+      ]
     },
     {
       "id": "p3l1-v2-033",
       "question": "How does round robin scheduling work (without timeslices)?",
-      "answer": "Take the first task in the queue; if it yields or blocks, move to the next, cycling through."
+      "answer": "Take the first task in the queue; if it yields or blocks, move to the next, cycling through.",
+      "distractors": [
+        "Take the shortest task in the queue; if it yields or blocks, move to the next shortest.",
+        "Take the first task in the queue; it runs to completion before the next one starts.",
+        "Take a random task in the queue; if it yields or blocks, pick another at random."
+      ]
     },
     {
       "id": "p3l1-v2-034",
       "question": "Round robin with priorities: how are tasks with different priorities, and tasks with equal priority, handled?",
-      "answer": "Higher priority preempts lower; tasks with equal priority take turns."
+      "answer": "Higher priority preempts lower; tasks with equal priority take turns.",
+      "distractors": [
+        "Higher priority preempts lower; tasks with equal priority run FCFS to completion.",
+        "All tasks take turns equally; priority only sets each one's timeslice length.",
+        "Higher priority gets longer turns; tasks with equal priority run shortest-first."
+      ]
     },
     {
       "id": "p3l1-v2-035",
       "question": "In CPU scheduling, what is a timeslice (time quantum)?",
-      "answer": "The maximum uninterrupted time a task can run on the CPU."
+      "answer": "The maximum uninterrupted time a task can run on the CPU.",
+      "distractors": [
+        "The minimum time a task must run before it may block.",
+        "The total CPU time a task may use before it's killed.",
+        "The time it takes to switch from one task to another."
+      ]
     },
     {
       "id": "p3l1-v2-036",
       "question": "Name 2 reasons a task may run for less than its full timeslice.",
-      "answer": "It blocks (on I/O or a mutex), or a higher-priority task preempts it."
+      "answer": "It blocks (on I/O or a mutex), or a higher-priority task preempts it.",
+      "distractors": [
+        "It touches a new page, or a lower-priority task becomes ready.",
+        "It makes a system call, or another equal-priority task arrives.",
+        "Its cache fills up, or the scheduler extends its timeslice."
+      ]
     },
     {
       "id": "p3l1-v2-037",
       "question": "For which kind of task is timeslicing the only way other tasks get to share the CPU?",
-      "answer": "CPU-bound tasks (I/O-bound tasks yield on their own)."
+      "answer": "CPU-bound tasks (I/O-bound tasks yield on their own).",
+      "distractors": [
+        "I/O-bound tasks (CPU-bound tasks yield on their own).",
+        "Interactive tasks (batch tasks yield on their own).",
+        "Real-time tasks (timesharing tasks yield on their own)."
+      ]
     },
     {
       "id": "p3l1-v2-038",
       "question": "Round robin with a 1 s timeslice, context switches ignored. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0 in that order. What is the average completion time?",
       "answer": "5.33 s: (1 + 12 + 3) / 3",
-      "memory": "Finishes: T1 at 1, T3 at 3, T2 at 12. Close to SJF's 5 s, without knowing run times in advance."
+      "memory": "Finishes: T1 at 1, T3 at 3, T2 at 12. Close to SJF's 5 s, without knowing run times in advance.",
+      "distractors": [
+        "8 s: (1 + 11 + 12) / 3",
+        "5 s: (1 + 2 + 12) / 3",
+        "6 s: (1 + 12 + 5) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-039",
       "question": "Round robin with a 1 s timeslice, context switches ignored. T1 = 1 s, T2 = 10 s, T3 = 1 s, all present at t = 0 in that order. What is the average wait time?",
-      "answer": "1 s: (0 + 1 + 2) / 3"
+      "answer": "1 s: (0 + 1 + 2) / 3",
+      "distractors": [
+        "4 s: (0 + 1 + 11) / 3",
+        "5.33 s: (1 + 12 + 3) / 3",
+        "1.33 s: (0 + 1 + 3) / 3"
+      ]
     },
     {
       "id": "p3l1-v2-040",
       "question": "Name 2 benefits of short timeslices.",
-      "answer": "Short tasks finish sooner, and the system is more responsive (I/O starts early)."
+      "answer": "Short tasks finish sooner, and the system is more responsive (I/O starts early).",
+      "distractors": [
+        "Fewer context switches happen, and throughput goes up (less overhead).",
+        "CPU-bound tasks finish sooner, and caches stay warm (less pollution).",
+        "Long tasks finish sooner, and memory use drops (fewer pages resident)."
+      ]
     },
     {
       "id": "p3l1-v2-041",
       "question": "What does timeslicing (preempting a task when its timeslice expires) cost?",
-      "answer": "Overhead: interrupt + scheduler + context switch, with no useful work done."
+      "answer": "Overhead: interrupt + scheduler + context switch, with no useful work done.",
+      "distractors": [
+        "Overhead: copying the task's address space and rebuilding its page table.",
+        "Overhead: re-running the task from its last checkpoint after each slice.",
+        "Fairness: tasks are forced to share the CPU equally, whatever their priority."
+      ]
     },
     {
       "id": "p3l1-v2-042",
       "question": "Rule of thumb: how should the timeslice length compare with the context-switch time?",
-      "answer": "The timeslice should be much larger than the context-switch time."
+      "answer": "The timeslice should be much larger than the context-switch time.",
+      "distractors": [
+        "The timeslice should be much smaller than the context-switch time.",
+        "The timeslice should equal the context-switch time.",
+        "The timeslice should be about twice the context-switch time."
+      ]
     },
     {
       "id": "p3l1-v2-043",
       "question": "Do CPU-bound tasks prefer long or short timeslices, and why?",
       "answer": "Long: fewer context switches, so higher throughput and utilization.",
-      "memory": "Infinite timeslice = best throughput and completion time for CPU-bound work."
+      "memory": "Infinite timeslice = best throughput and completion time for CPU-bound work.",
+      "distractors": [
+        "Short: they get the CPU back sooner, so higher throughput and utilization.",
+        "Long: they can issue I/O sooner, so devices stay busy and responsive.",
+        "Short: frequent switches keep their caches warm and utilization high."
+      ]
     },
     {
       "id": "p3l1-v2-044",
       "question": "Do I/O-bound tasks prefer long or short timeslices, and why?",
-      "answer": "Short: they can issue I/O sooner, which keeps the CPU and devices busy and the system responsive."
+      "answer": "Short: they can issue I/O sooner, which keeps the CPU and devices busy and the system responsive.",
+      "distractors": [
+        "Long: fewer context switches, which keeps the CPU and devices busy and the system responsive.",
+        "Short: fewer context switches, which raises throughput for the CPU-bound tasks beside them.",
+        "Long: they finish each I/O burst within one slice, which keeps the devices busy and responsive."
+      ]
     },
     {
       "id": "p3l1-v2-045",
       "question": "If every task is I/O-bound, why does the timeslice length barely matter?",
-      "answer": "They yield for I/O before the timeslice expires anyway."
+      "answer": "They yield for I/O before the timeslice expires anyway.",
+      "distractors": [
+        "Their devices set the timeslice for them automatically.",
+        "Context switches are free when every task is I/O-bound.",
+        "The scheduler gives I/O-bound tasks infinite timeslices."
+      ]
     },
     {
       "id": "p3l1-v2-046",
       "question": "Lecture timeslice quiz, round robin on 1 CPU: 10 I/O-bound tasks each issue an I/O after 1 ms of CPU (the I/O takes 10 ms), plus 1 CPU-bound task; a context switch costs 0.1 ms; all tasks run forever. What is the CPU utilization with a 1 ms timeslice?",
       "answer": "≈ 91%: 1 / (1 + 0.1)",
-      "memory": "Every task stops after 1 ms (I/O or preemption), so each 1 ms of work costs 1.1 ms."
+      "memory": "Every task stops after 1 ms (I/O or preemption), so each 1 ms of work costs 1.1 ms.",
+      "distractors": [
+        "≈ 95%: (10 + 10) / (11 + 10.1)",
+        "≈ 83%: 1 / (1 + 2 × 0.1)",
+        "≈ 9%: 0.1 / (1 + 0.1)"
+      ]
     },
     {
       "id": "p3l1-v2-047",
       "question": "Lecture timeslice quiz, round robin on 1 CPU: 10 I/O-bound tasks each issue an I/O after 1 ms of CPU (the I/O takes 10 ms), plus 1 CPU-bound task; a context switch costs 0.1 ms; all tasks run forever. What is the CPU utilization with a 10 ms timeslice?",
       "answer": "≈ 95%: (10 × 1 + 1 × 10) ÷ (10 × 1.1 + 10.1) = 20 ÷ 21.1",
-      "memory": "Long slice → better CPU utilization, but worse I/O-device utilization."
+      "memory": "Long slice → better CPU utilization, but worse I/O-device utilization.",
+      "distractors": [
+        "≈ 91%: (10 × 1 + 1 × 1) ÷ (10 × 1.1 + 1.1) = 11 ÷ 12.1",
+        "≈ 99%: (10 × 1 + 1 × 10) ÷ (10 × 1 + 10.1) = 20 ÷ 20.1",
+        "≈ 47%: (10 × 1) ÷ (10 × 1.1 + 10.1) = 10 ÷ 21.1"
+      ]
     },
     {
       "id": "p3l1-v2-048",
       "question": "What is a multi-level feedback queue (MLFQ)?",
       "answer": "Multiple queues, each with its own timeslice, where tasks move between levels based on their behavior.",
-      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```"
+      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```",
+      "distractors": [
+        "Multiple queues, each with its own timeslice, where a task stays in the level it was first given.",
+        "One queue whose timeslice grows each time a task is preempted, based on its behavior.",
+        "Multiple queues, one per CPU, where tasks move between CPUs based on the load."
+      ]
     },
     {
       "id": "p3l1-v2-049",
       "question": "The lecture's 3-level multi-level feedback queue: what timeslice does each level get?",
       "answer": "Top: 8 ms (most I/O-bound); middle: 16 ms; bottom: ∞ (FCFS, CPU-bound).",
-      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```"
+      "diagram": "```mermaid\nflowchart TD\n  N([\"New task\"]) --> Q1[\"Top level: 8 ms timeslice<br/>(assumed I/O-bound)\"]\n  Q1 -- \"uses its whole slice\" --> Q2[\"Middle level: 16 ms timeslice\"]\n  Q2 -- \"uses its whole slice\" --> Q3[\"Bottom level: FCFS, no timeslice<br/>(CPU-bound)\"]\n  Q3 -- \"keeps yielding early\" --> Q2\n  Q2 -- \"keeps yielding early\" --> Q1\n```",
+      "distractors": [
+        "Top: ∞ (FCFS, CPU-bound); middle: 16 ms; bottom: 8 ms (most I/O-bound).",
+        "Top: 8 ms (most I/O-bound); middle: 8 ms; bottom: 8 ms (round robin at every level).",
+        "Top: 16 ms (most I/O-bound); middle: 8 ms; bottom: ∞ (FCFS, CPU-bound)."
+      ]
     },
     {
       "id": "p3l1-v2-050",
       "question": "Multi-level feedback queue: which level does a newly created task enter, and why?",
-      "answer": "The top level (shortest timeslice). It's assumed I/O-bound/interactive until its behavior proves otherwise."
+      "answer": "The top level (shortest timeslice). It's assumed I/O-bound/interactive until its behavior proves otherwise.",
+      "distractors": [
+        "The bottom level (longest timeslice). It's assumed CPU-bound until its behavior proves otherwise.",
+        "The middle level (medium timeslice). It's assumed average until its behavior proves otherwise.",
+        "The top level (longest timeslice). It's assumed interactive, and interactive tasks need the most CPU."
+      ]
     },
     {
       "id": "p3l1-v2-051",
       "question": "Multi-level feedback queue: what happens when a task uses its entire timeslice?",
-      "answer": "It is pushed down one level (it's more CPU-bound than assumed)."
+      "answer": "It is pushed down one level (it's more CPU-bound than assumed).",
+      "distractors": [
+        "It is pushed up one level (it's more I/O-bound than assumed).",
+        "It stays in its level (a full slice is the expected behavior).",
+        "It is pushed to the bottom level (it's purely CPU-bound)."
+      ]
     },
     {
       "id": "p3l1-v2-052",
       "question": "Multi-level feedback queue: what happens when a task in a lower level keeps releasing the CPU before its timeslice ends?",
       "answer": "It can be pushed back up (it's I/O-bound).",
-      "memory": "Guess \"interactive,\" then correct the guess with feedback."
+      "memory": "Guess \"interactive,\" then correct the guess with feedback.",
+      "distractors": [
+        "It is pushed further down (it's CPU-bound).",
+        "It stays put (levels only change downward).",
+        "It moves to the top for good (it's interactive)."
+      ]
     },
     {
       "id": "p3l1-v2-054",
       "question": "Why is a multi-level feedback queue more than a set of priority queues?",
-      "answer": "Each level has its own policy, and tasks move between levels through feedback."
+      "answer": "Each level has its own policy, and tasks move between levels through feedback.",
+      "distractors": [
+        "Each level has its own CPU, and tasks move between CPUs through load balancing.",
+        "Each level has its own priority, and tasks stay in the level they're assigned.",
+        "Each level has its own memory pool, and tasks move as their working sets grow."
+      ]
     },
     {
       "id": "p3l1-v2-056",
       "question": "Why is the Linux O(1) scheduler called O(1)?",
-      "answer": "Adding and selecting a task take constant time, regardless of the number of tasks."
+      "answer": "Adding and selecting a task take constant time, regardless of the number of tasks.",
+      "distractors": [
+        "It runs every task once per round, regardless of the number of tasks.",
+        "Adding a task takes constant time, but selecting one takes O(log n).",
+        "Its runqueue holds one task per CPU, so finding the next task needs no search."
+      ]
     },
     {
       "id": "p3l1-v2-057",
       "question": "How many priority levels does the Linux O(1) scheduler have, and which is highest?",
-      "answer": "140 (0 = highest, 139 = lowest)"
+      "answer": "140 (0 = highest, 139 = lowest)",
+      "distractors": [
+        "140 (139 = highest, 0 = lowest)",
+        "100 (0 = highest, 99 = lowest)",
+        "40 (−20 = highest, 19 = lowest)"
+      ]
     },
     {
       "id": "p3l1-v2-058",
       "question": "Linux O(1) scheduler: which priority levels are real-time, and which are timesharing?",
-      "answer": "0–99 are real-time; 100–139 are timesharing."
+      "answer": "0–99 are real-time; 100–139 are timesharing.",
+      "distractors": [
+        "100–139 are real-time; 0–99 are timesharing.",
+        "0–39 are real-time; 40–139 are timesharing.",
+        "0–99 are real-time; 100–139 are kernel threads."
+      ]
     },
     {
       "id": "p3l1-v2-061",
       "question": "Linux O(1) scheduler: which tasks get the LONGEST timeslices?",
       "answer": "High-priority, interactive tasks.",
-      "memory": "The opposite of MLFQ, where interactive tasks get the shortest slices."
+      "memory": "The opposite of MLFQ, where interactive tasks get the shortest slices.",
+      "distractors": [
+        "Low-priority, CPU-bound tasks.",
+        "High-priority, CPU-bound tasks.",
+        "Low-priority, interactive tasks."
+      ]
     },
     {
       "id": "p3l1-v2-062",
       "question": "Linux O(1) scheduler: what feedback does it use to adjust a timesharing task's priority?",
-      "answer": "Sleep time: long sleeps mean interactive (priority −5 = boost); short sleeps mean CPU-bound (+5 = lower)."
+      "answer": "Sleep time: long sleeps mean interactive (priority −5 = boost); short sleeps mean CPU-bound (+5 = lower).",
+      "distractors": [
+        "Sleep time: long sleeps mean CPU-bound (priority +5 = lower); short sleeps mean interactive (−5 = boost).",
+        "Slice use: a full slice means CPU-bound (priority +5 = lower); an early yield means interactive (−5 = boost).",
+        "Cache misses: many misses mean memory-bound (priority −5 = boost); few mean CPU-bound (+5 = lower)."
+      ]
     },
     {
       "id": "p3l1-v2-063",
       "question": "What 2 arrays make up the Linux O(1) scheduler's runqueue?",
       "answer": "Active and Expired (each indexed by priority level).",
-      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```"
+      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```",
+      "distractors": [
+        "Ready and Blocked (each indexed by priority level).",
+        "Active and Expired (each indexed by task ID).",
+        "Running and Waiting (each indexed by CPU number)."
+      ]
     },
     {
       "id": "p3l1-v2-064",
       "question": "How does the Linux O(1) scheduler find the highest-priority runnable task in constant time?",
-      "answer": "A find-first-set-bit instruction on the priority bitmap, then index into the array."
+      "answer": "A find-first-set-bit instruction on the priority bitmap, then index into the array.",
+      "distractors": [
+        "A binary search over the priority levels, then index into the array.",
+        "A heap keyed by priority, whose top element is the next task to run.",
+        "A scan of each priority level in order until a non-empty one is found."
+      ]
     },
     {
       "id": "p3l1-v2-065",
       "question": "Linux O(1) scheduler: when does a task move from the Active array to the Expired array?",
-      "answer": "Only after it uses up its entire timeslice."
+      "answer": "Only after it uses up its entire timeslice.",
+      "distractors": [
+        "As soon as it blocks for I/O.",
+        "When its priority number passes 100.",
+        "After a higher-priority task preempts it."
+      ]
     },
     {
       "id": "p3l1-v2-066",
       "question": "Linux O(1) scheduler: what happens when the Active array becomes empty?",
       "answer": "Swap the Active and Expired pointers.",
-      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```"
+      "diagram": "```mermaid\nflowchart LR\n  subgraph ACT[\"Active array (one queue per priority 0-139)\"]\n    A1[\"priority 110: T1, T4\"]\n    A2[\"priority 120: T2\"]\n  end\n  subgraph EXP[\"Expired array\"]\n    E1[\"priority 120: T3\"]\n  end\n  ACT -- \"task used its whole timeslice\" --> EXP\n  EXP -. \"Active empty: swap the two pointers\" .-> ACT\n```",
+      "distractors": [
+        "Copy each Expired task back into Active.",
+        "Raise the priority of every Expired task.",
+        "Rebuild Active by re-sorting all tasks."
+      ]
     },
     {
       "id": "p3l1-v2-067",
       "question": "Why does the Linux O(1) scheduler give low-priority tasks short timeslices?",
-      "answer": "They still get to run (the swap acts as aging) but barely delay high-priority tasks."
+      "answer": "They still get to run (the swap acts as aging) but barely delay high-priority tasks.",
+      "distractors": [
+        "They're likely CPU-bound, and short slices give them better cache locality.",
+        "They must be preempted often to detect when they become interactive.",
+        "They're likely I/O-bound, so they block before a long slice would end."
+      ]
     },
     {
       "id": "p3l1-v2-068",
       "question": "What was the main reason Linux replaced the O(1) scheduler with CFS?",
       "answer": "Interactive tasks could wait unpredictably long (jitter) once they were expired.",
-      "memory": "Skype, streaming, and gaming made the jitter unacceptable."
+      "memory": "Skype, streaming, and gaming made the jitter unacceptable.",
+      "distractors": [
+        "Selecting the next task took O(n) time when the system was heavily loaded.",
+        "Real-time tasks could be starved by timesharing tasks with boosted priority.",
+        "Its two arrays used too much memory on systems with many CPUs."
+      ]
     },
     {
       "id": "p3l1-v2-071",
       "question": "What runqueue data structure does Linux CFS (the Completely Fair Scheduler) use?",
-      "answer": "A red-black tree (self-balancing)"
+      "answer": "A red-black tree (self-balancing)",
+      "distractors": [
+        "An Active and an Expired array",
+        "A min-heap (array-based)",
+        "A skip list (probabilistic)"
+      ]
     },
     {
       "id": "p3l1-v2-072",
       "question": "Linux CFS: what key orders the tasks in its red-black tree?",
-      "answer": "vruntime: virtual time spent on the CPU (in ns)"
+      "answer": "vruntime: virtual time spent on the CPU (in ns)",
+      "distractors": [
+        "nice value: the task's static priority (−20 to 19)",
+        "sleep time: time spent blocked (in ms)",
+        "arrival time: when it became ready (in ns)"
+      ]
     },
     {
       "id": "p3l1-v2-073",
       "question": "Linux CFS: which task does it run next?",
-      "answer": "The leftmost node, the one with the smallest vruntime."
+      "answer": "The leftmost node, the one with the smallest vruntime.",
+      "distractors": [
+        "The rightmost node, the one with the largest vruntime.",
+        "The root node, the one with the median vruntime.",
+        "The leftmost node, the one with the highest priority."
+      ]
     },
     {
       "id": "p3l1-v2-074",
       "question": "Linux CFS: when does it preempt the running task?",
-      "answer": "When its vruntime exceeds that of the leftmost task in the tree."
+      "answer": "When its vruntime exceeds that of the leftmost task in the tree.",
+      "distractors": [
+        "When its timeslice expires, as with the O(1) scheduler.",
+        "When its vruntime drops below that of the leftmost task.",
+        "When a task with a higher nice value becomes ready."
+      ]
     },
     {
       "id": "p3l1-v2-075",
       "question": "Linux CFS: how does it account for task priorities (nice values)?",
       "answer": "vruntime advances faster for low priority and slower for high priority.",
-      "memory": "Low priority: the clock runs fast. High priority: the clock runs slow."
+      "memory": "Low priority: the clock runs fast. High priority: the clock runs slow.",
+      "distractors": [
+        "vruntime advances slower for low priority and faster for high priority.",
+        "Each priority level gets its own tree, scanned from highest to lowest.",
+        "High-priority tasks get longer fixed timeslices, as in the O(1) scheduler."
+      ]
     },
     {
       "id": "p3l1-v2-076",
       "question": "Linux CFS: what does it cost to select the next task, and to add a task?",
-      "answer": "Select is O(1) (leftmost node); add is O(log n)."
+      "answer": "Select is O(1) (leftmost node); add is O(log n).",
+      "distractors": [
+        "Select is O(log n) (tree search); add is O(1).",
+        "Both are O(1), as in the O(1) scheduler.",
+        "Select is O(n) (scan the tree); add is O(log n)."
+      ]
     },
     {
       "id": "p3l1-v2-077",
       "question": "In multi-CPU scheduling, what is cache affinity?",
-      "answer": "Keep a task on the same CPU so it keeps running with a hot cache."
+      "answer": "Keep a task on the same CPU so it keeps running with a hot cache.",
+      "distractors": [
+        "Keep a task's memory on the node nearest its CPU so accesses stay local.",
+        "Move a task to the least-loaded CPU so it spends less time in a queue.",
+        "Keep related tasks on different CPUs so they don't evict each other's data."
+      ]
     },
     {
       "id": "p3l1-v2-078",
       "question": "How do multi-CPU schedulers preserve cache affinity?",
-      "answer": "Hierarchically: a top-level load balancer plus a per-CPU scheduler and runqueue."
+      "answer": "Hierarchically: a top-level load balancer plus a per-CPU scheduler and runqueue.",
+      "distractors": [
+        "Centrally: one global runqueue that every CPU pulls its next task from.",
+        "Hierarchically: a per-CPU load balancer plus one global scheduler and runqueue.",
+        "Randomly: each new task picks a CPU at random, which balances load over time."
+      ]
     },
     {
       "id": "p3l1-v2-079",
       "question": "Multi-CPU scheduling: name 2 ways the top-level load balancer decides where tasks should go.",
-      "answer": "Compare queue lengths, or let an idle CPU steal work from others."
+      "answer": "Compare queue lengths, or let an idle CPU steal work from others.",
+      "distractors": [
+        "Compare cache sizes, or let a busy CPU push work to the newest one.",
+        "Compare task priorities, or let one CPU take every new high-priority task.",
+        "Compare memory use, or move tasks to the CPU with the most free RAM."
+      ]
     },
     {
       "id": "p3l1-v2-080",
       "question": "What is a NUMA (non-uniform memory access) platform?",
-      "answer": "Non-Uniform Memory Access: a CPU accesses its local memory node faster than remote ones."
+      "answer": "Non-Uniform Memory Access: a CPU accesses its local memory node faster than remote ones.",
+      "distractors": [
+        "Non-Uniform Memory Access: some addresses are slower because they're backed by disk.",
+        "Non-Uniform Memory Access: each CPU has a different cache size and speed.",
+        "Non-Uniform Memory Access: memory is shared, but one CPU at a time can access it."
+      ]
     },
     {
       "id": "p3l1-v2-081",
       "question": "What is NUMA-aware scheduling?",
-      "answer": "Bind tasks to CPUs close to the memory node holding their state."
+      "answer": "Bind tasks to CPUs close to the memory node holding their state.",
+      "distractors": [
+        "Bind tasks to the CPU with the largest cache, wherever their memory lives.",
+        "Spread each task's memory evenly across nodes to balance bandwidth.",
+        "Move a task's memory to whichever node has the most free space."
+      ]
     },
     {
       "id": "p3l1-v2-083",
       "question": "What is hyperthreading?",
       "answer": "One CPU with multiple register sets (hardware contexts), so switching between threads is very fast.",
-      "memory": "Also called SMT, hardware multithreading, or chip multithreading."
+      "memory": "Also called SMT, hardware multithreading, or chip multithreading.",
+      "distractors": [
+        "Multiple CPUs sharing one register set, so threads can migrate between them quickly.",
+        "One CPU that runs each thread on a separate core, so no switching is needed.",
+        "One CPU with a separate cache per thread, so threads don't evict each other's data."
+      ]
     },
     {
       "id": "p3l1-v2-085",
       "question": "How does the OS see each hyperthread (hardware context)?",
-      "answer": "As a separate virtual CPU."
+      "answer": "As a separate virtual CPU.",
+      "distractors": [
+        "As one CPU with extra registers.",
+        "As a user-level thread library.",
+        "As a separate NUMA memory node."
+      ]
     },
     {
       "id": "p3l1-v2-086",
       "question": "Why can hyperthreading hide memory latency?",
-      "answer": "A hardware switch costs a few cycles while a memory access costs hundreds."
+      "answer": "A hardware switch costs a few cycles while a memory access costs hundreds.",
+      "distractors": [
+        "A hardware switch flushes the cache, so memory is accessed less often.",
+        "A hardware switch costs hundreds of cycles, about the same as a memory access.",
+        "Each hardware context has its own memory controller, so accesses overlap."
+      ]
     },
     {
       "id": "p3l1-v2-087",
       "question": "Fedorova's SMT model as used in the P3L1 lecture: what IPC can one CPU-bound thread reach, and how many cycles does a memory access take?",
-      "answer": "IPC = 1; a memory access takes 4 cycles."
+      "answer": "IPC = 1; a memory access takes 4 cycles.",
+      "distractors": [
+        "IPC = 4; a memory access takes 1 cycle.",
+        "IPC = 1; a memory access takes 100 cycles.",
+        "IPC = 0.25; a memory access takes 4 cycles."
+      ]
     },
     {
       "id": "p3l1-v2-088",
       "question": "Fedorova's SMT model: what happens when 2 CPU-bound threads are co-scheduled on one SMT core?",
-      "answer": "Pipeline contention (each slows down about 2×) and an idle memory controller."
+      "answer": "Pipeline contention (each slows down about 2×) and an idle memory controller.",
+      "distractors": [
+        "Memory contention (each stalls on the other's accesses) and an idle pipeline.",
+        "No contention: each runs at full speed on its own hardware context.",
+        "Pipeline contention (each slows down about 4×) and a saturated memory controller."
+      ]
     },
     {
       "id": "p3l1-v2-089",
       "question": "Fedorova's SMT model: what happens when 2 memory-bound threads are co-scheduled on one SMT core?",
-      "answer": "Wasted, idle CPU cycles."
+      "answer": "Wasted, idle CPU cycles.",
+      "distractors": [
+        "Pipeline contention, each slowing ~2×.",
+        "A fully busy pipeline at IPC 1.",
+        "An idle memory controller."
+      ]
     },
     {
       "id": "p3l1-v2-090",
       "question": "Fedorova's SMT model: what mix of threads is best to co-schedule on one SMT core?",
       "answer": "One CPU-bound thread plus one memory-bound thread.",
-      "memory": "Bingo: both the pipeline and memory stay busy."
+      "memory": "Bingo: both the pipeline and memory stay busy.",
+      "distractors": [
+        "Two CPU-bound threads on the same core.",
+        "Two memory-bound threads on the same core.",
+        "Two threads from one process, sharing data."
+      ]
     },
     {
       "id": "p3l1-v2-091",
       "question": "On a hyperthreaded (SMT) platform, why can't the scheduler use sleep time to tell memory-bound threads from CPU-bound ones?",
-      "answer": "The thread isn't sleeping (it's stalled in the pipeline), and software tracking is too slow."
+      "answer": "The thread isn't sleeping (it's stalled in the pipeline), and software tracking is too slow.",
+      "distractors": [
+        "The thread blocks on every memory access, so each one looks I/O-bound.",
+        "Sleep time is tracked only for processes, not for hardware threads on SMT.",
+        "The thread isn't sleeping (it's stalled in the pipeline), but sampling it often fixes that."
+      ]
     },
     {
       "id": "p3l1-v2-092",
       "question": "What hardware feature helps a scheduler tell CPU-bound threads from memory-bound ones?",
-      "answer": "Hardware counters (cache misses, instructions retired, power, …)"
+      "answer": "Hardware counters (cache misses, instructions retired, power, …)",
+      "distractors": [
+        "TLB statistics (entry count, hit rate, page sizes, …)",
+        "Page-table bits (accessed, dirty, present, …)",
+        "Timer interrupts (ticks per task, sleep time, …)"
+      ]
     },
     {
       "id": "p3l1-v2-094",
       "question": "Why is a single hardware counter, such as last-level-cache misses, ambiguous for classifying a thread?",
-      "answer": "It could mean memory-bound, or just a cold cache after a phase change."
+      "answer": "It could mean memory-bound, or just a cold cache after a phase change.",
+      "distractors": [
+        "It could mean CPU-bound, or just a hot cache after a phase change.",
+        "It could mean I/O-bound, or just a disk read that missed the cache.",
+        "It's counted for the kernel only, so user threads all read as zero."
+      ]
     },
     {
       "id": "p3l1-v2-095",
       "question": "Which metric did Fedorova propose for scheduling threads on SMT (hyperthreaded) platforms?",
       "answer": "CPI (cycles per instruction)",
-      "memory": "Memory-bound = high CPI. CPU-bound = CPI ≈ 1."
+      "memory": "Memory-bound = high CPI. CPU-bound = CPI ≈ 1.",
+      "distractors": [
+        "Sleep time (ms per run)",
+        "LLC misses (per 1000 instructions)",
+        "Context switches (per second)"
+      ]
     },
     {
       "id": "p3l1-v2-096",
       "question": "Fedorova's CPI experiment: what simulated processor and synthetic threads did she use?",
-      "answer": "4 cores × 4 hardware threads = 16 contexts; threads with CPI 1, 6, 11, 16."
+      "answer": "4 cores × 4 hardware threads = 16 contexts; threads with CPI 1, 6, 11, 16.",
+      "distractors": [
+        "4 cores × 4 hardware threads = 16 contexts; threads with CPI 1, 2, 3, 4.",
+        "16 cores × 1 hardware thread = 16 contexts; threads with CPI 1, 6, 11, 16.",
+        "2 cores × 8 hardware threads = 16 contexts; threads with IPC 1, 6, 11, 16."
+      ]
     },
     {
       "id": "p3l1-v2-097",
       "question": "Fedorova's CPI experiment: which assignments of threads to cores gave high total IPC?",
-      "answer": "Mixed CPI values on each core."
+      "answer": "Mixed CPI values on each core.",
+      "distractors": [
+        "The same CPI value on each core.",
+        "Only low-CPI threads on every core.",
+        "One thread per core, the rest idle."
+      ]
     },
     {
       "id": "p3l1-v2-098",
       "question": "Fedorova's CPI experiment: why does CPI turn out not to be a useful scheduling metric in practice?",
-      "answer": "Real benchmark workloads have CPI values clustered together, not spread out."
+      "answer": "Real benchmark workloads have CPI values clustered together, not spread out.",
+      "distractors": [
+        "Real benchmark workloads change CPI every few instructions, too fast to track.",
+        "Real schedulers can't migrate threads between cores quickly enough to use it.",
+        "Measuring CPI per thread slows each thread more than the mixing gains."
+      ]
     },
     {
       "id": "p3l1-v2-099",
       "question": "What lasting scheduling lesson comes from Fedorova's CPI work?",
-      "answer": "Schedulers should consider resource contention, not just load balance."
+      "answer": "Schedulers should consider resource contention, not just load balance.",
+      "distractors": [
+        "Schedulers should consider load balance, not resource contention.",
+        "Schedulers should consider CPI alone, not any other counter.",
+        "Schedulers should consider sleep time, not hardware counters."
+      ]
     },
     {
       "id": "p3l1-v2-100",
       "question": "Follow-up work to Fedorova's: which shared resource matters most for contention between co-scheduled threads?",
-      "answer": "The last-level cache (LLC)"
+      "answer": "The last-level cache (LLC)",
+      "distractors": [
+        "The L1 instruction cache (L1i)",
+        "The translation lookaside buffer (TLB)",
+        "The branch target buffer (BTB)"
+      ]
     },
     {
       "id": "p3l1-v2-101",
       "question": "Lecture example: 2 CPU-bound tasks of 10 s each, context switch 0.1 s, round robin. Compared with a 1 s timeslice, which metrics get better with a 5 s timeslice, and which gets worse?",
       "answer": "Throughput and average completion time get better; average wait time gets worse.",
-      "memory": "Fewer switches = less overhead. CPU-bound users don't notice wait time, so long slices win."
+      "memory": "Fewer switches = less overhead. CPU-bound users don't notice wait time, so long slices win.",
+      "distractors": [
+        "Average wait time gets better; throughput and average completion time get worse.",
+        "Throughput gets better; average wait time and completion time get worse.",
+        "All three get better, since there are fewer context switches."
+      ]
     },
     {
       "id": "p3l1-v2-102",
       "question": "Lecture example: 2 CPU-bound tasks of 10 s each, context switch 0.1 s. Which timeslice gives the best throughput and average completion time, and what does it cost?",
       "answer": "An infinite timeslice (no preemption, like FCFS). It gives the worst average wait time.",
-      "memory": "1 s: completion 21.35 s; 5 s: 17.75 s; ∞: 15.05 s."
+      "memory": "1 s: completion 21.35 s; 5 s: 17.75 s; ∞: 15.05 s.",
+      "distractors": [
+        "A 1 s timeslice (frequent preemption). It costs the most context-switch overhead.",
+        "An infinite timeslice (no preemption, like FCFS). It gives the worst throughput.",
+        "A timeslice equal to the context-switch time. It costs half the CPU in overhead."
+      ]
     },
     {
       "id": "p3l1-v2-103",
       "question": "Lecture example: T1 is CPU-bound and T2 is I/O-bound (an I/O after every 1 s of CPU; the I/O takes 0.5 s); each needs 10 s of CPU; a context switch costs 0.1 s. Which is better for throughput and wait time: a 1 s or a 5 s timeslice?",
       "answer": "1 s. With 5 s, T2 waits behind T1's long slice and its I/O device sits idle.",
-      "memory": "1 s: throughput 0.091/s, wait 0.55 s. 5 s: throughput 0.082/s, wait 2.55 s."
+      "memory": "1 s: throughput 0.091/s, wait 0.55 s. 5 s: throughput 0.082/s, wait 2.55 s.",
+      "distractors": [
+        "5 s. With 1 s, the extra context switches cost more than T2's I/O gains.",
+        "5 s. With 1 s, T2's I/O is cut off before it finishes, so the device idles.",
+        "1 s. With 5 s, T1 waits behind T2's long I/O and the CPU sits idle."
+      ]
     },
     {
       "id": "p3l1-v2-104",
       "question": "Why does a multi-level feedback queue give its lower (more CPU-bound) levels longer timeslices?",
       "answer": "CPU-bound tasks gain nothing from preemption; longer slices cut context-switch overhead and raise throughput.",
-      "memory": "Top = I/O-bound, short slice, checked first. Bottom = CPU-bound, long slice (FCFS)."
+      "memory": "Top = I/O-bound, short slice, checked first. Bottom = CPU-bound, long slice (FCFS).",
+      "distractors": [
+        "CPU-bound tasks have the highest priority; longer slices let them finish before interactive tasks arrive.",
+        "CPU-bound tasks block often for I/O; longer slices let them finish each burst without being preempted.",
+        "Lower levels hold more tasks; longer slices make sure each one gets a fair share of the CPU per round."
+      ]
     },
     {
       "id": "p3l1-v2-105",
       "question": "Contrast how MLFQ and the Linux O(1) scheduler assign timeslices to interactive tasks.",
       "answer": "MLFQ gives interactive (top-level) tasks the shortest slices; O(1) gives interactive (high-priority) tasks the longest slices.",
-      "memory": "Both borrow feedback; they disagree on who gets the long slice."
+      "memory": "Both borrow feedback; they disagree on who gets the long slice.",
+      "distractors": [
+        "MLFQ gives interactive (top-level) tasks the longest slices; O(1) gives interactive (high-priority) tasks the shortest slices.",
+        "MLFQ gives interactive (top-level) tasks the shortest slices; O(1) gives interactive (high-priority) tasks the shortest too.",
+        "MLFQ gives interactive (top-level) tasks the longest slices; O(1) gives interactive (high-priority) tasks the longest too."
+      ]
     },
     {
       "id": "p3l1-v2-106",
       "question": "Linux O(1) scheduler: why could an interactive task wait an unpredictably long time?",
       "answer": "Once it used up its timeslice it went to the Expired array and couldn't run until every task in the Active array finished its slice.",
-      "memory": "That jitter (Skype, streaming, gaming) motivated CFS."
+      "memory": "That jitter (Skype, streaming, gaming) motivated CFS.",
+      "distractors": [
+        "Once it slept for I/O it went to the Expired array and couldn't run until every task in the Active array finished its slice.",
+        "Once it used up its timeslice its priority dropped by 5, and it couldn't run until every higher-priority task finished.",
+        "Once it used up its timeslice it went to the back of one FIFO queue and waited behind every CPU-bound task."
+      ]
     },
     {
       "id": "p3l1-v2-107",
       "question": "Besides jitter, what guarantee did the Linux O(1) scheduler lack that CFS was designed to give?",
-      "answer": "Fairness: over an interval, each task should run for time proportional to its priority."
+      "answer": "Fairness: over an interval, each task should run for time proportional to its priority.",
+      "distractors": [
+        "Fairness: over an interval, each task should run for exactly the same time, whatever its priority.",
+        "Scalability: selecting a task should take constant time, whatever the number of tasks.",
+        "Real-time: high-priority tasks should meet hard deadlines set by the application."
+      ]
     },
     {
       "id": "p3l1-v2-108",
       "question": "Linux CFS: the running task's vruntime is still smaller than the leftmost task's vruntime. What happens?",
-      "answer": "It keeps running. CFS preempts only once the running task's vruntime passes the leftmost task's."
+      "answer": "It keeps running. CFS preempts only once the running task's vruntime passes the leftmost task's.",
+      "distractors": [
+        "It's preempted. CFS swaps tasks at the end of each fixed timeslice, whatever their vruntimes.",
+        "It keeps running. CFS preempts only when the running task blocks or a higher-priority task arrives.",
+        "It's preempted. CFS runs the leftmost task next, so the running task yields to it right away."
+      ]
     },
     {
       "id": "p3l1-v2-109",
       "question": "What is the goal of the scheduler Fedorova argues for on chip-multithreaded (SMT) processors?",
       "answer": "Maximize total system throughput (aggregate IPC) by co-scheduling threads that don't contend for the same core resources, keeping every pipeline busy.",
-      "memory": "Mix CPU-bound (low CPI) and memory-bound (high CPI) threads on each core."
+      "memory": "Mix CPU-bound (low CPI) and memory-bound (high CPI) threads on each core.",
+      "distractors": [
+        "Maximize total system throughput (aggregate IPC) by co-scheduling similar threads on each core, so their resource needs line up.",
+        "Minimize each thread's wait time by spreading threads evenly across cores, so no hardware context ever sits idle.",
+        "Maximize cache affinity by keeping each thread on the core whose cache already holds its working set, avoiding migrations."
+      ]
     },
     {
       "id": "p3l1-v2-110",
       "question": "Fedorova's CPI experiment ran on 4 cores, each 4-way multithreaded. What is the maximum aggregate IPC, and why?",
-      "answer": "4: each core can complete at most 1 instruction per cycle."
+      "answer": "4: each core can complete at most 1 instruction per cycle.",
+      "distractors": [
+        "16: each hardware thread can complete 1 instruction per cycle.",
+        "1: the shared memory controller allows 1 instruction per cycle.",
+        "8: each core can complete 2 instructions per cycle."
+      ]
     },
     {
       "id": "p3l1-v2-111",
       "question": "Name hardware counters a scheduler can read to judge whether a thread is CPU-bound or memory-bound.",
       "answer": "Cache misses (L1, L2, last-level), instructions retired (giving IPC/CPI), cycles, and power/energy use.",
-      "memory": "Real schedulers combine several counters with models trained on known workloads."
+      "memory": "Real schedulers combine several counters with models trained on known workloads.",
+      "distractors": [
+        "Page faults (minor, major), context switches (voluntary, forced), sleep time, and nice values.",
+        "Interrupts (timer, device), system calls per second, runqueue length, and open files.",
+        "Run time (user, system), resident pages, open file count, and scheduling priority."
+      ]
     },
     {
       "id": "p3l1-v2-112",
       "question": "Why didn't Fedorova use a real CPU for her CPI experiment?",
       "answer": "Real CPUs had no CPI counter, and computing 1/IPC in software is too slow for scheduling decisions, so she simulated one.",
-      "memory": "Hoped hardware designers would add a CPI counter if it proved useful."
+      "memory": "Hoped hardware designers would add a CPI counter if it proved useful.",
+      "distractors": [
+        "Real CPUs lacked SMT at the time, so no real machine could run several hardware threads per core.",
+        "Real CPUs had a CPI counter, but reading it required a reboot, so she simulated one instead.",
+        "Real CPUs had a CPI counter, but threads couldn't be pinned to specific cores, so she simulated one."
+      ]
     }
   ]
 }

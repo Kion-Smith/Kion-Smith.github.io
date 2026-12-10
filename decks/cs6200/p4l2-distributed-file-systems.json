@@ -5,397 +5,782 @@
     {
       "id": "p4l2-v2-001",
       "question": "What is a distributed file system (DFS)?",
-      "answer": "A file system where multiple machines deliver the service, e.g., a client caching data and a remote server storing it."
+      "answer": "A file system where multiple machines deliver the service, e.g., a client caching data and a remote server storing it.",
+      "distractors": [
+        "A file system that splits each file into blocks spread across several local disks in one machine for speed.",
+        "A file system that a single server exports, which clients reach only by downloading whole files over FTP.",
+        "A file system kept in memory and replicated on every machine, with no server storing the data on disk."
+      ]
     },
     {
       "id": "p4l2-v2-002",
       "question": "What OS interface hides a distributed file system from applications?",
-      "answer": "The Virtual File System (VFS)"
+      "answer": "The Virtual File System (VFS)",
+      "distractors": [
+        "The Network File System (NFS)",
+        "The Remote Procedure Call layer",
+        "The generic block layer"
+      ]
     },
     {
       "id": "p4l2-v2-003",
       "question": "Name the 4 distributed file system (DFS) distribution models.",
-      "answer": "Client/server on different machines, a replicated server, a partitioned server, and peer-to-peer."
+      "answer": "Client/server on different machines, a replicated server, a partitioned server, and peer-to-peer.",
+      "distractors": [
+        "Client/server on one machine, a cached server, a mirrored client, and master/slave.",
+        "Client/server on different machines, a journaled server, a cached client, and peer-to-peer.",
+        "A replicated server, a partitioned server, a stateless server, and a stateful server."
+      ]
     },
     {
       "id": "p4l2-v2-004",
       "question": "In a distributed file system, what is a replicated file server?",
       "answer": "Every server machine holds all the files.",
-      "memory": "Replicate = photocopies everywhere. Partition = split the pile."
+      "memory": "Replicate = photocopies everywhere. Partition = split the pile.",
+      "distractors": [
+        "Each server holds a different subset of the files.",
+        "One primary server holds all files; others cache them.",
+        "Every client keeps a full copy of the files."
+      ]
     },
     {
       "id": "p4l2-v2-005",
       "question": "In a distributed file system, what is a partitioned file server?",
-      "answer": "Each server machine holds a different subset of the files."
+      "answer": "Each server machine holds a different subset of the files.",
+      "distractors": [
+        "Every server machine holds a full copy of all the files.",
+        "One server holds the files, and the others hold only metadata.",
+        "Each client machine holds the subset of files it uses most."
+      ]
     },
     {
       "id": "p4l2-v2-006",
       "question": "Why is a partitioned distributed file system more scalable than a replicated one?",
-      "answer": "To store more files you add machines; replicas are limited by one machine's disk."
+      "answer": "To store more files you add machines; replicas are limited by one machine's disk.",
+      "distractors": [
+        "Each partition is replicated, so a failure doesn't reduce the total storage.",
+        "Partitions need no coordination, so a write to any file stays on the client.",
+        "Clients cache whole partitions, so servers handle fewer requests per file."
+      ]
     },
     {
       "id": "p4l2-v2-007",
       "question": "In a peer-to-peer distributed file system, who stores and serves files?",
-      "answer": "All nodes; there is no client/server distinction."
+      "answer": "All nodes; there is no client/server distinction.",
+      "distractors": [
+        "One elected node; the others only cache files.",
+        "A central server; the peers just route requests.",
+        "Only the nodes that created each file."
+      ]
     },
     {
       "id": "p4l2-v2-008",
       "question": "Remote file access: what is the upload/download model?",
-      "answer": "The client downloads the whole file, works on it locally, then uploads it (like FTP or SVN)."
+      "answer": "The client downloads the whole file, works on it locally, then uploads it (like FTP or SVN).",
+      "distractors": [
+        "Every read and write goes to the server, with no client caching (like a network disk).",
+        "The client caches blocks and interacts with the server to share updates (like NFS).",
+        "The client downloads only the blocks it touches, then writes them back on close (like Sprite)."
+      ]
     },
     {
       "id": "p4l2-v2-009",
       "question": "What is the main benefit of the upload/download model of remote file access?",
-      "answer": "All operations run locally, so they're fast."
+      "answer": "All operations run locally, so they're fast.",
+      "distractors": [
+        "The server keeps full control of the file.",
+        "Only changed blocks transfer to the server.",
+        "Clients see each other's writes immediately."
+      ]
     },
     {
       "id": "p4l2-v2-010",
       "question": "Name 2 downsides of the upload/download model of remote file access.",
-      "answer": "The whole file transfers even for a small change, and the server loses control over the file."
+      "answer": "The whole file transfers even for a small change, and the server loses control over the file.",
+      "distractors": [
+        "Every read and write pays network latency, and the server becomes overloaded as clients grow.",
+        "The server must track every client's state, and recovery after a crash becomes complex.",
+        "Clients can't work offline, and file locks must be renewed through short-lived leases."
+      ]
     },
     {
       "id": "p4l2-v2-011",
       "question": "Remote file access: what is true remote file access?",
-      "answer": "Every read and write goes to the server; there is no client caching."
+      "answer": "Every read and write goes to the server; there is no client caching.",
+      "distractors": [
+        "The client downloads the whole file, works on it locally, then uploads it.",
+        "The client caches blocks and interacts with the server to share updates.",
+        "The client mounts the server's disk directly and bypasses the server's OS."
+      ]
     },
     {
       "id": "p4l2-v2-012",
       "question": "What is the main benefit of true remote file access?",
-      "answer": "The server has full control and knowledge, so consistency is easy."
+      "answer": "The server has full control and knowledge, so consistency is easy.",
+      "distractors": [
+        "Operations run locally, so they're fast and the network is unused.",
+        "Only changed blocks move, so little data crosses the network.",
+        "Clients can work offline and sync their changes when reconnected."
+      ]
     },
     {
       "id": "p4l2-v2-013",
       "question": "Name 2 downsides of true remote file access.",
-      "answer": "Network latency on every operation, and the server overloads (poor scalability)."
+      "answer": "Network latency on every operation, and the server overloads (poor scalability).",
+      "distractors": [
+        "The whole file transfers for each change, and the server loses control over it.",
+        "Clients see stale data for up to 30 s, and directories can't be cached.",
+        "Recovery after a server crash is complex, and locks need leases."
+      ]
     },
     {
       "id": "p4l2-v2-014",
       "question": "DFS design: what is the practical middle ground between upload/download and true remote file access?",
-      "answer": "Clients cache blocks (and prefetch), and interact with the server to share updates and invalidations."
+      "answer": "Clients cache blocks (and prefetch), and interact with the server to share updates and invalidations.",
+      "distractors": [
+        "Clients download whole files on open and upload them on close, with no server interaction in between.",
+        "Clients send every operation to the server, which batches them to reduce the number of disk accesses.",
+        "Clients store files on local disk only and replicate them to peers when the network is idle."
+      ]
     },
     {
       "id": "p4l2-v2-015",
       "question": "DFS design: what does the middle-ground model (client caching plus server coordination) cost?",
-      "answer": "A more complex server (it must keep state) and different sharing semantics for clients."
+      "answer": "A more complex server (it must keep state) and different sharing semantics for clients.",
+      "distractors": [
+        "A simpler server (it keeps no state), but every access pays network latency and the server overloads.",
+        "A slower client (it can't cache data), and the server loses control over files after they're downloaded.",
+        "More network traffic (whole files move on every open), and identical semantics to a local file system."
+      ]
     },
     {
       "id": "p4l2-v2-016",
       "question": "In a distributed file system, what is a stateless file server?",
       "answer": "It keeps no client or file-access info; each request is self-contained (file, offset, data).",
-      "memory": "Stateless = a goldfish: no memory, so each request must say everything."
+      "memory": "Stateless = a goldfish: no memory, so each request must say everything.",
+      "distractors": [
+        "It keeps per-client state but stores it on disk, so it can recover it after a crash before serving requests.",
+        "It keeps each file's state only in memory, so a crash loses data but requests stay self-contained.",
+        "It doesn't store any files; it forwards each request to whichever server holds the file at the time."
+      ]
     },
     {
       "id": "p4l2-v2-017",
       "question": "What is the biggest drawback of a stateless file server?",
-      "answer": "It can't support caching with consistency."
+      "answer": "It can't support caching with consistency.",
+      "distractors": [
+        "It's slow to recover after a crash.",
+        "It can't serve more than one client.",
+        "It can't serve files larger than one block."
+      ]
     },
     {
       "id": "p4l2-v2-018",
       "question": "What is the biggest benefit of a stateless file server?",
-      "answer": "Easy failure recovery: just restart it."
+      "answer": "Easy failure recovery: just restart it.",
+      "distractors": [
+        "Strong consistency for cached blocks.",
+        "Support for file locking and leases.",
+        "Smaller, cheaper request messages."
+      ]
     },
     {
       "id": "p4l2-v2-019",
       "question": "Name 3 things a stateful file server makes possible.",
-      "answer": "Caching with consistency, locking, and incremental operations (\"read the next KB\")."
+      "answer": "Caching with consistency, locking, and incremental operations (\"read the next KB\").",
+      "distractors": [
+        "Easy failure recovery (just restart), smaller requests, and no per-client memory on the server.",
+        "Stateless clients, immutable files, and no network traffic for cached reads.",
+        "Peer-to-peer storage, file partitioning, and replication without any coordination."
+      ]
     },
     {
       "id": "p4l2-v2-020",
       "question": "What are the costs of a stateful file server?",
-      "answer": "Complex failure recovery (checkpoint/rebuild state) and runtime overhead for consistency protocols."
+      "answer": "Complex failure recovery (checkpoint/rebuild state) and runtime overhead for consistency protocols.",
+      "distractors": [
+        "Larger request messages (each carries the full file and offset), and no support for client caching.",
+        "Simple recovery but no locking support, and higher latency on every read for clients.",
+        "Lower scalability (each client gets its own server process), and no support for directories."
+      ]
     },
     {
       "id": "p4l2-v2-021",
       "question": "Distributed file system cache coherence: what are the 2 kinds of triggers?",
-      "answer": "Client-driven (the client checks) or server-driven (the server notifies)."
+      "answer": "Client-driven (the client checks) or server-driven (the server notifies).",
+      "distractors": [
+        "Write-driven (on every write) or read-driven (on every read).",
+        "Time-driven (every 30 s) or size-driven (every 4 KB).",
+        "Lock-driven (on acquire) or close-driven (on close)."
+      ]
     },
     {
       "id": "p4l2-v2-022",
       "question": "Why don't distributed file systems update or invalidate caches on every write, as SMP caches do?",
-      "answer": "Network latency and costs are too high, and it's often unnecessary."
+      "answer": "Network latency and costs are too high, and it's often unnecessary.",
+      "distractors": [
+        "File systems have no concept of a cache line, so invalidations can't be addressed.",
+        "DFS caches are read-only, so writes can't make them inconsistent.",
+        "Disks are slower than networks, so disk writes dominate the cost."
+      ]
     },
     {
       "id": "p4l2-v2-023",
       "question": "Name 3 places file blocks can be cached in a distributed file system.",
-      "answer": "Client memory, client local disk/SSD, and server memory."
+      "answer": "Client memory, client local disk/SSD, and server memory.",
+      "distractors": [
+        "CPU registers, the TLB, and the server's disk controller.",
+        "Client memory, the network switch, and the server's disk.",
+        "The client's L1 cache, the NIC buffer, and server swap."
+      ]
     },
     {
       "id": "p4l2-v2-024",
       "question": "In a distributed file system, when is the server's buffer cache less useful?",
-      "answer": "When many clients' requests interleave (poor locality)."
+      "answer": "When many clients' requests interleave (poor locality).",
+      "distractors": [
+        "When clients cache aggressively, so the server sees each block once.",
+        "When files are large, so blocks are evicted before reuse.",
+        "When the server is stateless, so it can't keep a cache."
+      ]
     },
     {
       "id": "p4l2-v2-025",
       "question": "What are UNIX file-sharing semantics?",
-      "answer": "Every write is immediately visible to all readers."
+      "answer": "Every write is immediately visible to all readers.",
+      "distractors": [
+        "Writes become visible to others when the file is closed.",
+        "Writes become visible to others after a fixed interval.",
+        "Files can't be modified after they're first created."
+      ]
     },
     {
       "id": "p4l2-v2-026",
       "question": "What are session file-sharing semantics?",
       "answer": "Write back on close; check for a newer version on open.",
-      "memory": "Session = check out a library book (open), return it with changes (close)."
+      "memory": "Session = check out a library book (open), return it with changes (close).",
+      "distractors": [
+        "Every write is immediately visible to all readers.",
+        "Write back and invalidate at fixed intervals (leases).",
+        "Writes are grouped into atomic, all-or-nothing units."
+      ]
     },
     {
       "id": "p4l2-v2-027",
       "question": "What are the downsides of session file-sharing semantics?",
-      "answer": "Bad for concurrent sharing, and long inconsistency if files stay open."
+      "answer": "Bad for concurrent sharing, and long inconsistency if files stay open.",
+      "distractors": [
+        "High network cost, since every write goes to the server.",
+        "Clients can't cache files, so every read is remote.",
+        "Files can't be changed after they're first closed."
+      ]
     },
     {
       "id": "p4l2-v2-028",
       "question": "What are periodic-update file-sharing semantics?",
-      "answer": "The client writes back and the server sends invalidations at intervals (a time-bounded lease)."
+      "answer": "The client writes back and the server sends invalidations at intervals (a time-bounded lease).",
+      "distractors": [
+        "Every write is immediately visible to all readers, with the server pushing each update as it happens.",
+        "The client writes back when the file is closed, and checks for a newer version each time it's opened.",
+        "The client caches a file until it's deleted, then the server sends an invalidation to every reader."
+      ]
     },
     {
       "id": "p4l2-v2-029",
       "question": "Besides UNIX, session, and periodic semantics, name 2 other file-sharing semantics.",
-      "answer": "Immutable files (never modified; e.g., photo uploads) and transactions (atomic groups of changes)."
+      "answer": "Immutable files (never modified; e.g., photo uploads) and transactions (atomic groups of changes).",
+      "distractors": [
+        "Write-through files (every write goes to the server) and leases (time-bounded locks on whole files).",
+        "Snapshot files (copied on every open) and journals (logs of every write, replayed after a crash).",
+        "Append-only files (writes only at the end) and versions (each close creates a new numbered copy)."
+      ]
     },
     {
       "id": "p4l2-v2-030",
       "question": "Besides periodic updates, what explicit operations can a distributed file system offer clients?",
-      "answer": "flush (push updates) and sync (pull the server's state)."
+      "answer": "flush (push updates) and sync (pull the server's state).",
+      "distractors": [
+        "lock (take a lease) and unlock (release the lease).",
+        "open (fetch the file) and close (upload the file).",
+        "invalidate (drop the cache) and refresh (refetch it)."
+      ]
     },
     {
       "id": "p4l2-v2-031",
       "question": "Lecture quiz: a distributed file system uses server-driven invalidation and session semantics. What per-file state should the server keep?",
-      "answer": "Readers, current writers (possibly many, since sessions can overlap), and a version number."
+      "answer": "Readers, current writers (possibly many, since sessions can overlap), and a version number.",
+      "distractors": [
+        "Readers only (writers update the file on close), plus a lease expiry time for each reader.",
+        "The current writer only (at most one at a time), plus each client's cached blocks.",
+        "Each client's dirty blocks with their timestamps, plus a lock owner for the file."
+      ]
     },
     {
       "id": "p4l2-v2-032",
       "question": "Why treat directories differently from regular files in a distributed file system?",
-      "answer": "They have different access patterns (sharing, lifetime, size, frequency)."
+      "answer": "They have different access patterns (sharing, lifetime, size, frequency).",
+      "distractors": [
+        "They're larger than regular files, so they can't fit in a client's cache.",
+        "They can only be changed by the server, so clients don't need to cache them.",
+        "They're stored in the superblock, so they bypass the server's buffer cache."
+      ]
     },
     {
       "id": "p4l2-v2-033",
       "question": "Distributed file service: name 3 benefits of replicating files across servers.",
-      "answer": "Load balancing, availability, and fault tolerance."
+      "answer": "Load balancing, availability, and fault tolerance.",
+      "distractors": [
+        "Lower write cost, more capacity, and simpler recovery.",
+        "More total capacity, simple writes, and locality.",
+        "Lower latency, simpler servers, and smaller disks."
+      ]
     },
     {
       "id": "p4l2-v2-034",
       "question": "Distributed file service: what is the main downside of replication?",
-      "answer": "Writes are complex: every replica must stay consistent."
+      "answer": "Writes are complex: every replica must stay consistent.",
+      "distractors": [
+        "Total capacity is limited by a single machine's disk.",
+        "A failed server loses its share of the files.",
+        "Hot files create hotspots on a single server."
+      ]
     },
     {
       "id": "p4l2-v2-035",
       "question": "Name 2 ways to handle writes in a replicated distributed file system.",
-      "answer": "Write to all replicas synchronously (slow), or write to one and propagate in the background (resolve conflicts, e.g., by voting)."
+      "answer": "Write to all replicas synchronously (slow), or write to one and propagate in the background (resolve conflicts, e.g., by voting).",
+      "distractors": [
+        "Write to the client's cache only and push changes on close (fast), or write to the primary server and let clients pull updates periodically (simple).",
+        "Write to one replica and wait for it to finish (slow), or lock the file on every replica and write to them one after another (consistent but simple).",
+        "Write to a random replica (fast), or write to the least-loaded replica and skip the others until the next nightly backup (resolves conflicts by recency)."
+      ]
     },
     {
       "id": "p4l2-v2-036",
       "question": "Distributed file service: name 3 benefits of partitioning files across servers.",
-      "answer": "Availability, scalability in total size, and simple writes (localized to one machine)."
+      "answer": "Availability, scalability in total size, and simple writes (localized to one machine).",
+      "distractors": [
+        "Fault tolerance, load balancing, and simple writes (every replica gets each write).",
+        "Availability, scalability in total size, and simple recovery (any server can take over).",
+        "Locality, lower latency, and consistent caching (the server tracks every reader)."
+      ]
     },
     {
       "id": "p4l2-v2-037",
       "question": "Distributed file service: name 2 downsides of partitioning.",
-      "answer": "A failure loses that partition's files, and hot files create hotspots."
+      "answer": "A failure loses that partition's files, and hot files create hotspots.",
+      "distractors": [
+        "Writes are complex, and total capacity is limited to one machine's disk.",
+        "Every server must store every file, and reads can't be balanced.",
+        "Clients need a registry, and directory lookups must go to every server."
+      ]
     },
     {
       "id": "p4l2-v2-038",
       "question": "How are replication and partitioning combined in a distributed file service?",
-      "answer": "Partition the files, then replicate each partition (e.g., more replicas for hot or read-only files)."
+      "answer": "Partition the files, then replicate each partition (e.g., more replicas for hot or read-only files).",
+      "distractors": [
+        "Replicate the files, then partition each replica (e.g., fewer partitions for hot or read-only files).",
+        "Partition the clients, then replicate each client's cache (e.g., more caches for hot files).",
+        "Alternate them over time: partition during the day and replicate at night (e.g., for backups)."
+      ]
     },
     {
       "id": "p4l2-v2-039",
       "question": "Lecture quiz: 3 server machines, each able to hold 100 files. How many files can the DFS store if it's replicated, and if it's partitioned?",
-      "answer": "Replicated: 100 files. Partitioned: 300 files."
+      "answer": "Replicated: 100 files. Partitioned: 300 files.",
+      "distractors": [
+        "Replicated: 300 files. Partitioned: 100 files.",
+        "Replicated: 100 files. Partitioned: 100 files.",
+        "Replicated: 300 files. Partitioned: 300 files."
+      ]
     },
     {
       "id": "p4l2-v2-040",
       "question": "Lecture quiz: 3 server machines, each able to hold 100 files. If one machine fails, what percentage of files is lost if the DFS is replicated, and if it's partitioned?",
-      "answer": "Replicated: 0%. Partitioned: 33%."
+      "answer": "Replicated: 0%. Partitioned: 33%.",
+      "distractors": [
+        "Replicated: 33%. Partitioned: 0%.",
+        "Replicated: 0%. Partitioned: 0%.",
+        "Replicated: 33%. Partitioned: 33%."
+      ]
     },
     {
       "id": "p4l2-v2-042",
       "question": "What path does an NFS file request take?",
-      "answer": "App → VFS → NFS client → RPC → NFS server → server VFS → local file system."
+      "answer": "App → VFS → NFS client → RPC → NFS server → server VFS → local file system.",
+      "distractors": [
+        "App → NFS client → VFS → RPC → server VFS → NFS server → local file system.",
+        "App → VFS → RPC → NFS client → NFS server → local file system → server VFS.",
+        "App → NFS client → RPC → local file system → NFS server → server VFS → disk."
+      ]
     },
     {
       "id": "p4l2-v2-043",
       "question": "What is an NFS file handle?",
-      "answer": "A byte sequence encoding the server machine and local file info, returned on open."
+      "answer": "A byte sequence encoding the server machine and local file info, returned on open.",
+      "distractors": [
+        "A file descriptor number that the client's kernel assigns when the file is first opened.",
+        "A lease the server grants that lets the client cache a file for a fixed period of time.",
+        "A full path name that the client sends with each request so the server can find the file."
+      ]
     },
     {
       "id": "p4l2-v2-044",
       "question": "What makes an NFS file handle stale?",
-      "answer": "The file on the server was removed (or the server died)."
+      "answer": "The file on the server was removed (or the server died).",
+      "distractors": [
+        "The client hasn't used the file for more than 30 seconds.",
+        "The client's lease on the file has expired.",
+        "Another client opened the file for writing."
+      ]
     },
     {
       "id": "p4l2-v2-045",
       "question": "How does NFS carry file data in its RPCs?",
-      "answer": "Writes: data inside the RPC request. Reads: data in the RPC result."
+      "answer": "Writes: data inside the RPC request. Reads: data in the RPC result.",
+      "distractors": [
+        "Writes: data in the RPC result. Reads: data inside the RPC request.",
+        "Both: data goes through a separate shared-memory channel.",
+        "Writes: data in a follow-up RPC. Reads: data in a callback RPC."
+      ]
     },
     {
       "id": "p4l2-v2-046",
       "question": "Which NFS version is stateless by specification, and which is stateful?",
-      "answer": "v3 is stateless (by spec); v4 is stateful."
+      "answer": "v3 is stateless (by spec); v4 is stateful.",
+      "distractors": [
+        "v3 is stateful (by spec); v4 is stateless.",
+        "Both v3 and v4 are stateless by spec.",
+        "Both v3 and v4 are stateful by spec."
+      ]
     },
     {
       "id": "p4l2-v2-047",
       "question": "Does NFSv3 support caching and locking?",
-      "answer": "In practice yes, through extra modules, despite the stateless spec."
+      "answer": "In practice yes, through extra modules, despite the stateless spec.",
+      "distractors": [
+        "No. A stateless server can't support either one in any form.",
+        "Caching yes, through session semantics; locking isn't supported.",
+        "Locking yes, through leases; caching isn't supported."
+      ]
     },
     {
       "id": "p4l2-v2-048",
       "question": "What caching semantics does NFS use for files that aren't concurrently shared?",
-      "answer": "Session semantics: flush on close, check on open."
+      "answer": "Session semantics: flush on close, check on open.",
+      "distractors": [
+        "UNIX semantics: every write visible at once.",
+        "Periodic semantics: write back every 30 s.",
+        "Immutable semantics: files can't be changed."
+      ]
     },
     {
       "id": "p4l2-v2-049",
       "question": "By default, how often does an NFS client check with the server for updates, for regular files and for directories?",
       "answer": "3 s for regular files; 30 s for directories.",
-      "memory": "Directories change less often, and their changes are easier to merge."
+      "memory": "Directories change less often, and their changes are easier to merge.",
+      "distractors": [
+        "30 s for regular files; 3 s for directories.",
+        "3 s for both regular files and directories.",
+        "30 s for both regular files and directories."
+      ]
     },
     {
       "id": "p4l2-v2-050",
       "question": "Lecture quiz: which file-sharing semantics does NFS provide: UNIX, session, periodic, immutable, or neither?",
-      "answer": "Neither purely session nor purely periodic; it depends on configuration."
+      "answer": "Neither purely session nor purely periodic; it depends on configuration.",
+      "distractors": [
+        "Purely UNIX: every write is immediately visible to every client.",
+        "Purely session: flush on close and check on open, with no timers.",
+        "Purely periodic: write back every 30 s, whatever the configuration."
+      ]
     },
     {
       "id": "p4l2-v2-051",
       "question": "What is NFSv4 delegation?",
-      "answer": "The server gives a client full rights to manage a file for a period (no update checks)."
+      "answer": "The server gives a client full rights to manage a file for a period (no update checks).",
+      "distractors": [
+        "The server forwards a client's requests to another server that holds the file for a period.",
+        "The client delegates its writes to the server, which batches them every 30 seconds.",
+        "The server gives a client a read-only copy that it must recheck every 3 seconds."
+      ]
     },
     {
       "id": "p4l2-v2-052",
       "question": "How does NFS implement file locks?",
       "answer": "Leases: a lock is valid for a time period and must be released or renewed.",
-      "memory": "A lease is like a hotel keycard: it expires unless you renew it."
+      "memory": "A lease is like a hotel keycard: it expires unless you renew it.",
+      "distractors": [
+        "Mutexes kept by the server: a lock is held until the client explicitly releases it.",
+        "Tokens passed between clients: the holder hands the lock to the next client in line.",
+        "Version numbers: a write succeeds only if the file's version hasn't changed since read."
+      ]
     },
     {
       "id": "p4l2-v2-053",
       "question": "Why does NFS use lease-based locks?",
-      "answer": "If a client fails, the lease expires and the lock can be reassigned."
+      "answer": "If a client fails, the lease expires and the lock can be reassigned.",
+      "distractors": [
+        "Leases are faster to grant than mutexes, so locking costs fewer RPCs per write.",
+        "Leases let several clients hold a write lock at once, which improves concurrency.",
+        "Leases are required by the stateless NFSv3 spec, which can't track any lock owner."
+      ]
     },
     {
       "id": "p4l2-v2-055",
       "question": "What was the Sprite file system?",
-      "answer": "A research DFS at UC Berkeley, designed from real file-access traces."
+      "answer": "A research DFS at UC Berkeley, designed from real file-access traces.",
+      "distractors": [
+        "A commercial DFS from Sun, designed to run on top of SunRPC.",
+        "A research DFS at Carnegie Mellon, designed for mobile clients.",
+        "A peer-to-peer DFS from MIT, designed for wide-area sharing."
+      ]
     },
     {
       "id": "p4l2-v2-056",
       "question": "Trace study behind Sprite's design (the 4.2 BSD UNIX traces the Sprite paper cites): what fraction of file accesses were writes, and what did that imply?",
-      "answer": "33%, so caching helps but write-through won't."
+      "answer": "33%, so caching helps but write-through won't.",
+      "distractors": [
+        "5%, so write-through caching is cheap.",
+        "33%, so caching gives little benefit.",
+        "75%, so caching is pointless."
+      ]
     },
     {
       "id": "p4l2-v2-057",
       "question": "Trace study behind Sprite's design (the 4.2 BSD UNIX traces the Sprite paper cites): how long were most files kept open?",
       "answer": "75% for under 0.5 s; 90% for under 10 s.",
-      "memory": "That's why session semantics would still mean too many server trips."
+      "memory": "That's why session semantics would still mean too many server trips.",
+      "distractors": [
+        "75% for over 10 s; 90% for over 1 min.",
+        "Most stayed open for hours at a time.",
+        "25% under 0.5 s; 50% under 10 s."
+      ]
     },
     {
       "id": "p4l2-v2-058",
       "question": "Trace study behind Sprite's design (the 4.2 BSD UNIX traces the Sprite paper cites): how quickly was newly written data deleted?",
-      "answer": "20–30% within 30 s; 50% within 5 minutes."
+      "answer": "20–30% within 30 s; 50% within 5 minutes.",
+      "distractors": [
+        "1–2% within 30 s; 5% within 5 minutes.",
+        "50% within 30 s; 90% within 5 minutes.",
+        "Under 1%; most data was kept for days."
+      ]
     },
     {
       "id": "p4l2-v2-059",
       "question": "When designing Sprite, how common did its authors find concurrent write sharing?",
-      "answer": "Rare, but it does happen."
+      "answer": "Rare, but it does happen.",
+      "distractors": [
+        "Common: most files are shared.",
+        "Unheard of in the traces.",
+        "The main access pattern."
+      ]
     },
     {
       "id": "p4l2-v2-060",
       "question": "What is Sprite's client write-back policy?",
       "answer": "Every 30 s, write back blocks not modified in the last 30 s.",
-      "memory": "30 s rule: write back blocks untouched for 30 s (lots of data dies young anyway)."
+      "memory": "30 s rule: write back blocks untouched for 30 s (lots of data dies young anyway).",
+      "distractors": [
+        "On every close, write back all of the file's dirty blocks.",
+        "Every 30 s, write back every dirty block, however recent.",
+        "After 30 s, write back blocks modified in the last 30 s."
+      ]
     },
     {
       "id": "p4l2-v2-061",
       "question": "Does Sprite write a file's dirty blocks back to the server when the file is closed?",
-      "answer": "No. Much data is deleted soon anyway."
+      "answer": "No. Much data is deleted soon anyway.",
+      "distractors": [
+        "Yes. Session semantics require it.",
+        "Yes, but only for small files.",
+        "No. Sprite uses write-through."
+      ]
     },
     {
       "id": "p4l2-v2-062",
       "question": "In Sprite, where do file open operations go, and what does that rule out?",
-      "answer": "Always to the server, so directories can't be cached on clients."
+      "answer": "Always to the server, so directories can't be cached on clients.",
+      "distractors": [
+        "To the client's cache first, so files can't be shared between clients.",
+        "To the server only for writes, so reads can't be cached on clients.",
+        "To a registry, so clients can't open files without a lease."
+      ]
     },
     {
       "id": "p4l2-v2-063",
       "question": "In Sprite, what does the server do when a client opens a file that another client last wrote?",
-      "answer": "The server collects dirty blocks from the last writer."
+      "answer": "The server collects dirty blocks from the last writer.",
+      "distractors": [
+        "The server invalidates the new client's cache and refuses its open.",
+        "The server tells the new client to fetch blocks from the last writer.",
+        "The server lets the new client read its stale cached copy."
+      ]
     },
     {
       "id": "p4l2-v2-064",
       "question": "What does Sprite do when a file has concurrent write sharing?",
       "answer": "It disables caching for that file; all accesses go to the server.",
-      "memory": "Two writers at once → caching off for that file; everyone goes to the server."
+      "memory": "Two writers at once → caching off for that file; everyone goes to the server.",
+      "distractors": [
+        "It lets each writer cache privately and merges versions on close.",
+        "It invalidates every client's cache on each write, like an SMP.",
+        "It refuses the second writer's open until the first one closes."
+      ]
     },
     {
       "id": "p4l2-v2-065",
       "question": "When does Sprite re-enable client caching for a file?",
       "answer": "When a concurrent writer closes it.",
-      "memory": "Per the Sprite paper, caching isn't re-enabled for opens already in progress; later opens can cache again."
+      "memory": "Per the Sprite paper, caching isn't re-enabled for opens already in progress; later opens can cache again.",
+      "distractors": [
+        "After 30 s with no writes to it.",
+        "When the server's version changes.",
+        "When every reader closes the file."
+      ]
     },
     {
       "id": "p4l2-v2-066",
       "question": "In Sprite, what is sequential write sharing, and what is concurrent write sharing?",
-      "answer": "Sequential: writers take turns (caching allowed). Concurrent: writers overlap (caching disabled)."
+      "answer": "Sequential: writers take turns (caching allowed). Concurrent: writers overlap (caching disabled).",
+      "distractors": [
+        "Sequential: writers overlap (caching disabled). Concurrent: writers take turns (caching allowed).",
+        "Sequential: one writer at a time (caching disabled). Concurrent: writers overlap (caching allowed).",
+        "Sequential: writes go in block order (caching allowed). Concurrent: writes go out of order (disabled)."
+      ]
     },
     {
       "id": "p4l2-v2-067",
       "question": "What per-file state does a Sprite client keep?",
-      "answer": "Cache status, cached blocks, dirty-block timestamps, and version."
+      "answer": "Cache status, cached blocks, dirty-block timestamps, and version.",
+      "distractors": [
+        "Readers, current writer, version, and a cacheable flag.",
+        "Cached blocks, a lease expiry, and a lock owner.",
+        "Cache status, dirty-block timestamps, and readers."
+      ]
     },
     {
       "id": "p4l2-v2-068",
       "question": "What per-file state does the Sprite server keep?",
-      "answer": "Readers, current writer, version, and a cacheable flag."
+      "answer": "Readers, current writer, version, and a cacheable flag.",
+      "distractors": [
+        "Cache status, cached blocks, timestamps, and version.",
+        "Readers, a lease per client, and a callback list.",
+        "Each client's cached blocks and a lock owner."
+      ]
     },
     {
       "id": "p4l2-v2-069",
       "question": "Sprite design: which trace finding ruled out session semantics (writing back on close)?",
-      "answer": "75% of files were open under 0.5 s and 90% under 10 s, so writing back on close would still send updates to the server far too often."
+      "answer": "75% of files were open under 0.5 s and 90% under 10 s, so writing back on close would still send updates to the server far too often.",
+      "distractors": [
+        "33% of accesses were writes, so writing back on close would still send most file data to the server, since nearly every file gets written and closed soon after opening.",
+        "20–30% of new data was deleted within 30 s, so writing back on close would send data that's about to be deleted, which wastes server and network bandwidth.",
+        "Concurrent write sharing was rare, so writing back on close would add cost for little benefit, since other clients seldom need to read a file's latest version."
+      ]
     },
     {
       "id": "p4l2-v2-070",
       "question": "Sprite design: which trace finding justified waiting 30 s before writing dirty blocks back?",
-      "answer": "20–30% of new data was deleted within 30 s (50% within 5 minutes), so much of it never needs to reach the server."
+      "answer": "20–30% of new data was deleted within 30 s (50% within 5 minutes), so much of it never needs to reach the server.",
+      "distractors": [
+        "75% of files were open under 0.5 s, so 30 s is long enough for almost every file to be closed before its data is written back.",
+        "33% of accesses were writes, so waiting 30 s lets the client batch many writes into one message, cutting the RPCs it sends.",
+        "Concurrent write sharing was rare, so waiting 30 s seldom makes another client read stale data it would otherwise see."
+      ]
     },
     {
       "id": "p4l2-v2-071",
       "question": "Sprite design: which trace finding justified simply disabling caching under concurrent write sharing, instead of a costly coherence protocol?",
-      "answer": "Concurrent write sharing was rare, so the performance penalty of going to the server in those cases is small."
+      "answer": "Concurrent write sharing was rare, so the performance penalty of going to the server in those cases is small.",
+      "distractors": [
+        "Writes were only 33% of accesses, so the extra cost of sending writes to the server in those cases is small compared with reads.",
+        "Files were open less than 0.5 s, so a file with concurrent writers stays uncacheable for only a moment before caching resumes.",
+        "New data was often deleted within 30 s, so most of the writes sent to the server under concurrent sharing would be discarded anyway."
+      ]
     },
     {
       "id": "p4l2-v2-072",
       "question": "Why does Sprite skip writing back blocks that were modified in the last 30 seconds?",
-      "answer": "Recently modified blocks are likely to be modified again, so writing them now would just resend the same blocks."
+      "answer": "Recently modified blocks are likely to be modified again, so writing them now would just resend the same blocks.",
+      "distractors": [
+        "Recently modified blocks are likely to be read by other clients soon, so writing them now would cause extra invalidations at the server.",
+        "The server can't accept blocks younger than 30 seconds, since it needs time to finish writing older blocks to its disk.",
+        "Recently modified blocks are still being written by the client's disk, so they may be incomplete if sent to the server too soon."
+      ]
     },
     {
       "id": "p4l2-v2-073",
       "question": "Why does a Sprite client keep a timestamp for each dirty block?",
-      "answer": "To apply the write-back rule: every 30 s, write back the blocks not modified in the past 30 s."
+      "answer": "To apply the write-back rule: every 30 s, write back the blocks not modified in the past 30 s.",
+      "distractors": [
+        "To expire the client's lease on the file: once the oldest timestamp is 30 s old, the client must renew with the server.",
+        "To order the blocks on write-back, so the server applies the client's writes in the same order they were made.",
+        "To detect concurrent writers: if another client's timestamp is newer, the client disables caching for the file."
+      ]
     },
     {
       "id": "p4l2-v2-074",
       "question": "Why do the Sprite client and server both keep a version number for each file?",
-      "answer": "When a client reopens a file it has cached, it checks with the server whether its cached copy is still current."
+      "answer": "When a client reopens a file it has cached, it checks with the server whether its cached copy is still current.",
+      "distractors": [
+        "The server compares versions to decide which client's write wins when two clients write the file at the same moment.",
+        "The client uses the version to know when its lease expires, so it renews before the server reclaims the file.",
+        "The version number counts how many times a file was opened, so the server can tell which files are hot."
+      ]
     },
     {
       "id": "p4l2-v2-075",
       "question": "Why does the Sprite server track each file's current (or last) writer?",
-      "answer": "When another client opens the file, the server must contact that writer to collect its outstanding dirty blocks."
+      "answer": "When another client opens the file, the server must contact that writer to collect its outstanding dirty blocks.",
+      "distractors": [
+        "When the writer's lease expires, the server must take the file back and give it to the next client waiting in line.",
+        "When the file is deleted, the server must tell that writer to drop its cache so it doesn't resurrect the file.",
+        "When the server crashes and restarts, it must ask that writer for the file's full contents to rebuild its copy."
+      ]
     },
     {
       "id": "p4l2-v2-076",
       "question": "Why does the Sprite server keep a \"cacheable\" flag for each file?",
-      "answer": "To turn off client caching while the file has concurrent writers, and turn it back on when one of them closes it."
+      "answer": "To turn off client caching while the file has concurrent writers, and turn it back on when one of them closes it.",
+      "distractors": [
+        "To mark files that are too large to cache on clients, so they're read directly from the server's disk instead.",
+        "To mark read-only files, which clients can cache indefinitely without checking the server's version number.",
+        "To mark files whose lease has expired, so clients refetch them from the server before their next access."
+      ]
     },
     {
       "id": "p4l2-v2-077",
       "question": "Sprite walkthrough: writer W1 closed a file but still holds dirty blocks. Writer W2 now opens it for writing. What happens?",
-      "answer": "Sequential sharing: the server collects W1's dirty blocks, updates the version and makes W2 the current writer, and W2 may cache the file."
+      "answer": "Sequential sharing: the server collects W1's dirty blocks, updates the version and makes W2 the current writer, and W2 may cache the file.",
+      "distractors": [
+        "Concurrent sharing: the server collects W1's dirty blocks, marks the file uncacheable, and both writers send every access to the server.",
+        "Sequential sharing: the server tells W2 to fetch W1's dirty blocks directly from W1, and W2 may cache the file once it has them.",
+        "Sequential sharing: W1's dirty blocks are discarded, since W1 closed the file, and W2 starts from the server's older version."
+      ]
     },
     {
       "id": "p4l2-v2-078",
       "question": "Sprite walkthrough: W2 has a file open for writing when W3 opens it for writing too. What happens?",
       "answer": "Concurrent sharing: the server collects W2's dirty blocks and marks the file uncacheable; both writers then send every access to the server.",
-      "diagram": "```mermaid\nsequenceDiagram\n  participant W2 as Client W2 (writing f)\n  participant S as Sprite server\n  participant W3 as Client W3\n  W3->>S: open(f) for writing\n  S->>W2: write back your dirty blocks of f\n  W2-->>S: dirty blocks\n  S->>W2: stop caching f\n  S-->>W3: open succeeds, caching of f disabled\n  Note over W2,W3: every read and write of f now goes to the server\n```"
+      "diagram": "```mermaid\nsequenceDiagram\n  participant W2 as Client W2 (writing f)\n  participant S as Sprite server\n  participant W3 as Client W3\n  W3->>S: open(f) for writing\n  S->>W2: write back your dirty blocks of f\n  W2-->>S: dirty blocks\n  S->>W2: stop caching f\n  S-->>W3: open succeeds, caching of f disabled\n  Note over W2,W3: every read and write of f now goes to the server\n```",
+      "distractors": [
+        "Sequential sharing: the server collects W2's dirty blocks, makes W3 the current writer, and W3 may cache the file while W2 waits.",
+        "Concurrent sharing: the server refuses W3's open until W2 closes the file, so only one writer at a time caches it.",
+        "Concurrent sharing: both writers keep caching, and the server merges their dirty blocks into one version when each closes."
+      ]
     },
     {
       "id": "p4l2-v2-079",
       "question": "Distributed file service: what does caching buy, and what does it cost?",
-      "answer": "Lower latency and less server and network load, at the cost of a coherence mechanism and per-client state on the server."
+      "answer": "Lower latency and less server and network load, at the cost of a coherence mechanism and per-client state on the server.",
+      "distractors": [
+        "Stronger consistency and simpler servers, at the cost of more network traffic on every read and write a client makes.",
+        "Easier crash recovery and smaller messages, at the cost of losing all client data whenever the server restarts.",
+        "More total storage and simpler writes, at the cost of hotspots on popular files and lost files on server failures."
+      ]
     }
   ]
 }
